@@ -37,6 +37,8 @@ public final class ChangeSubscriptionInternalRequestBody {
 
     private final Optional<Currency> currency;
 
+    private final List<UpdateCustomCreditAmountRequestBody> customCreditAmounts;
+
     private final List<CheckoutFieldValue> customFieldValues;
 
     private final String newPlanId;
@@ -63,6 +65,7 @@ public final class ChangeSubscriptionInternalRequestBody {
             Optional<String> couponExternalId,
             List<UpdateCreditBundleRequestBody> creditBundles,
             Optional<Currency> currency,
+            List<UpdateCustomCreditAmountRequestBody> customCreditAmounts,
             List<CheckoutFieldValue> customFieldValues,
             String newPlanId,
             String newPriceId,
@@ -79,6 +82,7 @@ public final class ChangeSubscriptionInternalRequestBody {
         this.couponExternalId = couponExternalId;
         this.creditBundles = creditBundles;
         this.currency = currency;
+        this.customCreditAmounts = customCreditAmounts;
         this.customFieldValues = customFieldValues;
         this.newPlanId = newPlanId;
         this.newPriceId = newPriceId;
@@ -126,6 +130,14 @@ public final class ChangeSubscriptionInternalRequestBody {
     @JsonProperty("currency")
     public Optional<Currency> getCurrency() {
         return currency;
+    }
+
+    /**
+     * @return Credits bought in a custom amount, each under a catalog's custom credit amount rule for that credit type.
+     */
+    @JsonProperty("custom_credit_amounts")
+    public List<UpdateCustomCreditAmountRequestBody> getCustomCreditAmounts() {
+        return customCreditAmounts;
     }
 
     @JsonProperty("custom_field_values")
@@ -188,6 +200,7 @@ public final class ChangeSubscriptionInternalRequestBody {
                 && couponExternalId.equals(other.couponExternalId)
                 && creditBundles.equals(other.creditBundles)
                 && currency.equals(other.currency)
+                && customCreditAmounts.equals(other.customCreditAmounts)
                 && customFieldValues.equals(other.customFieldValues)
                 && newPlanId.equals(other.newPlanId)
                 && newPriceId.equals(other.newPriceId)
@@ -208,6 +221,7 @@ public final class ChangeSubscriptionInternalRequestBody {
                 this.couponExternalId,
                 this.creditBundles,
                 this.currency,
+                this.customCreditAmounts,
                 this.customFieldValues,
                 this.newPlanId,
                 this.newPriceId,
@@ -285,6 +299,15 @@ public final class ChangeSubscriptionInternalRequestBody {
 
         _FinalStage currency(Currency currency);
 
+        /**
+         * <p>Credits bought in a custom amount, each under a catalog's custom credit amount rule for that credit type.</p>
+         */
+        _FinalStage customCreditAmounts(List<UpdateCustomCreditAmountRequestBody> customCreditAmounts);
+
+        _FinalStage addCustomCreditAmounts(UpdateCustomCreditAmountRequestBody customCreditAmounts);
+
+        _FinalStage addAllCustomCreditAmounts(List<UpdateCustomCreditAmountRequestBody> customCreditAmounts);
+
         _FinalStage customFieldValues(List<CheckoutFieldValue> customFieldValues);
 
         _FinalStage addCustomFieldValues(CheckoutFieldValue customFieldValues);
@@ -331,6 +354,8 @@ public final class ChangeSubscriptionInternalRequestBody {
 
         private List<CheckoutFieldValue> customFieldValues = new ArrayList<>();
 
+        private List<UpdateCustomCreditAmountRequestBody> customCreditAmounts = new ArrayList<>();
+
         private Optional<Currency> currency = Optional.empty();
 
         private List<UpdateCreditBundleRequestBody> creditBundles = new ArrayList<>();
@@ -356,6 +381,7 @@ public final class ChangeSubscriptionInternalRequestBody {
             couponExternalId(other.getCouponExternalId());
             creditBundles(other.getCreditBundles());
             currency(other.getCurrency());
+            customCreditAmounts(other.getCustomCreditAmounts());
             customFieldValues(other.getCustomFieldValues());
             newPlanId(other.getNewPlanId());
             newPriceId(other.getNewPriceId());
@@ -478,6 +504,41 @@ public final class ChangeSubscriptionInternalRequestBody {
             this.customFieldValues.clear();
             if (customFieldValues != null) {
                 this.customFieldValues.addAll(customFieldValues);
+            }
+            return this;
+        }
+
+        /**
+         * <p>Credits bought in a custom amount, each under a catalog's custom credit amount rule for that credit type.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addAllCustomCreditAmounts(List<UpdateCustomCreditAmountRequestBody> customCreditAmounts) {
+            if (customCreditAmounts != null) {
+                this.customCreditAmounts.addAll(customCreditAmounts);
+            }
+            return this;
+        }
+
+        /**
+         * <p>Credits bought in a custom amount, each under a catalog's custom credit amount rule for that credit type.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addCustomCreditAmounts(UpdateCustomCreditAmountRequestBody customCreditAmounts) {
+            this.customCreditAmounts.add(customCreditAmounts);
+            return this;
+        }
+
+        /**
+         * <p>Credits bought in a custom amount, each under a catalog's custom credit amount rule for that credit type.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "custom_credit_amounts", nulls = Nulls.SKIP)
+        public _FinalStage customCreditAmounts(List<UpdateCustomCreditAmountRequestBody> customCreditAmounts) {
+            this.customCreditAmounts.clear();
+            if (customCreditAmounts != null) {
+                this.customCreditAmounts.addAll(customCreditAmounts);
             }
             return this;
         }
@@ -610,6 +671,7 @@ public final class ChangeSubscriptionInternalRequestBody {
                     couponExternalId,
                     creditBundles,
                     currency,
+                    customCreditAmounts,
                     customFieldValues,
                     newPlanId,
                     newPriceId,
@@ -630,6 +692,7 @@ public final class ChangeSubscriptionInternalRequestBody {
                     || key.equalsIgnoreCase("coupon_external_id")
                     || key.equalsIgnoreCase("credit_bundles")
                     || key.equalsIgnoreCase("currency")
+                    || key.equalsIgnoreCase("custom_credit_amounts")
                     || key.equalsIgnoreCase("custom_field_values")
                     || key.equalsIgnoreCase("new_plan_id")
                     || key.equalsIgnoreCase("new_price_id")

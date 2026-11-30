@@ -11,6 +11,8 @@ public final class BillingProviderType {
 
     public static final BillingProviderType SCHEMATIC = new BillingProviderType(Value.SCHEMATIC, "schematic");
 
+    public static final BillingProviderType ZUORA = new BillingProviderType(Value.ZUORA, "zuora");
+
     public static final BillingProviderType METRONOME = new BillingProviderType(Value.METRONOME, "metronome");
 
     public static final BillingProviderType STRIPE = new BillingProviderType(Value.STRIPE, "stripe");
@@ -51,6 +53,8 @@ public final class BillingProviderType {
                 return visitor.visitOrb();
             case SCHEMATIC:
                 return visitor.visitSchematic();
+            case ZUORA:
+                return visitor.visitZuora();
             case METRONOME:
                 return visitor.visitMetronome();
             case STRIPE:
@@ -68,6 +72,8 @@ public final class BillingProviderType {
                 return ORB;
             case "schematic":
                 return SCHEMATIC;
+            case "zuora":
+                return ZUORA;
             case "metronome":
                 return METRONOME;
             case "stripe":
@@ -86,6 +92,8 @@ public final class BillingProviderType {
 
         STRIPE,
 
+        ZUORA,
+
         UNKNOWN
     }
 
@@ -97,6 +105,8 @@ public final class BillingProviderType {
         T visitSchematic();
 
         T visitStripe();
+
+        T visitZuora();
 
         T visitUnknown(String unknownType);
     }

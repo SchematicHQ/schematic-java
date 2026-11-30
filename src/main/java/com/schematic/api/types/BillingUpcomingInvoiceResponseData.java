@@ -129,7 +129,7 @@ public final class BillingUpcomingInvoiceResponseData {
     }
 
     /**
-     * @return What discounts take off the subtotal, in minor units of the invoice's currency. Zero on a Schematic invoice.
+     * @return What discounts take off the subtotal, in minor units of the invoice's currency.
      */
     @JsonProperty("discount")
     public long getDiscount() {
@@ -299,7 +299,7 @@ public final class BillingUpcomingInvoiceResponseData {
 
     public interface DiscountStage {
         /**
-         * <p>What discounts take off the subtotal, in minor units of the invoice's currency. Zero on a Schematic invoice.</p>
+         * <p>What discounts take off the subtotal, in minor units of the invoice's currency.</p>
          */
         EndingBalanceStage discount(long discount);
     }
@@ -492,7 +492,7 @@ public final class BillingUpcomingInvoiceResponseData {
         }
 
         /**
-         * <p>What discounts take off the subtotal, in minor units of the invoice's currency. Zero on a Schematic invoice.</p>
+         * <p>What discounts take off the subtotal, in minor units of the invoice's currency.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

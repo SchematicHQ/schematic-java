@@ -1506,6 +1506,295 @@ client.billing().countCustomers(
 </dl>
 </details>
 
+<details><summary><code>client.billing.listDiscounts() -> ListDiscountsResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.billing().listDiscounts(
+    ListDiscountsRequest
+        .builder()
+        .archived(true)
+        .q("q")
+        .limit(1000000L)
+        .offset(1000000L)
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**archived:** `Optional<Boolean>` — Only archived discounts, or only those still offered. Leave empty for both.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**q:** `Optional<String>` — Search by name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Optional<Long>` — Page limit (default 100)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**offset:** `Optional<Long>` — Page offset (default 0)
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.billing.createDiscount(request) -> CreateDiscountResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.billing().createDiscount(
+    UpsertDiscountRequestBody
+        .builder()
+        .appliesTo(DiscountTarget.BASE)
+        .duration(DiscountDuration.FOREVER)
+        .kind(DiscountKind.FIXED)
+        .name("name")
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `UpsertDiscountRequestBody` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.billing.updateDiscount(discountId, request) -> UpdateDiscountResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.billing().updateDiscount(
+    "discount_id",
+    UpsertDiscountRequestBody
+        .builder()
+        .appliesTo(DiscountTarget.BASE)
+        .duration(DiscountDuration.FOREVER)
+        .kind(DiscountKind.FIXED)
+        .name("name")
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**discountId:** `String` — discount_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `UpsertDiscountRequestBody` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.billing.archiveDiscount(discountId) -> ArchiveDiscountResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.billing().archiveDiscount("discount_id");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**discountId:** `String` — discount_id
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.billing.countDiscounts() -> CountDiscountsResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.billing().countDiscounts(
+    CountDiscountsRequest
+        .builder()
+        .archived(true)
+        .q("q")
+        .limit(1000000L)
+        .offset(1000000L)
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**archived:** `Optional<Boolean>` — Only archived discounts, or only those still offered. Leave empty for both.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**q:** `Optional<String>` — Search by name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Optional<Long>` — Page limit (default 100)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**offset:** `Optional<Long>` — Page offset (default 0)
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.billing.listInvoices() -> ListInvoicesResponse</code></summary>
 <dl>
 <dd>
@@ -4035,6 +4324,116 @@ client.billing().getCompanyNativeSubscription("company_id");
 <dd>
 
 **companyId:** `String` — company_id
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.billing.applyCompanyDiscount(companyId, request) -> ApplyCompanyDiscountResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.billing().applyCompanyDiscount(
+    "company_id",
+    ApplyDiscountRequestBody
+        .builder()
+        .discountId("discount_id")
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**companyId:** `String` — company_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**discountId:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `Optional<DiscountStart>` — When the discount begins. Defaults to the subscription's next period.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.billing.endAppliedDiscount(companyId, appliedDiscountId)</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.billing().endAppliedDiscount("company_id", "applied_discount_id");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**companyId:** `String` — company_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**appliedDiscountId:** `String` — applied_discount_id
     
 </dd>
 </dl>
@@ -8589,6 +8988,14 @@ client.catalogs().updateConfiguration(
 <dl>
 <dd>
 
+**customCreditAmounts:** `Optional<List<CatalogCustomCreditAmount>>` — Credit types buyers may purchase in any amount, one entry per credit type, replacing the request environment's rules. An empty list turns the rule off.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **customPlanCtaText:** `Optional<String>` 
     
 </dd>
@@ -9097,6 +9504,16 @@ client.checkout().internal(
                     .build()
             )
         )
+        .customCreditAmounts(
+            Arrays.asList(
+                UpdateCustomCreditAmountRequestBody
+                    .builder()
+                    .catalogId("catalog_id")
+                    .creditId("credit_id")
+                    .quantity(1000000L)
+                    .build()
+            )
+        )
         .customFieldValues(
             Arrays.asList(
                 CheckoutFieldValue
@@ -9254,6 +9671,16 @@ client.checkout().previewCheckoutInternal(
                 UpdateCreditBundleRequestBody
                     .builder()
                     .bundleId("bundle_id")
+                    .quantity(1000000L)
+                    .build()
+            )
+        )
+        .customCreditAmounts(
+            Arrays.asList(
+                UpdateCustomCreditAmountRequestBody
+                    .builder()
+                    .catalogId("catalog_id")
+                    .creditId("credit_id")
                     .quantity(1000000L)
                     .build()
             )
@@ -10270,6 +10697,78 @@ client.companies().getCompanyInferenceCost(
 <dd>
 
 **endTime:** `Optional<OffsetDateTime>` — End of the window (exclusive). Pass together with start_time; when both are omitted, the company's current billing period is used
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**startTime:** `Optional<OffsetDateTime>` — Start of the window (inclusive). Pass together with end_time; when both are omitted, the company's current billing period is used
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.companies.getCompanyInferenceUsage(companyId) -> GetCompanyInferenceUsageResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.companies().getCompanyInferenceUsage(
+    "company_id",
+    GetCompanyInferenceUsageRequest
+        .builder()
+        .endTime(OffsetDateTime.parse("2024-01-15T09:30:00Z"))
+        .eventSubtype("event_subtype")
+        .startTime(OffsetDateTime.parse("2024-01-15T09:30:00Z"))
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**companyId:** `String` — company_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**endTime:** `Optional<OffsetDateTime>` — End of the window (exclusive). Pass together with start_time; when both are omitted, the company's current billing period is used
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**eventSubtype:** `Optional<String>` — The inference event label to read, as set on an inference feature's event_subtype. Omit to read every label together
     
 </dd>
 </dl>
@@ -22421,6 +22920,31 @@ client.integrationsapi().uninstallIntegration("integration_id");
 </dl>
 </details>
 
+<details><summary><code>client.integrationsapi.getZuoraCalloutSigningSecret() -> GetZuoraCalloutSigningSecretResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.integrationsapi().getZuoraCalloutSigningSecret();
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.integrationsapi.getZuoraConnectionHealth() -> GetZuoraConnectionHealthResponse</code></summary>
 <dl>
 <dd>
@@ -22435,6 +22959,31 @@ client.integrationsapi().uninstallIntegration("integration_id");
 
 ```java
 client.integrationsapi().getZuoraConnectionHealth();
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.integrationsapi.getZuoraNotifications() -> GetZuoraNotificationsResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.integrationsapi().getZuoraNotifications();
 ```
 </dd>
 </dl>

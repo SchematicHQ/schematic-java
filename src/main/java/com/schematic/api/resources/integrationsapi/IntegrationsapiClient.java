@@ -14,7 +14,9 @@ import com.schematic.api.resources.integrationsapi.types.ClaimStripeSandboxKeysR
 import com.schematic.api.resources.integrationsapi.types.GetIntegrationWebhookUrlResponse;
 import com.schematic.api.resources.integrationsapi.types.GetStripeSandboxClaimLinkResponse;
 import com.schematic.api.resources.integrationsapi.types.GetStripeSandboxKeysResponse;
+import com.schematic.api.resources.integrationsapi.types.GetZuoraCalloutSigningSecretResponse;
 import com.schematic.api.resources.integrationsapi.types.GetZuoraConnectionHealthResponse;
+import com.schematic.api.resources.integrationsapi.types.GetZuoraNotificationsResponse;
 import com.schematic.api.resources.integrationsapi.types.InstallIntegrationResponse;
 import com.schematic.api.resources.integrationsapi.types.InstallStripeClaimableSandboxResponse;
 import com.schematic.api.resources.integrationsapi.types.InstallStripeResponse;
@@ -172,11 +174,27 @@ public class IntegrationsapiClient {
                 .body();
     }
 
+    public GetZuoraCalloutSigningSecretResponse getZuoraCalloutSigningSecret() {
+        return this.rawClient.getZuoraCalloutSigningSecret().body();
+    }
+
+    public GetZuoraCalloutSigningSecretResponse getZuoraCalloutSigningSecret(RequestOptions requestOptions) {
+        return this.rawClient.getZuoraCalloutSigningSecret(requestOptions).body();
+    }
+
     public GetZuoraConnectionHealthResponse getZuoraConnectionHealth() {
         return this.rawClient.getZuoraConnectionHealth().body();
     }
 
     public GetZuoraConnectionHealthResponse getZuoraConnectionHealth(RequestOptions requestOptions) {
         return this.rawClient.getZuoraConnectionHealth(requestOptions).body();
+    }
+
+    public GetZuoraNotificationsResponse getZuoraNotifications() {
+        return this.rawClient.getZuoraNotifications().body();
+    }
+
+    public GetZuoraNotificationsResponse getZuoraNotifications(RequestOptions requestOptions) {
+        return this.rawClient.getZuoraNotifications(requestOptions).body();
     }
 }

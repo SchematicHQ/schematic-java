@@ -11,6 +11,8 @@ public final class InvoiceLineKind {
 
     public static final InvoiceLineKind ADJUSTMENT = new InvoiceLineKind(Value.ADJUSTMENT, "adjustment");
 
+    public static final InvoiceLineKind DISCOUNT = new InvoiceLineKind(Value.DISCOUNT, "discount");
+
     public static final InvoiceLineKind SUBSCRIPTION = new InvoiceLineKind(Value.SUBSCRIPTION, "subscription");
 
     public static final InvoiceLineKind TRUE_UP = new InvoiceLineKind(Value.TRUE_UP, "true_up");
@@ -53,6 +55,8 @@ public final class InvoiceLineKind {
                 return visitor.visitPurchase();
             case ADJUSTMENT:
                 return visitor.visitAdjustment();
+            case DISCOUNT:
+                return visitor.visitDiscount();
             case SUBSCRIPTION:
                 return visitor.visitSubscription();
             case TRUE_UP:
@@ -72,6 +76,8 @@ public final class InvoiceLineKind {
                 return PURCHASE;
             case "adjustment":
                 return ADJUSTMENT;
+            case "discount":
+                return DISCOUNT;
             case "subscription":
                 return SUBSCRIPTION;
             case "true_up":
@@ -86,6 +92,8 @@ public final class InvoiceLineKind {
     public enum Value {
         ADJUSTMENT,
 
+        DISCOUNT,
+
         PURCHASE,
 
         RECONCILIATION,
@@ -99,6 +107,8 @@ public final class InvoiceLineKind {
 
     public interface Visitor<T> {
         T visitAdjustment();
+
+        T visitDiscount();
 
         T visitPurchase();
 

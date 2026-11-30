@@ -34,6 +34,8 @@ public final class BillingInvoiceWebhook {
 
     private final Currency currency;
 
+    private final long discount;
+
     private final Optional<OffsetDateTime> dueDate;
 
     private final String id;
@@ -63,6 +65,7 @@ public final class BillingInvoiceWebhook {
             String companyId,
             Optional<String> contractId,
             Currency currency,
+            long discount,
             Optional<OffsetDateTime> dueDate,
             String id,
             Optional<String> number,
@@ -80,6 +83,7 @@ public final class BillingInvoiceWebhook {
         this.companyId = companyId;
         this.contractId = contractId;
         this.currency = currency;
+        this.discount = discount;
         this.dueDate = dueDate;
         this.id = id;
         this.number = number;
@@ -121,6 +125,14 @@ public final class BillingInvoiceWebhook {
     @JsonProperty("currency")
     public Currency getCurrency() {
         return currency;
+    }
+
+    /**
+     * @return What discounts took off the subtotal, before tax.
+     */
+    @JsonProperty("discount")
+    public long getDiscount() {
+        return discount;
     }
 
     @JsonProperty("due_date")
@@ -194,6 +206,7 @@ public final class BillingInvoiceWebhook {
                 && companyId.equals(other.companyId)
                 && contractId.equals(other.contractId)
                 && currency.equals(other.currency)
+                && discount == other.discount
                 && dueDate.equals(other.dueDate)
                 && id.equals(other.id)
                 && number.equals(other.number)
@@ -215,6 +228,7 @@ public final class BillingInvoiceWebhook {
                 this.companyId,
                 this.contractId,
                 this.currency,
+                this.discount,
                 this.dueDate,
                 this.id,
                 this.number,
@@ -255,7 +269,14 @@ public final class BillingInvoiceWebhook {
     }
 
     public interface CurrencyStage {
-        IdStage currency(@NotNull Currency currency);
+        DiscountStage currency(@NotNull Currency currency);
+    }
+
+    public interface DiscountStage {
+        /**
+         * <p>What discounts took off the subtotal, before tax.</p>
+         */
+        IdStage discount(long discount);
     }
 
     public interface IdStage {
@@ -320,6 +341,7 @@ public final class BillingInvoiceWebhook {
                     AmountRemainingStage,
                     CompanyIdStage,
                     CurrencyStage,
+                    DiscountStage,
                     IdStage,
                     SubtotalStage,
                     TaxStage,
@@ -334,6 +356,8 @@ public final class BillingInvoiceWebhook {
         private String companyId;
 
         private Currency currency;
+
+        private long discount;
 
         private String id;
 
@@ -369,6 +393,7 @@ public final class BillingInvoiceWebhook {
             companyId(other.getCompanyId());
             contractId(other.getContractId());
             currency(other.getCurrency());
+            discount(other.getDiscount());
             dueDate(other.getDueDate());
             id(other.getId());
             number(other.getNumber());
@@ -412,8 +437,19 @@ public final class BillingInvoiceWebhook {
 
         @java.lang.Override
         @JsonSetter("currency")
-        public IdStage currency(@NotNull Currency currency) {
+        public DiscountStage currency(@NotNull Currency currency) {
             this.currency = Objects.requireNonNull(currency, "currency must not be null");
+            return this;
+        }
+
+        /**
+         * <p>What discounts took off the subtotal, before tax.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("discount")
+        public IdStage discount(long discount) {
+            this.discount = discount;
             return this;
         }
 
@@ -552,6 +588,7 @@ public final class BillingInvoiceWebhook {
                     companyId,
                     contractId,
                     currency,
+                    discount,
                     dueDate,
                     id,
                     number,
@@ -573,6 +610,7 @@ public final class BillingInvoiceWebhook {
                     || key.equalsIgnoreCase("company_id")
                     || key.equalsIgnoreCase("contract_id")
                     || key.equalsIgnoreCase("currency")
+                    || key.equalsIgnoreCase("discount")
                     || key.equalsIgnoreCase("due_date")
                     || key.equalsIgnoreCase("id")
                     || key.equalsIgnoreCase("number")

@@ -24,6 +24,8 @@ import java.util.Optional;
 public final class CatalogConfigurationResponseData {
     private final List<PlanGroupPlanDetailResponseData> addOns;
 
+    private final List<CatalogConfigCustomCreditAmountResponseData> customCreditAmounts;
+
     private final Optional<String> customPlanCtaText;
 
     private final Optional<String> customPlanCtaUrl;
@@ -50,6 +52,7 @@ public final class CatalogConfigurationResponseData {
 
     private CatalogConfigurationResponseData(
             List<PlanGroupPlanDetailResponseData> addOns,
+            List<CatalogConfigCustomCreditAmountResponseData> customCreditAmounts,
             Optional<String> customPlanCtaText,
             Optional<String> customPlanCtaUrl,
             Optional<String> customPlanId,
@@ -63,6 +66,7 @@ public final class CatalogConfigurationResponseData {
             Optional<String> pricingUrl,
             Map<String, Object> additionalProperties) {
         this.addOns = addOns;
+        this.customCreditAmounts = customCreditAmounts;
         this.customPlanCtaText = customPlanCtaText;
         this.customPlanCtaUrl = customPlanCtaUrl;
         this.customPlanId = customPlanId;
@@ -80,6 +84,11 @@ public final class CatalogConfigurationResponseData {
     @JsonProperty("add_ons")
     public List<PlanGroupPlanDetailResponseData> getAddOns() {
         return addOns;
+    }
+
+    @JsonProperty("custom_credit_amounts")
+    public List<CatalogConfigCustomCreditAmountResponseData> getCustomCreditAmounts() {
+        return customCreditAmounts;
     }
 
     @JsonProperty("custom_plan_cta_text")
@@ -150,6 +159,7 @@ public final class CatalogConfigurationResponseData {
 
     private boolean equalTo(CatalogConfigurationResponseData other) {
         return addOns.equals(other.addOns)
+                && customCreditAmounts.equals(other.customCreditAmounts)
                 && customPlanCtaText.equals(other.customPlanCtaText)
                 && customPlanCtaUrl.equals(other.customPlanCtaUrl)
                 && customPlanId.equals(other.customPlanId)
@@ -167,6 +177,7 @@ public final class CatalogConfigurationResponseData {
     public int hashCode() {
         return Objects.hash(
                 this.addOns,
+                this.customCreditAmounts,
                 this.customPlanCtaText,
                 this.customPlanCtaUrl,
                 this.customPlanId,
@@ -207,6 +218,12 @@ public final class CatalogConfigurationResponseData {
         _FinalStage addAddOns(PlanGroupPlanDetailResponseData addOns);
 
         _FinalStage addAllAddOns(List<PlanGroupPlanDetailResponseData> addOns);
+
+        _FinalStage customCreditAmounts(List<CatalogConfigCustomCreditAmountResponseData> customCreditAmounts);
+
+        _FinalStage addCustomCreditAmounts(CatalogConfigCustomCreditAmountResponseData customCreditAmounts);
+
+        _FinalStage addAllCustomCreditAmounts(List<CatalogConfigCustomCreditAmountResponseData> customCreditAmounts);
 
         _FinalStage customPlanCtaText(Optional<String> customPlanCtaText);
 
@@ -281,6 +298,8 @@ public final class CatalogConfigurationResponseData {
 
         private Optional<String> customPlanCtaText = Optional.empty();
 
+        private List<CatalogConfigCustomCreditAmountResponseData> customCreditAmounts = new ArrayList<>();
+
         private List<PlanGroupPlanDetailResponseData> addOns = new ArrayList<>();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -290,6 +309,7 @@ public final class CatalogConfigurationResponseData {
         @java.lang.Override
         public Builder from(CatalogConfigurationResponseData other) {
             addOns(other.getAddOns());
+            customCreditAmounts(other.getCustomCreditAmounts());
             customPlanCtaText(other.getCustomPlanCtaText());
             customPlanCtaUrl(other.getCustomPlanCtaUrl());
             customPlanId(other.getCustomPlanId());
@@ -486,6 +506,31 @@ public final class CatalogConfigurationResponseData {
         }
 
         @java.lang.Override
+        public _FinalStage addAllCustomCreditAmounts(
+                List<CatalogConfigCustomCreditAmountResponseData> customCreditAmounts) {
+            if (customCreditAmounts != null) {
+                this.customCreditAmounts.addAll(customCreditAmounts);
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage addCustomCreditAmounts(CatalogConfigCustomCreditAmountResponseData customCreditAmounts) {
+            this.customCreditAmounts.add(customCreditAmounts);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "custom_credit_amounts", nulls = Nulls.SKIP)
+        public _FinalStage customCreditAmounts(List<CatalogConfigCustomCreditAmountResponseData> customCreditAmounts) {
+            this.customCreditAmounts.clear();
+            if (customCreditAmounts != null) {
+                this.customCreditAmounts.addAll(customCreditAmounts);
+            }
+            return this;
+        }
+
+        @java.lang.Override
         public _FinalStage addAllAddOns(List<PlanGroupPlanDetailResponseData> addOns) {
             if (addOns != null) {
                 this.addOns.addAll(addOns);
@@ -513,6 +558,7 @@ public final class CatalogConfigurationResponseData {
         public CatalogConfigurationResponseData build() {
             return new CatalogConfigurationResponseData(
                     addOns,
+                    customCreditAmounts,
                     customPlanCtaText,
                     customPlanCtaUrl,
                     customPlanId,
@@ -530,6 +576,7 @@ public final class CatalogConfigurationResponseData {
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("add_ons")
+                    || key.equalsIgnoreCase("custom_credit_amounts")
                     || key.equalsIgnoreCase("custom_plan_cta_text")
                     || key.equalsIgnoreCase("custom_plan_cta_url")
                     || key.equalsIgnoreCase("custom_plan_id")
