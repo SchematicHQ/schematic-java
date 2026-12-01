@@ -13,17 +13,11 @@ public final class CheckoutProblemCode {
     public static final CheckoutProblemCode FREE_FIRST_PERIOD_ACTIVATES_ON_PAYMENT = new CheckoutProblemCode(
             Value.FREE_FIRST_PERIOD_ACTIVATES_ON_PAYMENT, "free_first_period_activates_on_payment");
 
-    public static final CheckoutProblemCode PAY_IN_ADVANCE_REQUIRED =
-            new CheckoutProblemCode(Value.PAY_IN_ADVANCE_REQUIRED, "pay_in_advance_required");
-
     public static final CheckoutProblemCode INVOICED_SUBSCRIPTION_NEEDS_NEW_SUBSCRIPTION = new CheckoutProblemCode(
             Value.INVOICED_SUBSCRIPTION_NEEDS_NEW_SUBSCRIPTION, "invoiced_subscription_needs_new_subscription");
 
     public static final CheckoutProblemCode CHECKOUT_SUPERSEDED =
             new CheckoutProblemCode(Value.CHECKOUT_SUPERSEDED, "checkout_superseded");
-
-    public static final CheckoutProblemCode USAGE_OVER_LIMIT =
-            new CheckoutProblemCode(Value.USAGE_OVER_LIMIT, "usage_over_limit");
 
     public static final CheckoutProblemCode SELECTION_INVALID =
             new CheckoutProblemCode(Value.SELECTION_INVALID, "selection_invalid");
@@ -34,20 +28,83 @@ public final class CheckoutProblemCode {
     public static final CheckoutProblemCode ADD_ON_UNAVAILABLE =
             new CheckoutProblemCode(Value.ADD_ON_UNAVAILABLE, "add_on_unavailable");
 
-    public static final CheckoutProblemCode BILLING_START_DATE_NEEDS_NEW_SUBSCRIPTION = new CheckoutProblemCode(
-            Value.BILLING_START_DATE_NEEDS_NEW_SUBSCRIPTION, "billing_start_date_needs_new_subscription");
-
     public static final CheckoutProblemCode INVOICE_EMAIL_REQUIRED =
             new CheckoutProblemCode(Value.INVOICE_EMAIL_REQUIRED, "invoice_email_required");
-
-    public static final CheckoutProblemCode TRIAL_END_TOO_FAR =
-            new CheckoutProblemCode(Value.TRIAL_END_TOO_FAR, "trial_end_too_far");
 
     public static final CheckoutProblemCode END_DATE_NOT_AFTER_RENEWAL_DATE =
             new CheckoutProblemCode(Value.END_DATE_NOT_AFTER_RENEWAL_DATE, "end_date_not_after_renewal_date");
 
     public static final CheckoutProblemCode BILLING_START_DATE_NOT_BEFORE_RENEWAL_DATE = new CheckoutProblemCode(
             Value.BILLING_START_DATE_NOT_BEFORE_RENEWAL_DATE, "billing_start_date_not_before_renewal_date");
+
+    public static final CheckoutProblemCode USAGE_PRICE_MISSING_FOR_INTERVAL =
+            new CheckoutProblemCode(Value.USAGE_PRICE_MISSING_FOR_INTERVAL, "usage_price_missing_for_interval");
+
+    public static final CheckoutProblemCode END_DATE_MUST_BE_FUTURE =
+            new CheckoutProblemCode(Value.END_DATE_MUST_BE_FUTURE, "end_date_must_be_future");
+
+    public static final CheckoutProblemCode CUSTOM_CREDIT_AMOUNT_OUT_OF_RANGE =
+            new CheckoutProblemCode(Value.CUSTOM_CREDIT_AMOUNT_OUT_OF_RANGE, "custom_credit_amount_out_of_range");
+
+    public static final CheckoutProblemCode PAYMENT_METHOD_REQUIRED =
+            new CheckoutProblemCode(Value.PAYMENT_METHOD_REQUIRED, "payment_method_required");
+
+    public static final CheckoutProblemCode INVOICED_SUBSCRIPTION_REQUIRES_PLAN =
+            new CheckoutProblemCode(Value.INVOICED_SUBSCRIPTION_REQUIRES_PLAN, "invoiced_subscription_requires_plan");
+
+    public static final CheckoutProblemCode CREDIT_BUNDLE_UNAVAILABLE =
+            new CheckoutProblemCode(Value.CREDIT_BUNDLE_UNAVAILABLE, "credit_bundle_unavailable");
+
+    public static final CheckoutProblemCode PLAN_NOT_TRIALABLE =
+            new CheckoutProblemCode(Value.PLAN_NOT_TRIALABLE, "plan_not_trialable");
+
+    public static final CheckoutProblemCode ADD_ON_REQUIRES_BILLED_PLAN =
+            new CheckoutProblemCode(Value.ADD_ON_REQUIRES_BILLED_PLAN, "add_on_requires_billed_plan");
+
+    public static final CheckoutProblemCode CREDIT_BUNDLE_INCOMPATIBLE =
+            new CheckoutProblemCode(Value.CREDIT_BUNDLE_INCOMPATIBLE, "credit_bundle_incompatible");
+
+    public static final CheckoutProblemCode PROVIDER_REJECTED =
+            new CheckoutProblemCode(Value.PROVIDER_REJECTED, "provider_rejected");
+
+    public static final CheckoutProblemCode CUSTOM_CREDIT_AMOUNT_UNAVAILABLE =
+            new CheckoutProblemCode(Value.CUSTOM_CREDIT_AMOUNT_UNAVAILABLE, "custom_credit_amount_unavailable");
+
+    public static final CheckoutProblemCode BILLING_CYCLE_ANCHOR_CONFLICTS_WITH_TRIAL = new CheckoutProblemCode(
+            Value.BILLING_CYCLE_ANCHOR_CONFLICTS_WITH_TRIAL, "billing_cycle_anchor_conflicts_with_trial");
+
+    public static final CheckoutProblemCode TRIAL_EXCLUDES_ADD_ONS =
+            new CheckoutProblemCode(Value.TRIAL_EXCLUDES_ADD_ONS, "trial_excludes_add_ons");
+
+    public static final CheckoutProblemCode SCHEDULED_CHANGE_BLOCKS_PURCHASE =
+            new CheckoutProblemCode(Value.SCHEDULED_CHANGE_BLOCKS_PURCHASE, "scheduled_change_blocks_purchase");
+
+    public static final CheckoutProblemCode DISCOUNT_INELIGIBLE =
+            new CheckoutProblemCode(Value.DISCOUNT_INELIGIBLE, "discount_ineligible");
+
+    public static final CheckoutProblemCode BILLING_CYCLE_ANCHOR_MUST_BE_FUTURE =
+            new CheckoutProblemCode(Value.BILLING_CYCLE_ANCHOR_MUST_BE_FUTURE, "billing_cycle_anchor_must_be_future");
+
+    public static final CheckoutProblemCode ADD_ON_INTERVAL_MISMATCH =
+            new CheckoutProblemCode(Value.ADD_ON_INTERVAL_MISMATCH, "add_on_interval_mismatch");
+
+    public static final CheckoutProblemCode PRICE_UNAVAILABLE =
+            new CheckoutProblemCode(Value.PRICE_UNAVAILABLE, "price_unavailable");
+
+    public static final CheckoutProblemCode TRIAL_EXCLUDES_USAGE_BASED =
+            new CheckoutProblemCode(Value.TRIAL_EXCLUDES_USAGE_BASED, "trial_excludes_usage_based");
+
+    public static final CheckoutProblemCode PAY_IN_ADVANCE_REQUIRED =
+            new CheckoutProblemCode(Value.PAY_IN_ADVANCE_REQUIRED, "pay_in_advance_required");
+
+    public static final CheckoutProblemCode USAGE_OVER_LIMIT =
+            new CheckoutProblemCode(Value.USAGE_OVER_LIMIT, "usage_over_limit");
+
+    public static final CheckoutProblemCode BILLING_START_DATE_NEEDS_NEW_SUBSCRIPTION = new CheckoutProblemCode(
+            Value.BILLING_START_DATE_NEEDS_NEW_SUBSCRIPTION, "billing_start_date_needs_new_subscription");
+
+    public static final CheckoutProblemCode TRIAL_END_TOO_FAR =
+            new CheckoutProblemCode(Value.TRIAL_END_TOO_FAR, "trial_end_too_far");
 
     public static final CheckoutProblemCode PAY_IN_ADVANCE_PRICE_INVALID =
             new CheckoutProblemCode(Value.PAY_IN_ADVANCE_PRICE_INVALID, "pay_in_advance_price_invalid");
@@ -61,26 +118,11 @@ public final class CheckoutProblemCode {
     public static final CheckoutProblemCode TRIAL_END_MUST_BE_FUTURE =
             new CheckoutProblemCode(Value.TRIAL_END_MUST_BE_FUTURE, "trial_end_must_be_future");
 
-    public static final CheckoutProblemCode USAGE_PRICE_MISSING_FOR_INTERVAL =
-            new CheckoutProblemCode(Value.USAGE_PRICE_MISSING_FOR_INTERVAL, "usage_price_missing_for_interval");
-
     public static final CheckoutProblemCode BILLING_CYCLE_ANCHOR_WITHOUT_PLAN =
             new CheckoutProblemCode(Value.BILLING_CYCLE_ANCHOR_WITHOUT_PLAN, "billing_cycle_anchor_without_plan");
 
-    public static final CheckoutProblemCode END_DATE_MUST_BE_FUTURE =
-            new CheckoutProblemCode(Value.END_DATE_MUST_BE_FUTURE, "end_date_must_be_future");
-
-    public static final CheckoutProblemCode PAYMENT_METHOD_REQUIRED =
-            new CheckoutProblemCode(Value.PAYMENT_METHOD_REQUIRED, "payment_method_required");
-
     public static final CheckoutProblemCode CUSTOM_FIELD_REQUIRED =
             new CheckoutProblemCode(Value.CUSTOM_FIELD_REQUIRED, "custom_field_required");
-
-    public static final CheckoutProblemCode INVOICED_SUBSCRIPTION_REQUIRES_PLAN =
-            new CheckoutProblemCode(Value.INVOICED_SUBSCRIPTION_REQUIRES_PLAN, "invoiced_subscription_requires_plan");
-
-    public static final CheckoutProblemCode CREDIT_BUNDLE_UNAVAILABLE =
-            new CheckoutProblemCode(Value.CREDIT_BUNDLE_UNAVAILABLE, "credit_bundle_unavailable");
 
     public static final CheckoutProblemCode PRORATE_FIRST_PERIOD_WITHOUT_ANCHOR =
             new CheckoutProblemCode(Value.PRORATE_FIRST_PERIOD_WITHOUT_ANCHOR, "prorate_first_period_without_anchor");
@@ -88,29 +130,11 @@ public final class CheckoutProblemCode {
     public static final CheckoutProblemCode BILLING_START_DATE_MUST_BE_PAST =
             new CheckoutProblemCode(Value.BILLING_START_DATE_MUST_BE_PAST, "billing_start_date_must_be_past");
 
-    public static final CheckoutProblemCode PLAN_NOT_TRIALABLE =
-            new CheckoutProblemCode(Value.PLAN_NOT_TRIALABLE, "plan_not_trialable");
-
-    public static final CheckoutProblemCode ADD_ON_REQUIRES_BILLED_PLAN =
-            new CheckoutProblemCode(Value.ADD_ON_REQUIRES_BILLED_PLAN, "add_on_requires_billed_plan");
-
     public static final CheckoutProblemCode ADD_ON_CONFLICTS_WITH_PLAN =
             new CheckoutProblemCode(Value.ADD_ON_CONFLICTS_WITH_PLAN, "add_on_conflicts_with_plan");
 
-    public static final CheckoutProblemCode CREDIT_BUNDLE_INCOMPATIBLE =
-            new CheckoutProblemCode(Value.CREDIT_BUNDLE_INCOMPATIBLE, "credit_bundle_incompatible");
-
-    public static final CheckoutProblemCode PROVIDER_REJECTED =
-            new CheckoutProblemCode(Value.PROVIDER_REJECTED, "provider_rejected");
-
-    public static final CheckoutProblemCode BILLING_CYCLE_ANCHOR_CONFLICTS_WITH_TRIAL = new CheckoutProblemCode(
-            Value.BILLING_CYCLE_ANCHOR_CONFLICTS_WITH_TRIAL, "billing_cycle_anchor_conflicts_with_trial");
-
     public static final CheckoutProblemCode CREDIT_BUNDLES_ACTIVATE_ON_PAYMENT =
             new CheckoutProblemCode(Value.CREDIT_BUNDLES_ACTIVATE_ON_PAYMENT, "credit_bundles_activate_on_payment");
-
-    public static final CheckoutProblemCode TRIAL_EXCLUDES_ADD_ONS =
-            new CheckoutProblemCode(Value.TRIAL_EXCLUDES_ADD_ONS, "trial_excludes_add_ons");
 
     public static final CheckoutProblemCode SUBSCRIPTION_CURRENCY_CHANGE =
             new CheckoutProblemCode(Value.SUBSCRIPTION_CURRENCY_CHANGE, "subscription_currency_change");
@@ -121,32 +145,14 @@ public final class CheckoutProblemCode {
     public static final CheckoutProblemCode INVOICED_SUBSCRIPTION_CONFLICTS_WITH_TRIAL = new CheckoutProblemCode(
             Value.INVOICED_SUBSCRIPTION_CONFLICTS_WITH_TRIAL, "invoiced_subscription_conflicts_with_trial");
 
-    public static final CheckoutProblemCode SCHEDULED_CHANGE_BLOCKS_PURCHASE =
-            new CheckoutProblemCode(Value.SCHEDULED_CHANGE_BLOCKS_PURCHASE, "scheduled_change_blocks_purchase");
-
-    public static final CheckoutProblemCode DISCOUNT_INELIGIBLE =
-            new CheckoutProblemCode(Value.DISCOUNT_INELIGIBLE, "discount_ineligible");
-
-    public static final CheckoutProblemCode BILLING_CYCLE_ANCHOR_MUST_BE_FUTURE =
-            new CheckoutProblemCode(Value.BILLING_CYCLE_ANCHOR_MUST_BE_FUTURE, "billing_cycle_anchor_must_be_future");
-
     public static final CheckoutProblemCode END_DATE_NEEDS_NEW_SUBSCRIPTION =
             new CheckoutProblemCode(Value.END_DATE_NEEDS_NEW_SUBSCRIPTION, "end_date_needs_new_subscription");
-
-    public static final CheckoutProblemCode ADD_ON_INTERVAL_MISMATCH =
-            new CheckoutProblemCode(Value.ADD_ON_INTERVAL_MISMATCH, "add_on_interval_mismatch");
-
-    public static final CheckoutProblemCode PRICE_UNAVAILABLE =
-            new CheckoutProblemCode(Value.PRICE_UNAVAILABLE, "price_unavailable");
 
     public static final CheckoutProblemCode SCHEDULED_CHANGE_PENDING =
             new CheckoutProblemCode(Value.SCHEDULED_CHANGE_PENDING, "scheduled_change_pending");
 
     public static final CheckoutProblemCode PLAN_UNAVAILABLE =
             new CheckoutProblemCode(Value.PLAN_UNAVAILABLE, "plan_unavailable");
-
-    public static final CheckoutProblemCode TRIAL_EXCLUDES_USAGE_BASED =
-            new CheckoutProblemCode(Value.TRIAL_EXCLUDES_USAGE_BASED, "trial_excludes_usage_based");
 
     public static final CheckoutProblemCode OPT_IN_REQUIRED =
             new CheckoutProblemCode(Value.OPT_IN_REQUIRED, "opt_in_required");
@@ -187,30 +193,68 @@ public final class CheckoutProblemCode {
                 return visitor.visitBillingStartDateTooFarInPast();
             case FREE_FIRST_PERIOD_ACTIVATES_ON_PAYMENT:
                 return visitor.visitFreeFirstPeriodActivatesOnPayment();
-            case PAY_IN_ADVANCE_REQUIRED:
-                return visitor.visitPayInAdvanceRequired();
             case INVOICED_SUBSCRIPTION_NEEDS_NEW_SUBSCRIPTION:
                 return visitor.visitInvoicedSubscriptionNeedsNewSubscription();
             case CHECKOUT_SUPERSEDED:
                 return visitor.visitCheckoutSuperseded();
-            case USAGE_OVER_LIMIT:
-                return visitor.visitUsageOverLimit();
             case SELECTION_INVALID:
                 return visitor.visitSelectionInvalid();
             case BILLING_CYCLE_ANCHOR_NEEDS_NEW_SUBSCRIPTION:
                 return visitor.visitBillingCycleAnchorNeedsNewSubscription();
             case ADD_ON_UNAVAILABLE:
                 return visitor.visitAddOnUnavailable();
-            case BILLING_START_DATE_NEEDS_NEW_SUBSCRIPTION:
-                return visitor.visitBillingStartDateNeedsNewSubscription();
             case INVOICE_EMAIL_REQUIRED:
                 return visitor.visitInvoiceEmailRequired();
-            case TRIAL_END_TOO_FAR:
-                return visitor.visitTrialEndTooFar();
             case END_DATE_NOT_AFTER_RENEWAL_DATE:
                 return visitor.visitEndDateNotAfterRenewalDate();
             case BILLING_START_DATE_NOT_BEFORE_RENEWAL_DATE:
                 return visitor.visitBillingStartDateNotBeforeRenewalDate();
+            case USAGE_PRICE_MISSING_FOR_INTERVAL:
+                return visitor.visitUsagePriceMissingForInterval();
+            case END_DATE_MUST_BE_FUTURE:
+                return visitor.visitEndDateMustBeFuture();
+            case CUSTOM_CREDIT_AMOUNT_OUT_OF_RANGE:
+                return visitor.visitCustomCreditAmountOutOfRange();
+            case PAYMENT_METHOD_REQUIRED:
+                return visitor.visitPaymentMethodRequired();
+            case INVOICED_SUBSCRIPTION_REQUIRES_PLAN:
+                return visitor.visitInvoicedSubscriptionRequiresPlan();
+            case CREDIT_BUNDLE_UNAVAILABLE:
+                return visitor.visitCreditBundleUnavailable();
+            case PLAN_NOT_TRIALABLE:
+                return visitor.visitPlanNotTrialable();
+            case ADD_ON_REQUIRES_BILLED_PLAN:
+                return visitor.visitAddOnRequiresBilledPlan();
+            case CREDIT_BUNDLE_INCOMPATIBLE:
+                return visitor.visitCreditBundleIncompatible();
+            case PROVIDER_REJECTED:
+                return visitor.visitProviderRejected();
+            case CUSTOM_CREDIT_AMOUNT_UNAVAILABLE:
+                return visitor.visitCustomCreditAmountUnavailable();
+            case BILLING_CYCLE_ANCHOR_CONFLICTS_WITH_TRIAL:
+                return visitor.visitBillingCycleAnchorConflictsWithTrial();
+            case TRIAL_EXCLUDES_ADD_ONS:
+                return visitor.visitTrialExcludesAddOns();
+            case SCHEDULED_CHANGE_BLOCKS_PURCHASE:
+                return visitor.visitScheduledChangeBlocksPurchase();
+            case DISCOUNT_INELIGIBLE:
+                return visitor.visitDiscountIneligible();
+            case BILLING_CYCLE_ANCHOR_MUST_BE_FUTURE:
+                return visitor.visitBillingCycleAnchorMustBeFuture();
+            case ADD_ON_INTERVAL_MISMATCH:
+                return visitor.visitAddOnIntervalMismatch();
+            case PRICE_UNAVAILABLE:
+                return visitor.visitPriceUnavailable();
+            case TRIAL_EXCLUDES_USAGE_BASED:
+                return visitor.visitTrialExcludesUsageBased();
+            case PAY_IN_ADVANCE_REQUIRED:
+                return visitor.visitPayInAdvanceRequired();
+            case USAGE_OVER_LIMIT:
+                return visitor.visitUsageOverLimit();
+            case BILLING_START_DATE_NEEDS_NEW_SUBSCRIPTION:
+                return visitor.visitBillingStartDateNeedsNewSubscription();
+            case TRIAL_END_TOO_FAR:
+                return visitor.visitTrialEndTooFar();
             case PAY_IN_ADVANCE_PRICE_INVALID:
                 return visitor.visitPayInAdvancePriceInvalid();
             case BILLING_START_DATE_NEEDS_RENEWAL_DATE:
@@ -219,64 +263,30 @@ public final class CheckoutProblemCode {
                 return visitor.visitCurrencyMismatch();
             case TRIAL_END_MUST_BE_FUTURE:
                 return visitor.visitTrialEndMustBeFuture();
-            case USAGE_PRICE_MISSING_FOR_INTERVAL:
-                return visitor.visitUsagePriceMissingForInterval();
             case BILLING_CYCLE_ANCHOR_WITHOUT_PLAN:
                 return visitor.visitBillingCycleAnchorWithoutPlan();
-            case END_DATE_MUST_BE_FUTURE:
-                return visitor.visitEndDateMustBeFuture();
-            case PAYMENT_METHOD_REQUIRED:
-                return visitor.visitPaymentMethodRequired();
             case CUSTOM_FIELD_REQUIRED:
                 return visitor.visitCustomFieldRequired();
-            case INVOICED_SUBSCRIPTION_REQUIRES_PLAN:
-                return visitor.visitInvoicedSubscriptionRequiresPlan();
-            case CREDIT_BUNDLE_UNAVAILABLE:
-                return visitor.visitCreditBundleUnavailable();
             case PRORATE_FIRST_PERIOD_WITHOUT_ANCHOR:
                 return visitor.visitProrateFirstPeriodWithoutAnchor();
             case BILLING_START_DATE_MUST_BE_PAST:
                 return visitor.visitBillingStartDateMustBePast();
-            case PLAN_NOT_TRIALABLE:
-                return visitor.visitPlanNotTrialable();
-            case ADD_ON_REQUIRES_BILLED_PLAN:
-                return visitor.visitAddOnRequiresBilledPlan();
             case ADD_ON_CONFLICTS_WITH_PLAN:
                 return visitor.visitAddOnConflictsWithPlan();
-            case CREDIT_BUNDLE_INCOMPATIBLE:
-                return visitor.visitCreditBundleIncompatible();
-            case PROVIDER_REJECTED:
-                return visitor.visitProviderRejected();
-            case BILLING_CYCLE_ANCHOR_CONFLICTS_WITH_TRIAL:
-                return visitor.visitBillingCycleAnchorConflictsWithTrial();
             case CREDIT_BUNDLES_ACTIVATE_ON_PAYMENT:
                 return visitor.visitCreditBundlesActivateOnPayment();
-            case TRIAL_EXCLUDES_ADD_ONS:
-                return visitor.visitTrialExcludesAddOns();
             case SUBSCRIPTION_CURRENCY_CHANGE:
                 return visitor.visitSubscriptionCurrencyChange();
             case DOWNGRADE_NOT_PERMITTED:
                 return visitor.visitDowngradeNotPermitted();
             case INVOICED_SUBSCRIPTION_CONFLICTS_WITH_TRIAL:
                 return visitor.visitInvoicedSubscriptionConflictsWithTrial();
-            case SCHEDULED_CHANGE_BLOCKS_PURCHASE:
-                return visitor.visitScheduledChangeBlocksPurchase();
-            case DISCOUNT_INELIGIBLE:
-                return visitor.visitDiscountIneligible();
-            case BILLING_CYCLE_ANCHOR_MUST_BE_FUTURE:
-                return visitor.visitBillingCycleAnchorMustBeFuture();
             case END_DATE_NEEDS_NEW_SUBSCRIPTION:
                 return visitor.visitEndDateNeedsNewSubscription();
-            case ADD_ON_INTERVAL_MISMATCH:
-                return visitor.visitAddOnIntervalMismatch();
-            case PRICE_UNAVAILABLE:
-                return visitor.visitPriceUnavailable();
             case SCHEDULED_CHANGE_PENDING:
                 return visitor.visitScheduledChangePending();
             case PLAN_UNAVAILABLE:
                 return visitor.visitPlanUnavailable();
-            case TRIAL_EXCLUDES_USAGE_BASED:
-                return visitor.visitTrialExcludesUsageBased();
             case OPT_IN_REQUIRED:
                 return visitor.visitOptInRequired();
             case UNKNOWN:
@@ -292,30 +302,68 @@ public final class CheckoutProblemCode {
                 return BILLING_START_DATE_TOO_FAR_IN_PAST;
             case "free_first_period_activates_on_payment":
                 return FREE_FIRST_PERIOD_ACTIVATES_ON_PAYMENT;
-            case "pay_in_advance_required":
-                return PAY_IN_ADVANCE_REQUIRED;
             case "invoiced_subscription_needs_new_subscription":
                 return INVOICED_SUBSCRIPTION_NEEDS_NEW_SUBSCRIPTION;
             case "checkout_superseded":
                 return CHECKOUT_SUPERSEDED;
-            case "usage_over_limit":
-                return USAGE_OVER_LIMIT;
             case "selection_invalid":
                 return SELECTION_INVALID;
             case "billing_cycle_anchor_needs_new_subscription":
                 return BILLING_CYCLE_ANCHOR_NEEDS_NEW_SUBSCRIPTION;
             case "add_on_unavailable":
                 return ADD_ON_UNAVAILABLE;
-            case "billing_start_date_needs_new_subscription":
-                return BILLING_START_DATE_NEEDS_NEW_SUBSCRIPTION;
             case "invoice_email_required":
                 return INVOICE_EMAIL_REQUIRED;
-            case "trial_end_too_far":
-                return TRIAL_END_TOO_FAR;
             case "end_date_not_after_renewal_date":
                 return END_DATE_NOT_AFTER_RENEWAL_DATE;
             case "billing_start_date_not_before_renewal_date":
                 return BILLING_START_DATE_NOT_BEFORE_RENEWAL_DATE;
+            case "usage_price_missing_for_interval":
+                return USAGE_PRICE_MISSING_FOR_INTERVAL;
+            case "end_date_must_be_future":
+                return END_DATE_MUST_BE_FUTURE;
+            case "custom_credit_amount_out_of_range":
+                return CUSTOM_CREDIT_AMOUNT_OUT_OF_RANGE;
+            case "payment_method_required":
+                return PAYMENT_METHOD_REQUIRED;
+            case "invoiced_subscription_requires_plan":
+                return INVOICED_SUBSCRIPTION_REQUIRES_PLAN;
+            case "credit_bundle_unavailable":
+                return CREDIT_BUNDLE_UNAVAILABLE;
+            case "plan_not_trialable":
+                return PLAN_NOT_TRIALABLE;
+            case "add_on_requires_billed_plan":
+                return ADD_ON_REQUIRES_BILLED_PLAN;
+            case "credit_bundle_incompatible":
+                return CREDIT_BUNDLE_INCOMPATIBLE;
+            case "provider_rejected":
+                return PROVIDER_REJECTED;
+            case "custom_credit_amount_unavailable":
+                return CUSTOM_CREDIT_AMOUNT_UNAVAILABLE;
+            case "billing_cycle_anchor_conflicts_with_trial":
+                return BILLING_CYCLE_ANCHOR_CONFLICTS_WITH_TRIAL;
+            case "trial_excludes_add_ons":
+                return TRIAL_EXCLUDES_ADD_ONS;
+            case "scheduled_change_blocks_purchase":
+                return SCHEDULED_CHANGE_BLOCKS_PURCHASE;
+            case "discount_ineligible":
+                return DISCOUNT_INELIGIBLE;
+            case "billing_cycle_anchor_must_be_future":
+                return BILLING_CYCLE_ANCHOR_MUST_BE_FUTURE;
+            case "add_on_interval_mismatch":
+                return ADD_ON_INTERVAL_MISMATCH;
+            case "price_unavailable":
+                return PRICE_UNAVAILABLE;
+            case "trial_excludes_usage_based":
+                return TRIAL_EXCLUDES_USAGE_BASED;
+            case "pay_in_advance_required":
+                return PAY_IN_ADVANCE_REQUIRED;
+            case "usage_over_limit":
+                return USAGE_OVER_LIMIT;
+            case "billing_start_date_needs_new_subscription":
+                return BILLING_START_DATE_NEEDS_NEW_SUBSCRIPTION;
+            case "trial_end_too_far":
+                return TRIAL_END_TOO_FAR;
             case "pay_in_advance_price_invalid":
                 return PAY_IN_ADVANCE_PRICE_INVALID;
             case "billing_start_date_needs_renewal_date":
@@ -324,64 +372,30 @@ public final class CheckoutProblemCode {
                 return CURRENCY_MISMATCH;
             case "trial_end_must_be_future":
                 return TRIAL_END_MUST_BE_FUTURE;
-            case "usage_price_missing_for_interval":
-                return USAGE_PRICE_MISSING_FOR_INTERVAL;
             case "billing_cycle_anchor_without_plan":
                 return BILLING_CYCLE_ANCHOR_WITHOUT_PLAN;
-            case "end_date_must_be_future":
-                return END_DATE_MUST_BE_FUTURE;
-            case "payment_method_required":
-                return PAYMENT_METHOD_REQUIRED;
             case "custom_field_required":
                 return CUSTOM_FIELD_REQUIRED;
-            case "invoiced_subscription_requires_plan":
-                return INVOICED_SUBSCRIPTION_REQUIRES_PLAN;
-            case "credit_bundle_unavailable":
-                return CREDIT_BUNDLE_UNAVAILABLE;
             case "prorate_first_period_without_anchor":
                 return PRORATE_FIRST_PERIOD_WITHOUT_ANCHOR;
             case "billing_start_date_must_be_past":
                 return BILLING_START_DATE_MUST_BE_PAST;
-            case "plan_not_trialable":
-                return PLAN_NOT_TRIALABLE;
-            case "add_on_requires_billed_plan":
-                return ADD_ON_REQUIRES_BILLED_PLAN;
             case "add_on_conflicts_with_plan":
                 return ADD_ON_CONFLICTS_WITH_PLAN;
-            case "credit_bundle_incompatible":
-                return CREDIT_BUNDLE_INCOMPATIBLE;
-            case "provider_rejected":
-                return PROVIDER_REJECTED;
-            case "billing_cycle_anchor_conflicts_with_trial":
-                return BILLING_CYCLE_ANCHOR_CONFLICTS_WITH_TRIAL;
             case "credit_bundles_activate_on_payment":
                 return CREDIT_BUNDLES_ACTIVATE_ON_PAYMENT;
-            case "trial_excludes_add_ons":
-                return TRIAL_EXCLUDES_ADD_ONS;
             case "subscription_currency_change":
                 return SUBSCRIPTION_CURRENCY_CHANGE;
             case "downgrade_not_permitted":
                 return DOWNGRADE_NOT_PERMITTED;
             case "invoiced_subscription_conflicts_with_trial":
                 return INVOICED_SUBSCRIPTION_CONFLICTS_WITH_TRIAL;
-            case "scheduled_change_blocks_purchase":
-                return SCHEDULED_CHANGE_BLOCKS_PURCHASE;
-            case "discount_ineligible":
-                return DISCOUNT_INELIGIBLE;
-            case "billing_cycle_anchor_must_be_future":
-                return BILLING_CYCLE_ANCHOR_MUST_BE_FUTURE;
             case "end_date_needs_new_subscription":
                 return END_DATE_NEEDS_NEW_SUBSCRIPTION;
-            case "add_on_interval_mismatch":
-                return ADD_ON_INTERVAL_MISMATCH;
-            case "price_unavailable":
-                return PRICE_UNAVAILABLE;
             case "scheduled_change_pending":
                 return SCHEDULED_CHANGE_PENDING;
             case "plan_unavailable":
                 return PLAN_UNAVAILABLE;
-            case "trial_excludes_usage_based":
-                return TRIAL_EXCLUDES_USAGE_BASED;
             case "opt_in_required":
                 return OPT_IN_REQUIRED;
             default:
@@ -425,6 +439,10 @@ public final class CheckoutProblemCode {
         CREDIT_BUNDLES_ACTIVATE_ON_PAYMENT,
 
         CURRENCY_MISMATCH,
+
+        CUSTOM_CREDIT_AMOUNT_OUT_OF_RANGE,
+
+        CUSTOM_CREDIT_AMOUNT_UNAVAILABLE,
 
         CUSTOM_FIELD_REQUIRED,
 
@@ -525,6 +543,10 @@ public final class CheckoutProblemCode {
         T visitCreditBundlesActivateOnPayment();
 
         T visitCurrencyMismatch();
+
+        T visitCustomCreditAmountOutOfRange();
+
+        T visitCustomCreditAmountUnavailable();
 
         T visitCustomFieldRequired();
 

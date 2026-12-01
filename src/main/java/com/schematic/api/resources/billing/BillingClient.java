@@ -5,9 +5,11 @@ package com.schematic.api.resources.billing;
 
 import com.schematic.api.core.ClientOptions;
 import com.schematic.api.core.RequestOptions;
+import com.schematic.api.resources.billing.requests.ApplyDiscountRequestBody;
 import com.schematic.api.resources.billing.requests.CountBillingInvoicesRequest;
 import com.schematic.api.resources.billing.requests.CountBillingProductsRequest;
 import com.schematic.api.resources.billing.requests.CountCustomersRequest;
+import com.schematic.api.resources.billing.requests.CountDiscountsRequest;
 import com.schematic.api.resources.billing.requests.CreateBillingCustomerRequestBody;
 import com.schematic.api.resources.billing.requests.CreateBillingPriceRequestBody;
 import com.schematic.api.resources.billing.requests.CreateBillingProductRequestBody;
@@ -23,6 +25,7 @@ import com.schematic.api.resources.billing.requests.ListBillingProductsRequest;
 import com.schematic.api.resources.billing.requests.ListCompanyBillingProfilesRequest;
 import com.schematic.api.resources.billing.requests.ListCouponsRequest;
 import com.schematic.api.resources.billing.requests.ListCustomersWithSubscriptionsRequest;
+import com.schematic.api.resources.billing.requests.ListDiscountsRequest;
 import com.schematic.api.resources.billing.requests.ListInvoicesRequest;
 import com.schematic.api.resources.billing.requests.ListMetersRequest;
 import com.schematic.api.resources.billing.requests.ListPaymentMethodsRequest;
@@ -32,11 +35,15 @@ import com.schematic.api.resources.billing.requests.UpdateBillingSettingsRequest
 import com.schematic.api.resources.billing.requests.UpdateCompanyBillingProfileRequestBody;
 import com.schematic.api.resources.billing.requests.UpdateCompanyTrialRequestBody;
 import com.schematic.api.resources.billing.requests.UploadContractDocumentRequest;
+import com.schematic.api.resources.billing.types.ApplyCompanyDiscountResponse;
+import com.schematic.api.resources.billing.types.ArchiveDiscountResponse;
 import com.schematic.api.resources.billing.types.ChargeNativeInvoiceResponse;
 import com.schematic.api.resources.billing.types.ConvertCompanyTrialResponse;
 import com.schematic.api.resources.billing.types.CountBillingInvoicesResponse;
 import com.schematic.api.resources.billing.types.CountBillingProductsResponse;
 import com.schematic.api.resources.billing.types.CountCustomersResponse;
+import com.schematic.api.resources.billing.types.CountDiscountsResponse;
+import com.schematic.api.resources.billing.types.CreateDiscountResponse;
 import com.schematic.api.resources.billing.types.DeleteBillingCouponResponse;
 import com.schematic.api.resources.billing.types.DeleteBillingCustomerResponse;
 import com.schematic.api.resources.billing.types.DeleteBillingInvoiceResponse;
@@ -59,6 +66,7 @@ import com.schematic.api.resources.billing.types.ListBillingProductsResponse;
 import com.schematic.api.resources.billing.types.ListCompanyBillingProfilesResponse;
 import com.schematic.api.resources.billing.types.ListCouponsResponse;
 import com.schematic.api.resources.billing.types.ListCustomersWithSubscriptionsResponse;
+import com.schematic.api.resources.billing.types.ListDiscountsResponse;
 import com.schematic.api.resources.billing.types.ListInvoicesResponse;
 import com.schematic.api.resources.billing.types.ListMetersResponse;
 import com.schematic.api.resources.billing.types.ListPaymentMethodsResponse;
@@ -70,6 +78,7 @@ import com.schematic.api.resources.billing.types.StartCompanyTrialResponse;
 import com.schematic.api.resources.billing.types.UpdateBillingSettingsResponse;
 import com.schematic.api.resources.billing.types.UpdateCompanyBillingProfileResponse;
 import com.schematic.api.resources.billing.types.UpdateCompanyTrialResponse;
+import com.schematic.api.resources.billing.types.UpdateDiscountResponse;
 import com.schematic.api.resources.billing.types.UploadContractDocumentResponse;
 import com.schematic.api.resources.billing.types.UpsertBillingCouponResponse;
 import com.schematic.api.resources.billing.types.UpsertBillingCustomerResponse;
@@ -80,6 +89,7 @@ import com.schematic.api.resources.billing.types.UpsertBillingSubscriptionRespon
 import com.schematic.api.resources.billing.types.UpsertInvoiceResponse;
 import com.schematic.api.resources.billing.types.UpsertPaymentMethodResponse;
 import com.schematic.api.resources.billing.types.VoidNativeInvoiceResponse;
+import com.schematic.api.types.UpsertDiscountRequestBody;
 import java.io.File;
 import java.io.InputStream;
 import okhttp3.MediaType;
@@ -185,6 +195,65 @@ public class BillingClient {
 
     public CountCustomersResponse countCustomers(CountCustomersRequest request, RequestOptions requestOptions) {
         return this.rawClient.countCustomers(request, requestOptions).body();
+    }
+
+    public ListDiscountsResponse listDiscounts() {
+        return this.rawClient.listDiscounts().body();
+    }
+
+    public ListDiscountsResponse listDiscounts(RequestOptions requestOptions) {
+        return this.rawClient.listDiscounts(requestOptions).body();
+    }
+
+    public ListDiscountsResponse listDiscounts(ListDiscountsRequest request) {
+        return this.rawClient.listDiscounts(request).body();
+    }
+
+    public ListDiscountsResponse listDiscounts(ListDiscountsRequest request, RequestOptions requestOptions) {
+        return this.rawClient.listDiscounts(request, requestOptions).body();
+    }
+
+    public CreateDiscountResponse createDiscount(UpsertDiscountRequestBody request) {
+        return this.rawClient.createDiscount(request).body();
+    }
+
+    public CreateDiscountResponse createDiscount(UpsertDiscountRequestBody request, RequestOptions requestOptions) {
+        return this.rawClient.createDiscount(request, requestOptions).body();
+    }
+
+    public UpdateDiscountResponse updateDiscount(String discountId, UpsertDiscountRequestBody request) {
+        return this.rawClient.updateDiscount(discountId, request).body();
+    }
+
+    public UpdateDiscountResponse updateDiscount(
+            String discountId, UpsertDiscountRequestBody request, RequestOptions requestOptions) {
+        return this.rawClient
+                .updateDiscount(discountId, request, requestOptions)
+                .body();
+    }
+
+    public ArchiveDiscountResponse archiveDiscount(String discountId) {
+        return this.rawClient.archiveDiscount(discountId).body();
+    }
+
+    public ArchiveDiscountResponse archiveDiscount(String discountId, RequestOptions requestOptions) {
+        return this.rawClient.archiveDiscount(discountId, requestOptions).body();
+    }
+
+    public CountDiscountsResponse countDiscounts() {
+        return this.rawClient.countDiscounts().body();
+    }
+
+    public CountDiscountsResponse countDiscounts(RequestOptions requestOptions) {
+        return this.rawClient.countDiscounts(requestOptions).body();
+    }
+
+    public CountDiscountsResponse countDiscounts(CountDiscountsRequest request) {
+        return this.rawClient.countDiscounts(request).body();
+    }
+
+    public CountDiscountsResponse countDiscounts(CountDiscountsRequest request, RequestOptions requestOptions) {
+        return this.rawClient.countDiscounts(request, requestOptions).body();
     }
 
     public ListInvoicesResponse listInvoices(ListInvoicesRequest request) {
@@ -519,6 +588,27 @@ public class BillingClient {
             String companyId, RequestOptions requestOptions) {
         return this.rawClient
                 .getCompanyNativeSubscription(companyId, requestOptions)
+                .body();
+    }
+
+    public ApplyCompanyDiscountResponse applyCompanyDiscount(String companyId, ApplyDiscountRequestBody request) {
+        return this.rawClient.applyCompanyDiscount(companyId, request).body();
+    }
+
+    public ApplyCompanyDiscountResponse applyCompanyDiscount(
+            String companyId, ApplyDiscountRequestBody request, RequestOptions requestOptions) {
+        return this.rawClient
+                .applyCompanyDiscount(companyId, request, requestOptions)
+                .body();
+    }
+
+    public void endAppliedDiscount(String companyId, String appliedDiscountId) {
+        this.rawClient.endAppliedDiscount(companyId, appliedDiscountId).body();
+    }
+
+    public void endAppliedDiscount(String companyId, String appliedDiscountId, RequestOptions requestOptions) {
+        this.rawClient
+                .endAppliedDiscount(companyId, appliedDiscountId, requestOptions)
                 .body();
     }
 

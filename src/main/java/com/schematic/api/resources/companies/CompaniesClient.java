@@ -18,6 +18,7 @@ import com.schematic.api.resources.companies.requests.GetActiveCompanySubscripti
 import com.schematic.api.resources.companies.requests.GetBillingEntityChildSubscriptionsRequest;
 import com.schematic.api.resources.companies.requests.GetCompanyBillingEntityRequest;
 import com.schematic.api.resources.companies.requests.GetCompanyInferenceCostRequest;
+import com.schematic.api.resources.companies.requests.GetCompanyInferenceUsageRequest;
 import com.schematic.api.resources.companies.requests.GetEntityTraitValuesRequest;
 import com.schematic.api.resources.companies.requests.GetOrCreateCompanyMembershipRequestBody;
 import com.schematic.api.resources.companies.requests.ListCompaniesRequest;
@@ -53,6 +54,7 @@ import com.schematic.api.resources.companies.types.GetBillingEntityChildSubscrip
 import com.schematic.api.resources.companies.types.GetBillingEntitySettingsResponse;
 import com.schematic.api.resources.companies.types.GetCompanyBillingEntityResponse;
 import com.schematic.api.resources.companies.types.GetCompanyInferenceCostResponse;
+import com.schematic.api.resources.companies.types.GetCompanyInferenceUsageResponse;
 import com.schematic.api.resources.companies.types.GetCompanyResponse;
 import com.schematic.api.resources.companies.types.GetEntityTraitDefinitionResponse;
 import com.schematic.api.resources.companies.types.GetEntityTraitDefinitionUsageResponse;
@@ -166,6 +168,28 @@ public class CompaniesClient {
             String companyId, GetCompanyInferenceCostRequest request, RequestOptions requestOptions) {
         return this.rawClient
                 .getCompanyInferenceCost(companyId, request, requestOptions)
+                .body();
+    }
+
+    public GetCompanyInferenceUsageResponse getCompanyInferenceUsage(String companyId) {
+        return this.rawClient.getCompanyInferenceUsage(companyId).body();
+    }
+
+    public GetCompanyInferenceUsageResponse getCompanyInferenceUsage(String companyId, RequestOptions requestOptions) {
+        return this.rawClient
+                .getCompanyInferenceUsage(companyId, requestOptions)
+                .body();
+    }
+
+    public GetCompanyInferenceUsageResponse getCompanyInferenceUsage(
+            String companyId, GetCompanyInferenceUsageRequest request) {
+        return this.rawClient.getCompanyInferenceUsage(companyId, request).body();
+    }
+
+    public GetCompanyInferenceUsageResponse getCompanyInferenceUsage(
+            String companyId, GetCompanyInferenceUsageRequest request, RequestOptions requestOptions) {
+        return this.rawClient
+                .getCompanyInferenceUsage(companyId, request, requestOptions)
                 .body();
     }
 

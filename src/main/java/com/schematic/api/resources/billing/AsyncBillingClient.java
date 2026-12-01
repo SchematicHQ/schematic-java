@@ -6,9 +6,11 @@ package com.schematic.api.resources.billing;
 import com.schematic.api.core.BaseSchematicHttpResponse;
 import com.schematic.api.core.ClientOptions;
 import com.schematic.api.core.RequestOptions;
+import com.schematic.api.resources.billing.requests.ApplyDiscountRequestBody;
 import com.schematic.api.resources.billing.requests.CountBillingInvoicesRequest;
 import com.schematic.api.resources.billing.requests.CountBillingProductsRequest;
 import com.schematic.api.resources.billing.requests.CountCustomersRequest;
+import com.schematic.api.resources.billing.requests.CountDiscountsRequest;
 import com.schematic.api.resources.billing.requests.CreateBillingCustomerRequestBody;
 import com.schematic.api.resources.billing.requests.CreateBillingPriceRequestBody;
 import com.schematic.api.resources.billing.requests.CreateBillingProductRequestBody;
@@ -24,6 +26,7 @@ import com.schematic.api.resources.billing.requests.ListBillingProductsRequest;
 import com.schematic.api.resources.billing.requests.ListCompanyBillingProfilesRequest;
 import com.schematic.api.resources.billing.requests.ListCouponsRequest;
 import com.schematic.api.resources.billing.requests.ListCustomersWithSubscriptionsRequest;
+import com.schematic.api.resources.billing.requests.ListDiscountsRequest;
 import com.schematic.api.resources.billing.requests.ListInvoicesRequest;
 import com.schematic.api.resources.billing.requests.ListMetersRequest;
 import com.schematic.api.resources.billing.requests.ListPaymentMethodsRequest;
@@ -33,11 +36,15 @@ import com.schematic.api.resources.billing.requests.UpdateBillingSettingsRequest
 import com.schematic.api.resources.billing.requests.UpdateCompanyBillingProfileRequestBody;
 import com.schematic.api.resources.billing.requests.UpdateCompanyTrialRequestBody;
 import com.schematic.api.resources.billing.requests.UploadContractDocumentRequest;
+import com.schematic.api.resources.billing.types.ApplyCompanyDiscountResponse;
+import com.schematic.api.resources.billing.types.ArchiveDiscountResponse;
 import com.schematic.api.resources.billing.types.ChargeNativeInvoiceResponse;
 import com.schematic.api.resources.billing.types.ConvertCompanyTrialResponse;
 import com.schematic.api.resources.billing.types.CountBillingInvoicesResponse;
 import com.schematic.api.resources.billing.types.CountBillingProductsResponse;
 import com.schematic.api.resources.billing.types.CountCustomersResponse;
+import com.schematic.api.resources.billing.types.CountDiscountsResponse;
+import com.schematic.api.resources.billing.types.CreateDiscountResponse;
 import com.schematic.api.resources.billing.types.DeleteBillingCouponResponse;
 import com.schematic.api.resources.billing.types.DeleteBillingCustomerResponse;
 import com.schematic.api.resources.billing.types.DeleteBillingInvoiceResponse;
@@ -60,6 +67,7 @@ import com.schematic.api.resources.billing.types.ListBillingProductsResponse;
 import com.schematic.api.resources.billing.types.ListCompanyBillingProfilesResponse;
 import com.schematic.api.resources.billing.types.ListCouponsResponse;
 import com.schematic.api.resources.billing.types.ListCustomersWithSubscriptionsResponse;
+import com.schematic.api.resources.billing.types.ListDiscountsResponse;
 import com.schematic.api.resources.billing.types.ListInvoicesResponse;
 import com.schematic.api.resources.billing.types.ListMetersResponse;
 import com.schematic.api.resources.billing.types.ListPaymentMethodsResponse;
@@ -71,6 +79,7 @@ import com.schematic.api.resources.billing.types.StartCompanyTrialResponse;
 import com.schematic.api.resources.billing.types.UpdateBillingSettingsResponse;
 import com.schematic.api.resources.billing.types.UpdateCompanyBillingProfileResponse;
 import com.schematic.api.resources.billing.types.UpdateCompanyTrialResponse;
+import com.schematic.api.resources.billing.types.UpdateDiscountResponse;
 import com.schematic.api.resources.billing.types.UploadContractDocumentResponse;
 import com.schematic.api.resources.billing.types.UpsertBillingCouponResponse;
 import com.schematic.api.resources.billing.types.UpsertBillingCustomerResponse;
@@ -81,6 +90,7 @@ import com.schematic.api.resources.billing.types.UpsertBillingSubscriptionRespon
 import com.schematic.api.resources.billing.types.UpsertInvoiceResponse;
 import com.schematic.api.resources.billing.types.UpsertPaymentMethodResponse;
 import com.schematic.api.resources.billing.types.VoidNativeInvoiceResponse;
+import com.schematic.api.types.UpsertDiscountRequestBody;
 import java.io.File;
 import java.io.InputStream;
 import java.util.concurrent.CompletableFuture;
@@ -348,6 +358,179 @@ public class AsyncBillingClient {
         CompletableFuture<BaseSchematicHttpResponse<CountCustomersResponse>> rawFuture =
                 this.rawClient.countCustomers(request, requestOptions);
         CompletableFuture<CountCustomersResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<ListDiscountsResponse> listDiscounts() {
+        CompletableFuture<BaseSchematicHttpResponse<ListDiscountsResponse>> rawFuture = this.rawClient.listDiscounts();
+        CompletableFuture<ListDiscountsResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<ListDiscountsResponse> listDiscounts(RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<ListDiscountsResponse>> rawFuture =
+                this.rawClient.listDiscounts(requestOptions);
+        CompletableFuture<ListDiscountsResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<ListDiscountsResponse> listDiscounts(ListDiscountsRequest request) {
+        CompletableFuture<BaseSchematicHttpResponse<ListDiscountsResponse>> rawFuture =
+                this.rawClient.listDiscounts(request);
+        CompletableFuture<ListDiscountsResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<ListDiscountsResponse> listDiscounts(
+            ListDiscountsRequest request, RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<ListDiscountsResponse>> rawFuture =
+                this.rawClient.listDiscounts(request, requestOptions);
+        CompletableFuture<ListDiscountsResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<CreateDiscountResponse> createDiscount(UpsertDiscountRequestBody request) {
+        CompletableFuture<BaseSchematicHttpResponse<CreateDiscountResponse>> rawFuture =
+                this.rawClient.createDiscount(request);
+        CompletableFuture<CreateDiscountResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<CreateDiscountResponse> createDiscount(
+            UpsertDiscountRequestBody request, RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<CreateDiscountResponse>> rawFuture =
+                this.rawClient.createDiscount(request, requestOptions);
+        CompletableFuture<CreateDiscountResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<UpdateDiscountResponse> updateDiscount(
+            String discountId, UpsertDiscountRequestBody request) {
+        CompletableFuture<BaseSchematicHttpResponse<UpdateDiscountResponse>> rawFuture =
+                this.rawClient.updateDiscount(discountId, request);
+        CompletableFuture<UpdateDiscountResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<UpdateDiscountResponse> updateDiscount(
+            String discountId, UpsertDiscountRequestBody request, RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<UpdateDiscountResponse>> rawFuture =
+                this.rawClient.updateDiscount(discountId, request, requestOptions);
+        CompletableFuture<UpdateDiscountResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<ArchiveDiscountResponse> archiveDiscount(String discountId) {
+        CompletableFuture<BaseSchematicHttpResponse<ArchiveDiscountResponse>> rawFuture =
+                this.rawClient.archiveDiscount(discountId);
+        CompletableFuture<ArchiveDiscountResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<ArchiveDiscountResponse> archiveDiscount(
+            String discountId, RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<ArchiveDiscountResponse>> rawFuture =
+                this.rawClient.archiveDiscount(discountId, requestOptions);
+        CompletableFuture<ArchiveDiscountResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<CountDiscountsResponse> countDiscounts() {
+        CompletableFuture<BaseSchematicHttpResponse<CountDiscountsResponse>> rawFuture =
+                this.rawClient.countDiscounts();
+        CompletableFuture<CountDiscountsResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<CountDiscountsResponse> countDiscounts(RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<CountDiscountsResponse>> rawFuture =
+                this.rawClient.countDiscounts(requestOptions);
+        CompletableFuture<CountDiscountsResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<CountDiscountsResponse> countDiscounts(CountDiscountsRequest request) {
+        CompletableFuture<BaseSchematicHttpResponse<CountDiscountsResponse>> rawFuture =
+                this.rawClient.countDiscounts(request);
+        CompletableFuture<CountDiscountsResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<CountDiscountsResponse> countDiscounts(
+            CountDiscountsRequest request, RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<CountDiscountsResponse>> rawFuture =
+                this.rawClient.countDiscounts(request, requestOptions);
+        CompletableFuture<CountDiscountsResponse> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);
@@ -1233,6 +1416,57 @@ public class AsyncBillingClient {
                 this.rawClient.getCompanyNativeSubscription(companyId, requestOptions);
         CompletableFuture<GetCompanyNativeSubscriptionResponse> future =
                 rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<ApplyCompanyDiscountResponse> applyCompanyDiscount(
+            String companyId, ApplyDiscountRequestBody request) {
+        CompletableFuture<BaseSchematicHttpResponse<ApplyCompanyDiscountResponse>> rawFuture =
+                this.rawClient.applyCompanyDiscount(companyId, request);
+        CompletableFuture<ApplyCompanyDiscountResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<ApplyCompanyDiscountResponse> applyCompanyDiscount(
+            String companyId, ApplyDiscountRequestBody request, RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<ApplyCompanyDiscountResponse>> rawFuture =
+                this.rawClient.applyCompanyDiscount(companyId, request, requestOptions);
+        CompletableFuture<ApplyCompanyDiscountResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<Void> endAppliedDiscount(String companyId, String appliedDiscountId) {
+        CompletableFuture<BaseSchematicHttpResponse<Void>> rawFuture =
+                this.rawClient.endAppliedDiscount(companyId, appliedDiscountId);
+        CompletableFuture<Void> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<Void> endAppliedDiscount(
+            String companyId, String appliedDiscountId, RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<Void>> rawFuture =
+                this.rawClient.endAppliedDiscount(companyId, appliedDiscountId, requestOptions);
+        CompletableFuture<Void> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);

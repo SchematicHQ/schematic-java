@@ -15,7 +15,9 @@ import com.schematic.api.resources.integrationsapi.types.ClaimStripeSandboxKeysR
 import com.schematic.api.resources.integrationsapi.types.GetIntegrationWebhookUrlResponse;
 import com.schematic.api.resources.integrationsapi.types.GetStripeSandboxClaimLinkResponse;
 import com.schematic.api.resources.integrationsapi.types.GetStripeSandboxKeysResponse;
+import com.schematic.api.resources.integrationsapi.types.GetZuoraCalloutSigningSecretResponse;
 import com.schematic.api.resources.integrationsapi.types.GetZuoraConnectionHealthResponse;
+import com.schematic.api.resources.integrationsapi.types.GetZuoraNotificationsResponse;
 import com.schematic.api.resources.integrationsapi.types.InstallIntegrationResponse;
 import com.schematic.api.resources.integrationsapi.types.InstallStripeClaimableSandboxResponse;
 import com.schematic.api.resources.integrationsapi.types.InstallStripeResponse;
@@ -422,6 +424,33 @@ public class AsyncIntegrationsapiClient {
         return future;
     }
 
+    public CompletableFuture<GetZuoraCalloutSigningSecretResponse> getZuoraCalloutSigningSecret() {
+        CompletableFuture<BaseSchematicHttpResponse<GetZuoraCalloutSigningSecretResponse>> rawFuture =
+                this.rawClient.getZuoraCalloutSigningSecret();
+        CompletableFuture<GetZuoraCalloutSigningSecretResponse> future =
+                rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<GetZuoraCalloutSigningSecretResponse> getZuoraCalloutSigningSecret(
+            RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<GetZuoraCalloutSigningSecretResponse>> rawFuture =
+                this.rawClient.getZuoraCalloutSigningSecret(requestOptions);
+        CompletableFuture<GetZuoraCalloutSigningSecretResponse> future =
+                rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
     public CompletableFuture<GetZuoraConnectionHealthResponse> getZuoraConnectionHealth() {
         CompletableFuture<BaseSchematicHttpResponse<GetZuoraConnectionHealthResponse>> rawFuture =
                 this.rawClient.getZuoraConnectionHealth();
@@ -438,6 +467,30 @@ public class AsyncIntegrationsapiClient {
         CompletableFuture<BaseSchematicHttpResponse<GetZuoraConnectionHealthResponse>> rawFuture =
                 this.rawClient.getZuoraConnectionHealth(requestOptions);
         CompletableFuture<GetZuoraConnectionHealthResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<GetZuoraNotificationsResponse> getZuoraNotifications() {
+        CompletableFuture<BaseSchematicHttpResponse<GetZuoraNotificationsResponse>> rawFuture =
+                this.rawClient.getZuoraNotifications();
+        CompletableFuture<GetZuoraNotificationsResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<GetZuoraNotificationsResponse> getZuoraNotifications(RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<GetZuoraNotificationsResponse>> rawFuture =
+                this.rawClient.getZuoraNotifications(requestOptions);
+        CompletableFuture<GetZuoraNotificationsResponse> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);

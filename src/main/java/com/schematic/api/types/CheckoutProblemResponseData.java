@@ -27,6 +27,8 @@ public final class CheckoutProblemResponseData {
 
     private final CheckoutProblemCode code;
 
+    private final Optional<String> creditId;
+
     private final Optional<Currency> currency;
 
     private final Optional<String> detail;
@@ -51,6 +53,7 @@ public final class CheckoutProblemResponseData {
             boolean blocking,
             Optional<String> bundleId,
             CheckoutProblemCode code,
+            Optional<String> creditId,
             Optional<Currency> currency,
             Optional<String> detail,
             Optional<String> featureId,
@@ -64,6 +67,7 @@ public final class CheckoutProblemResponseData {
         this.blocking = blocking;
         this.bundleId = bundleId;
         this.code = code;
+        this.creditId = creditId;
         this.currency = currency;
         this.detail = detail;
         this.featureId = featureId;
@@ -92,6 +96,11 @@ public final class CheckoutProblemResponseData {
     @JsonProperty("code")
     public CheckoutProblemCode getCode() {
         return code;
+    }
+
+    @JsonProperty("credit_id")
+    public Optional<String> getCreditId() {
+        return creditId;
     }
 
     /**
@@ -163,6 +172,7 @@ public final class CheckoutProblemResponseData {
         return blocking == other.blocking
                 && bundleId.equals(other.bundleId)
                 && code.equals(other.code)
+                && creditId.equals(other.creditId)
                 && currency.equals(other.currency)
                 && detail.equals(other.detail)
                 && featureId.equals(other.featureId)
@@ -180,6 +190,7 @@ public final class CheckoutProblemResponseData {
                 this.blocking,
                 this.bundleId,
                 this.code,
+                this.creditId,
                 this.currency,
                 this.detail,
                 this.featureId,
@@ -234,6 +245,10 @@ public final class CheckoutProblemResponseData {
         _FinalStage bundleId(Optional<String> bundleId);
 
         _FinalStage bundleId(String bundleId);
+
+        _FinalStage creditId(Optional<String> creditId);
+
+        _FinalStage creditId(String creditId);
 
         /**
          * <p>The currency this problem is about, when it is about one.</p>
@@ -294,6 +309,8 @@ public final class CheckoutProblemResponseData {
 
         private Optional<Currency> currency = Optional.empty();
 
+        private Optional<String> creditId = Optional.empty();
+
         private Optional<String> bundleId = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -305,6 +322,7 @@ public final class CheckoutProblemResponseData {
             blocking(other.getBlocking());
             bundleId(other.getBundleId());
             code(other.getCode());
+            creditId(other.getCreditId());
             currency(other.getCurrency());
             detail(other.getDetail());
             featureId(other.getFeatureId());
@@ -459,6 +477,19 @@ public final class CheckoutProblemResponseData {
         }
 
         @java.lang.Override
+        public _FinalStage creditId(String creditId) {
+            this.creditId = Optional.ofNullable(creditId);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "credit_id", nulls = Nulls.SKIP)
+        public _FinalStage creditId(Optional<String> creditId) {
+            this.creditId = creditId;
+            return this;
+        }
+
+        @java.lang.Override
         public _FinalStage bundleId(String bundleId) {
             this.bundleId = Optional.ofNullable(bundleId);
             return this;
@@ -477,6 +508,7 @@ public final class CheckoutProblemResponseData {
                     blocking,
                     bundleId,
                     code,
+                    creditId,
                     currency,
                     detail,
                     featureId,
@@ -494,6 +526,7 @@ public final class CheckoutProblemResponseData {
             if (key.equalsIgnoreCase("blocking")
                     || key.equalsIgnoreCase("bundle_id")
                     || key.equalsIgnoreCase("code")
+                    || key.equalsIgnoreCase("credit_id")
                     || key.equalsIgnoreCase("currency")
                     || key.equalsIgnoreCase("detail")
                     || key.equalsIgnoreCase("feature_id")

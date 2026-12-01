@@ -29,6 +29,8 @@ public final class PublicCatalogResponseData {
 
     private final List<CatalogCreditBundleResponseData> creditBundles;
 
+    private final List<CatalogCustomCreditAmountResponseData> customCreditAmounts;
+
     private final Optional<CatalogCustomPlanCtaResponseData> customPlanCta;
 
     private final Currency defaultCurrency;
@@ -51,6 +53,7 @@ public final class PublicCatalogResponseData {
             List<CatalogPlanResponseData> addOns,
             CatalogCapabilitiesResponseData capabilities,
             List<CatalogCreditBundleResponseData> creditBundles,
+            List<CatalogCustomCreditAmountResponseData> customCreditAmounts,
             Optional<CatalogCustomPlanCtaResponseData> customPlanCta,
             Currency defaultCurrency,
             Optional<String> description,
@@ -63,6 +66,7 @@ public final class PublicCatalogResponseData {
         this.addOns = addOns;
         this.capabilities = capabilities;
         this.creditBundles = creditBundles;
+        this.customCreditAmounts = customCreditAmounts;
         this.customPlanCta = customPlanCta;
         this.defaultCurrency = defaultCurrency;
         this.description = description;
@@ -87,6 +91,14 @@ public final class PublicCatalogResponseData {
     @JsonProperty("credit_bundles")
     public List<CatalogCreditBundleResponseData> getCreditBundles() {
         return creditBundles;
+    }
+
+    /**
+     * @return Credit types a buyer may purchase in any amount between the minimum and maximum, priced per credit.
+     */
+    @JsonProperty("custom_credit_amounts")
+    public List<CatalogCustomCreditAmountResponseData> getCustomCreditAmounts() {
+        return customCreditAmounts;
     }
 
     /**
@@ -150,6 +162,7 @@ public final class PublicCatalogResponseData {
         return addOns.equals(other.addOns)
                 && capabilities.equals(other.capabilities)
                 && creditBundles.equals(other.creditBundles)
+                && customCreditAmounts.equals(other.customCreditAmounts)
                 && customPlanCta.equals(other.customPlanCta)
                 && defaultCurrency.equals(other.defaultCurrency)
                 && description.equals(other.description)
@@ -166,6 +179,7 @@ public final class PublicCatalogResponseData {
                 this.addOns,
                 this.capabilities,
                 this.creditBundles,
+                this.customCreditAmounts,
                 this.customPlanCta,
                 this.defaultCurrency,
                 this.description,
@@ -226,6 +240,15 @@ public final class PublicCatalogResponseData {
         _FinalStage addAllCreditBundles(List<CatalogCreditBundleResponseData> creditBundles);
 
         /**
+         * <p>Credit types a buyer may purchase in any amount between the minimum and maximum, priced per credit.</p>
+         */
+        _FinalStage customCreditAmounts(List<CatalogCustomCreditAmountResponseData> customCreditAmounts);
+
+        _FinalStage addCustomCreditAmounts(CatalogCustomCreditAmountResponseData customCreditAmounts);
+
+        _FinalStage addAllCustomCreditAmounts(List<CatalogCustomCreditAmountResponseData> customCreditAmounts);
+
+        /**
          * <p>Present when the catalog offers a custom plan; absent when custom plans are hidden.</p>
          */
         _FinalStage customPlanCta(Optional<CatalogCustomPlanCtaResponseData> customPlanCta);
@@ -272,6 +295,8 @@ public final class PublicCatalogResponseData {
 
         private Optional<CatalogCustomPlanCtaResponseData> customPlanCta = Optional.empty();
 
+        private List<CatalogCustomCreditAmountResponseData> customCreditAmounts = new ArrayList<>();
+
         private List<CatalogCreditBundleResponseData> creditBundles = new ArrayList<>();
 
         private List<CatalogPlanResponseData> addOns = new ArrayList<>();
@@ -285,6 +310,7 @@ public final class PublicCatalogResponseData {
             addOns(other.getAddOns());
             capabilities(other.getCapabilities());
             creditBundles(other.getCreditBundles());
+            customCreditAmounts(other.getCustomCreditAmounts());
             customPlanCta(other.getCustomPlanCta());
             defaultCurrency(other.getDefaultCurrency());
             description(other.getDescription());
@@ -411,6 +437,41 @@ public final class PublicCatalogResponseData {
             return this;
         }
 
+        /**
+         * <p>Credit types a buyer may purchase in any amount between the minimum and maximum, priced per credit.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addAllCustomCreditAmounts(List<CatalogCustomCreditAmountResponseData> customCreditAmounts) {
+            if (customCreditAmounts != null) {
+                this.customCreditAmounts.addAll(customCreditAmounts);
+            }
+            return this;
+        }
+
+        /**
+         * <p>Credit types a buyer may purchase in any amount between the minimum and maximum, priced per credit.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addCustomCreditAmounts(CatalogCustomCreditAmountResponseData customCreditAmounts) {
+            this.customCreditAmounts.add(customCreditAmounts);
+            return this;
+        }
+
+        /**
+         * <p>Credit types a buyer may purchase in any amount between the minimum and maximum, priced per credit.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "custom_credit_amounts", nulls = Nulls.SKIP)
+        public _FinalStage customCreditAmounts(List<CatalogCustomCreditAmountResponseData> customCreditAmounts) {
+            this.customCreditAmounts.clear();
+            if (customCreditAmounts != null) {
+                this.customCreditAmounts.addAll(customCreditAmounts);
+            }
+            return this;
+        }
+
         @java.lang.Override
         public _FinalStage addAllCreditBundles(List<CatalogCreditBundleResponseData> creditBundles) {
             if (creditBundles != null) {
@@ -465,6 +526,7 @@ public final class PublicCatalogResponseData {
                     addOns,
                     capabilities,
                     creditBundles,
+                    customCreditAmounts,
                     customPlanCta,
                     defaultCurrency,
                     description,
@@ -481,6 +543,7 @@ public final class PublicCatalogResponseData {
             if (key.equalsIgnoreCase("add_ons")
                     || key.equalsIgnoreCase("capabilities")
                     || key.equalsIgnoreCase("credit_bundles")
+                    || key.equalsIgnoreCase("custom_credit_amounts")
                     || key.equalsIgnoreCase("custom_plan_cta")
                     || key.equalsIgnoreCase("default_currency")
                     || key.equalsIgnoreCase("description")

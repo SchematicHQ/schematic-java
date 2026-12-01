@@ -14,6 +14,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.schematic.api.core.ObjectMappers;
 import com.schematic.api.types.CatalogConfigOrderedBundle;
 import com.schematic.api.types.CatalogConfigOrderedPlan;
+import com.schematic.api.types.CatalogCustomCreditAmount;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -23,6 +24,8 @@ import java.util.Optional;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = UpdateCatalogConfigurationRequestBody.Builder.class)
 public final class UpdateCatalogConfigurationRequestBody {
+    private final Optional<List<CatalogCustomCreditAmount>> customCreditAmounts;
+
     private final Optional<String> customPlanCtaText;
 
     private final Optional<String> customPlanCtaUrl;
@@ -46,6 +49,7 @@ public final class UpdateCatalogConfigurationRequestBody {
     private final Map<String, Object> additionalProperties;
 
     private UpdateCatalogConfigurationRequestBody(
+            Optional<List<CatalogCustomCreditAmount>> customCreditAmounts,
             Optional<String> customPlanCtaText,
             Optional<String> customPlanCtaUrl,
             Optional<String> customPlanId,
@@ -57,6 +61,7 @@ public final class UpdateCatalogConfigurationRequestBody {
             Optional<String> pricingModel,
             Optional<String> pricingUrl,
             Map<String, Object> additionalProperties) {
+        this.customCreditAmounts = customCreditAmounts;
         this.customPlanCtaText = customPlanCtaText;
         this.customPlanCtaUrl = customPlanCtaUrl;
         this.customPlanId = customPlanId;
@@ -68,6 +73,14 @@ public final class UpdateCatalogConfigurationRequestBody {
         this.pricingModel = pricingModel;
         this.pricingUrl = pricingUrl;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return Credit types buyers may purchase in any amount, one entry per credit type, replacing the request environment's rules. An empty list turns the rule off.
+     */
+    @JsonProperty("custom_credit_amounts")
+    public Optional<List<CatalogCustomCreditAmount>> getCustomCreditAmounts() {
+        return customCreditAmounts;
     }
 
     @JsonProperty("custom_plan_cta_text")
@@ -133,7 +146,8 @@ public final class UpdateCatalogConfigurationRequestBody {
     }
 
     private boolean equalTo(UpdateCatalogConfigurationRequestBody other) {
-        return customPlanCtaText.equals(other.customPlanCtaText)
+        return customCreditAmounts.equals(other.customCreditAmounts)
+                && customPlanCtaText.equals(other.customPlanCtaText)
                 && customPlanCtaUrl.equals(other.customPlanCtaUrl)
                 && customPlanId.equals(other.customPlanId)
                 && customPlanPriceText.equals(other.customPlanPriceText)
@@ -148,6 +162,7 @@ public final class UpdateCatalogConfigurationRequestBody {
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
+                this.customCreditAmounts,
                 this.customPlanCtaText,
                 this.customPlanCtaUrl,
                 this.customPlanId,
@@ -171,6 +186,8 @@ public final class UpdateCatalogConfigurationRequestBody {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder {
+        private Optional<List<CatalogCustomCreditAmount>> customCreditAmounts = Optional.empty();
+
         private Optional<String> customPlanCtaText = Optional.empty();
 
         private Optional<String> customPlanCtaUrl = Optional.empty();
@@ -196,6 +213,7 @@ public final class UpdateCatalogConfigurationRequestBody {
         private Builder() {}
 
         public Builder from(UpdateCatalogConfigurationRequestBody other) {
+            customCreditAmounts(other.getCustomCreditAmounts());
             customPlanCtaText(other.getCustomPlanCtaText());
             customPlanCtaUrl(other.getCustomPlanCtaUrl());
             customPlanId(other.getCustomPlanId());
@@ -206,6 +224,20 @@ public final class UpdateCatalogConfigurationRequestBody {
             orderedPlans(other.getOrderedPlans());
             pricingModel(other.getPricingModel());
             pricingUrl(other.getPricingUrl());
+            return this;
+        }
+
+        /**
+         * <p>Credit types buyers may purchase in any amount, one entry per credit type, replacing the request environment's rules. An empty list turns the rule off.</p>
+         */
+        @JsonSetter(value = "custom_credit_amounts", nulls = Nulls.SKIP)
+        public Builder customCreditAmounts(Optional<List<CatalogCustomCreditAmount>> customCreditAmounts) {
+            this.customCreditAmounts = customCreditAmounts;
+            return this;
+        }
+
+        public Builder customCreditAmounts(List<CatalogCustomCreditAmount> customCreditAmounts) {
+            this.customCreditAmounts = Optional.ofNullable(customCreditAmounts);
             return this;
         }
 
@@ -321,6 +353,7 @@ public final class UpdateCatalogConfigurationRequestBody {
 
         public UpdateCatalogConfigurationRequestBody build() {
             return new UpdateCatalogConfigurationRequestBody(
+                    customCreditAmounts,
                     customPlanCtaText,
                     customPlanCtaUrl,
                     customPlanId,
@@ -336,7 +369,8 @@ public final class UpdateCatalogConfigurationRequestBody {
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("custom_plan_cta_text")
+            if (key.equalsIgnoreCase("custom_credit_amounts")
+                    || key.equalsIgnoreCase("custom_plan_cta_text")
                     || key.equalsIgnoreCase("custom_plan_cta_url")
                     || key.equalsIgnoreCase("custom_plan_id")
                     || key.equalsIgnoreCase("custom_plan_price_text")

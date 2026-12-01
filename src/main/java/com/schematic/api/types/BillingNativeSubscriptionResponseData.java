@@ -32,6 +32,8 @@ public final class BillingNativeSubscriptionResponseData {
 
     private final Currency currency;
 
+    private final List<BillingAppliedDiscountResponseData> discounts;
+
     private final String id;
 
     private final List<BillingNativeSubscriptionLineResponseData> lines;
@@ -61,6 +63,7 @@ public final class BillingNativeSubscriptionResponseData {
             Optional<OffsetDateTime> cancelAt,
             String companyId,
             Currency currency,
+            List<BillingAppliedDiscountResponseData> discounts,
             String id,
             List<BillingNativeSubscriptionLineResponseData> lines,
             OffsetDateTime periodEnd,
@@ -77,6 +80,7 @@ public final class BillingNativeSubscriptionResponseData {
         this.cancelAt = cancelAt;
         this.companyId = companyId;
         this.currency = currency;
+        this.discounts = discounts;
         this.id = id;
         this.lines = lines;
         this.periodEnd = periodEnd;
@@ -112,6 +116,14 @@ public final class BillingNativeSubscriptionResponseData {
     @JsonProperty("currency")
     public Currency getCurrency() {
         return currency;
+    }
+
+    /**
+     * @return Every discount the subscription has carried, oldest first, with where each is in its duration.
+     */
+    @JsonProperty("discounts")
+    public List<BillingAppliedDiscountResponseData> getDiscounts() {
+        return discounts;
     }
 
     @JsonProperty("id")
@@ -204,6 +216,7 @@ public final class BillingNativeSubscriptionResponseData {
                 && cancelAt.equals(other.cancelAt)
                 && companyId.equals(other.companyId)
                 && currency.equals(other.currency)
+                && discounts.equals(other.discounts)
                 && id.equals(other.id)
                 && lines.equals(other.lines)
                 && periodEnd.equals(other.periodEnd)
@@ -224,6 +237,7 @@ public final class BillingNativeSubscriptionResponseData {
                 this.cancelAt,
                 this.companyId,
                 this.currency,
+                this.discounts,
                 this.id,
                 this.lines,
                 this.periodEnd,
@@ -289,6 +303,15 @@ public final class BillingNativeSubscriptionResponseData {
         _FinalStage cancelAt(Optional<OffsetDateTime> cancelAt);
 
         _FinalStage cancelAt(OffsetDateTime cancelAt);
+
+        /**
+         * <p>Every discount the subscription has carried, oldest first, with where each is in its duration.</p>
+         */
+        _FinalStage discounts(List<BillingAppliedDiscountResponseData> discounts);
+
+        _FinalStage addDiscounts(BillingAppliedDiscountResponseData discounts);
+
+        _FinalStage addAllDiscounts(List<BillingAppliedDiscountResponseData> discounts);
 
         /**
          * <p>The lines in effect now.</p>
@@ -379,6 +402,8 @@ public final class BillingNativeSubscriptionResponseData {
 
         private List<BillingNativeSubscriptionLineResponseData> lines = new ArrayList<>();
 
+        private List<BillingAppliedDiscountResponseData> discounts = new ArrayList<>();
+
         private Optional<OffsetDateTime> cancelAt = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -391,6 +416,7 @@ public final class BillingNativeSubscriptionResponseData {
             cancelAt(other.getCancelAt());
             companyId(other.getCompanyId());
             currency(other.getCurrency());
+            discounts(other.getDiscounts());
             id(other.getId());
             lines(other.getLines());
             periodEnd(other.getPeriodEnd());
@@ -621,6 +647,41 @@ public final class BillingNativeSubscriptionResponseData {
             return this;
         }
 
+        /**
+         * <p>Every discount the subscription has carried, oldest first, with where each is in its duration.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addAllDiscounts(List<BillingAppliedDiscountResponseData> discounts) {
+            if (discounts != null) {
+                this.discounts.addAll(discounts);
+            }
+            return this;
+        }
+
+        /**
+         * <p>Every discount the subscription has carried, oldest first, with where each is in its duration.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addDiscounts(BillingAppliedDiscountResponseData discounts) {
+            this.discounts.add(discounts);
+            return this;
+        }
+
+        /**
+         * <p>Every discount the subscription has carried, oldest first, with where each is in its duration.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "discounts", nulls = Nulls.SKIP)
+        public _FinalStage discounts(List<BillingAppliedDiscountResponseData> discounts) {
+            this.discounts.clear();
+            if (discounts != null) {
+                this.discounts.addAll(discounts);
+            }
+            return this;
+        }
+
         @java.lang.Override
         public _FinalStage cancelAt(OffsetDateTime cancelAt) {
             this.cancelAt = Optional.ofNullable(cancelAt);
@@ -641,6 +702,7 @@ public final class BillingNativeSubscriptionResponseData {
                     cancelAt,
                     companyId,
                     currency,
+                    discounts,
                     id,
                     lines,
                     periodEnd,
@@ -661,6 +723,7 @@ public final class BillingNativeSubscriptionResponseData {
                     || key.equalsIgnoreCase("cancel_at")
                     || key.equalsIgnoreCase("company_id")
                     || key.equalsIgnoreCase("currency")
+                    || key.equalsIgnoreCase("discounts")
                     || key.equalsIgnoreCase("id")
                     || key.equalsIgnoreCase("lines")
                     || key.equalsIgnoreCase("period_end")

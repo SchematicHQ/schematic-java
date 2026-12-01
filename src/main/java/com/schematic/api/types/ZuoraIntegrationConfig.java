@@ -12,6 +12,7 @@ import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.schematic.api.core.ObjectMappers;
+import java.time.OffsetDateTime;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -22,14 +23,28 @@ import java.util.Optional;
 public final class ZuoraIntegrationConfig {
     private final Optional<String> baseUrl;
 
+    private final Optional<String> calloutSigningSecretMasked;
+
+    private final Optional<OffsetDateTime> calloutSigningSecretSetAt;
+
     private final Optional<String> clientId;
+
+    private final boolean hasCalloutSigningSecret;
 
     private final Map<String, Object> additionalProperties;
 
     private ZuoraIntegrationConfig(
-            Optional<String> baseUrl, Optional<String> clientId, Map<String, Object> additionalProperties) {
+            Optional<String> baseUrl,
+            Optional<String> calloutSigningSecretMasked,
+            Optional<OffsetDateTime> calloutSigningSecretSetAt,
+            Optional<String> clientId,
+            boolean hasCalloutSigningSecret,
+            Map<String, Object> additionalProperties) {
         this.baseUrl = baseUrl;
+        this.calloutSigningSecretMasked = calloutSigningSecretMasked;
+        this.calloutSigningSecretSetAt = calloutSigningSecretSetAt;
         this.clientId = clientId;
+        this.hasCalloutSigningSecret = hasCalloutSigningSecret;
         this.additionalProperties = additionalProperties;
     }
 
@@ -42,11 +57,35 @@ public final class ZuoraIntegrationConfig {
     }
 
     /**
+     * @return The callout signing secret's first three characters followed by ten asterisks; absent when no secret is set
+     */
+    @JsonProperty("callout_signing_secret_masked")
+    public Optional<String> getCalloutSigningSecretMasked() {
+        return calloutSigningSecretMasked;
+    }
+
+    /**
+     * @return When the callout signing secret was last set; absent when no secret is set
+     */
+    @JsonProperty("callout_signing_secret_set_at")
+    public Optional<OffsetDateTime> getCalloutSigningSecretSetAt() {
+        return calloutSigningSecretSetAt;
+    }
+
+    /**
      * @return OAuth client ID Schematic uses to authenticate with the Zuora tenant
      */
     @JsonProperty("client_id")
     public Optional<String> getClientId() {
         return clientId;
+    }
+
+    /**
+     * @return Whether a callout signing secret is set. The secret itself is never returned.
+     */
+    @JsonProperty("has_callout_signing_secret")
+    public boolean getHasCalloutSigningSecret() {
+        return hasCalloutSigningSecret;
     }
 
     @java.lang.Override
@@ -61,12 +100,21 @@ public final class ZuoraIntegrationConfig {
     }
 
     private boolean equalTo(ZuoraIntegrationConfig other) {
-        return baseUrl.equals(other.baseUrl) && clientId.equals(other.clientId);
+        return baseUrl.equals(other.baseUrl)
+                && calloutSigningSecretMasked.equals(other.calloutSigningSecretMasked)
+                && calloutSigningSecretSetAt.equals(other.calloutSigningSecretSetAt)
+                && clientId.equals(other.clientId)
+                && hasCalloutSigningSecret == other.hasCalloutSigningSecret;
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.baseUrl, this.clientId);
+        return Objects.hash(
+                this.baseUrl,
+                this.calloutSigningSecretMasked,
+                this.calloutSigningSecretSetAt,
+                this.clientId,
+                this.hasCalloutSigningSecret);
     }
 
     @java.lang.Override
@@ -74,71 +122,202 @@ public final class ZuoraIntegrationConfig {
         return ObjectMappers.stringify(this);
     }
 
-    public static Builder builder() {
+    public static HasCalloutSigningSecretStage builder() {
         return new Builder();
     }
 
+    public interface HasCalloutSigningSecretStage {
+        /**
+         * <p>Whether a callout signing secret is set. The secret itself is never returned.</p>
+         */
+        _FinalStage hasCalloutSigningSecret(boolean hasCalloutSigningSecret);
+
+        Builder from(ZuoraIntegrationConfig other);
+    }
+
+    public interface _FinalStage {
+        ZuoraIntegrationConfig build();
+
+        _FinalStage additionalProperty(String key, Object value);
+
+        _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+        /**
+         * <p>REST endpoint of the connected Zuora tenant, such as https://rest.zuora.com</p>
+         */
+        _FinalStage baseUrl(Optional<String> baseUrl);
+
+        _FinalStage baseUrl(String baseUrl);
+
+        /**
+         * <p>The callout signing secret's first three characters followed by ten asterisks; absent when no secret is set</p>
+         */
+        _FinalStage calloutSigningSecretMasked(Optional<String> calloutSigningSecretMasked);
+
+        _FinalStage calloutSigningSecretMasked(String calloutSigningSecretMasked);
+
+        /**
+         * <p>When the callout signing secret was last set; absent when no secret is set</p>
+         */
+        _FinalStage calloutSigningSecretSetAt(Optional<OffsetDateTime> calloutSigningSecretSetAt);
+
+        _FinalStage calloutSigningSecretSetAt(OffsetDateTime calloutSigningSecretSetAt);
+
+        /**
+         * <p>OAuth client ID Schematic uses to authenticate with the Zuora tenant</p>
+         */
+        _FinalStage clientId(Optional<String> clientId);
+
+        _FinalStage clientId(String clientId);
+    }
+
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder {
-        private Optional<String> baseUrl = Optional.empty();
+    public static final class Builder implements HasCalloutSigningSecretStage, _FinalStage {
+        private boolean hasCalloutSigningSecret;
 
         private Optional<String> clientId = Optional.empty();
+
+        private Optional<OffsetDateTime> calloutSigningSecretSetAt = Optional.empty();
+
+        private Optional<String> calloutSigningSecretMasked = Optional.empty();
+
+        private Optional<String> baseUrl = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
+        @java.lang.Override
         public Builder from(ZuoraIntegrationConfig other) {
             baseUrl(other.getBaseUrl());
+            calloutSigningSecretMasked(other.getCalloutSigningSecretMasked());
+            calloutSigningSecretSetAt(other.getCalloutSigningSecretSetAt());
             clientId(other.getClientId());
+            hasCalloutSigningSecret(other.getHasCalloutSigningSecret());
             return this;
         }
 
         /**
-         * <p>REST endpoint of the connected Zuora tenant, such as https://rest.zuora.com</p>
+         * <p>Whether a callout signing secret is set. The secret itself is never returned.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
          */
-        @JsonSetter(value = "base_url", nulls = Nulls.SKIP)
-        public Builder baseUrl(Optional<String> baseUrl) {
-            this.baseUrl = baseUrl;
+        @java.lang.Override
+        @JsonSetter("has_callout_signing_secret")
+        public _FinalStage hasCalloutSigningSecret(boolean hasCalloutSigningSecret) {
+            this.hasCalloutSigningSecret = hasCalloutSigningSecret;
             return this;
         }
 
-        public Builder baseUrl(String baseUrl) {
-            this.baseUrl = Optional.ofNullable(baseUrl);
+        /**
+         * <p>OAuth client ID Schematic uses to authenticate with the Zuora tenant</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage clientId(String clientId) {
+            this.clientId = Optional.ofNullable(clientId);
             return this;
         }
 
         /**
          * <p>OAuth client ID Schematic uses to authenticate with the Zuora tenant</p>
          */
+        @java.lang.Override
         @JsonSetter(value = "client_id", nulls = Nulls.SKIP)
-        public Builder clientId(Optional<String> clientId) {
+        public _FinalStage clientId(Optional<String> clientId) {
             this.clientId = clientId;
             return this;
         }
 
-        public Builder clientId(String clientId) {
-            this.clientId = Optional.ofNullable(clientId);
+        /**
+         * <p>When the callout signing secret was last set; absent when no secret is set</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage calloutSigningSecretSetAt(OffsetDateTime calloutSigningSecretSetAt) {
+            this.calloutSigningSecretSetAt = Optional.ofNullable(calloutSigningSecretSetAt);
             return this;
         }
 
+        /**
+         * <p>When the callout signing secret was last set; absent when no secret is set</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "callout_signing_secret_set_at", nulls = Nulls.SKIP)
+        public _FinalStage calloutSigningSecretSetAt(Optional<OffsetDateTime> calloutSigningSecretSetAt) {
+            this.calloutSigningSecretSetAt = calloutSigningSecretSetAt;
+            return this;
+        }
+
+        /**
+         * <p>The callout signing secret's first three characters followed by ten asterisks; absent when no secret is set</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage calloutSigningSecretMasked(String calloutSigningSecretMasked) {
+            this.calloutSigningSecretMasked = Optional.ofNullable(calloutSigningSecretMasked);
+            return this;
+        }
+
+        /**
+         * <p>The callout signing secret's first three characters followed by ten asterisks; absent when no secret is set</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "callout_signing_secret_masked", nulls = Nulls.SKIP)
+        public _FinalStage calloutSigningSecretMasked(Optional<String> calloutSigningSecretMasked) {
+            this.calloutSigningSecretMasked = calloutSigningSecretMasked;
+            return this;
+        }
+
+        /**
+         * <p>REST endpoint of the connected Zuora tenant, such as https://rest.zuora.com</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage baseUrl(String baseUrl) {
+            this.baseUrl = Optional.ofNullable(baseUrl);
+            return this;
+        }
+
+        /**
+         * <p>REST endpoint of the connected Zuora tenant, such as https://rest.zuora.com</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "base_url", nulls = Nulls.SKIP)
+        public _FinalStage baseUrl(Optional<String> baseUrl) {
+            this.baseUrl = baseUrl;
+            return this;
+        }
+
+        @java.lang.Override
         public ZuoraIntegrationConfig build() {
-            return new ZuoraIntegrationConfig(baseUrl, clientId, additionalProperties);
+            return new ZuoraIntegrationConfig(
+                    baseUrl,
+                    calloutSigningSecretMasked,
+                    calloutSigningSecretSetAt,
+                    clientId,
+                    hasCalloutSigningSecret,
+                    additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("base_url") || key.equalsIgnoreCase("client_id")) {
+            if (key.equalsIgnoreCase("base_url")
+                    || key.equalsIgnoreCase("callout_signing_secret_masked")
+                    || key.equalsIgnoreCase("callout_signing_secret_set_at")
+                    || key.equalsIgnoreCase("client_id")
+                    || key.equalsIgnoreCase("has_callout_signing_secret")) {
                 return;
             }
             this.additionalProperties.put(key, value);
         }
 
+        @java.lang.Override
         public Builder additionalProperty(String key, Object value) {
             this.additionalProperties.put(key, value);
             return this;
         }
 
+        @java.lang.Override
         public Builder additionalProperties(Map<String, Object> additionalProperties) {
             this.additionalProperties.putAll(additionalProperties);
             return this;

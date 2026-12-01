@@ -45,6 +45,8 @@ public final class ComponentPreviewResponseData {
 
     private final List<CheckoutFieldWithValue> customCheckoutFields;
 
+    private final List<CatalogCustomCreditAmountResponseData> customCreditAmounts;
+
     private final Optional<PlanDetailResponseData> defaultPlan;
 
     private final ComponentDisplaySettings displaySettings;
@@ -93,6 +95,7 @@ public final class ComponentPreviewResponseData {
             List<BillingCreditBundleView> creditBundles,
             List<CreditCompanyGrantView> creditGrants,
             List<CheckoutFieldWithValue> customCheckoutFields,
+            List<CatalogCustomCreditAmountResponseData> customCreditAmounts,
             Optional<PlanDetailResponseData> defaultPlan,
             ComponentDisplaySettings displaySettings,
             Optional<FeatureUsageDetailResponseData> featureUsage,
@@ -122,6 +125,7 @@ public final class ComponentPreviewResponseData {
         this.creditBundles = creditBundles;
         this.creditGrants = creditGrants;
         this.customCheckoutFields = customCheckoutFields;
+        this.customCreditAmounts = customCreditAmounts;
         this.defaultPlan = defaultPlan;
         this.displaySettings = displaySettings;
         this.featureUsage = featureUsage;
@@ -195,6 +199,11 @@ public final class ComponentPreviewResponseData {
     @JsonProperty("custom_checkout_fields")
     public List<CheckoutFieldWithValue> getCustomCheckoutFields() {
         return customCheckoutFields;
+    }
+
+    @JsonProperty("custom_credit_amounts")
+    public List<CatalogCustomCreditAmountResponseData> getCustomCreditAmounts() {
+        return customCreditAmounts;
     }
 
     @JsonProperty("default_plan")
@@ -305,6 +314,7 @@ public final class ComponentPreviewResponseData {
                 && creditBundles.equals(other.creditBundles)
                 && creditGrants.equals(other.creditGrants)
                 && customCheckoutFields.equals(other.customCheckoutFields)
+                && customCreditAmounts.equals(other.customCreditAmounts)
                 && defaultPlan.equals(other.defaultPlan)
                 && displaySettings.equals(other.displaySettings)
                 && featureUsage.equals(other.featureUsage)
@@ -338,6 +348,7 @@ public final class ComponentPreviewResponseData {
                 this.creditBundles,
                 this.creditGrants,
                 this.customCheckoutFields,
+                this.customCreditAmounts,
                 this.defaultPlan,
                 this.displaySettings,
                 this.featureUsage,
@@ -458,6 +469,12 @@ public final class ComponentPreviewResponseData {
 
         _FinalStage addAllCustomCheckoutFields(List<CheckoutFieldWithValue> customCheckoutFields);
 
+        _FinalStage customCreditAmounts(List<CatalogCustomCreditAmountResponseData> customCreditAmounts);
+
+        _FinalStage addCustomCreditAmounts(CatalogCustomCreditAmountResponseData customCreditAmounts);
+
+        _FinalStage addAllCustomCreditAmounts(List<CatalogCustomCreditAmountResponseData> customCreditAmounts);
+
         _FinalStage defaultPlan(Optional<PlanDetailResponseData> defaultPlan);
 
         _FinalStage defaultPlan(PlanDetailResponseData defaultPlan);
@@ -551,6 +568,8 @@ public final class ComponentPreviewResponseData {
 
         private Optional<PlanDetailResponseData> defaultPlan = Optional.empty();
 
+        private List<CatalogCustomCreditAmountResponseData> customCreditAmounts = new ArrayList<>();
+
         private List<CheckoutFieldWithValue> customCheckoutFields = new ArrayList<>();
 
         private List<CreditCompanyGrantView> creditGrants = new ArrayList<>();
@@ -588,6 +607,7 @@ public final class ComponentPreviewResponseData {
             creditBundles(other.getCreditBundles());
             creditGrants(other.getCreditGrants());
             customCheckoutFields(other.getCustomCheckoutFields());
+            customCreditAmounts(other.getCustomCreditAmounts());
             defaultPlan(other.getDefaultPlan());
             displaySettings(other.getDisplaySettings());
             featureUsage(other.getFeatureUsage());
@@ -809,6 +829,30 @@ public final class ComponentPreviewResponseData {
         @JsonSetter(value = "default_plan", nulls = Nulls.SKIP)
         public _FinalStage defaultPlan(Optional<PlanDetailResponseData> defaultPlan) {
             this.defaultPlan = defaultPlan;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage addAllCustomCreditAmounts(List<CatalogCustomCreditAmountResponseData> customCreditAmounts) {
+            if (customCreditAmounts != null) {
+                this.customCreditAmounts.addAll(customCreditAmounts);
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage addCustomCreditAmounts(CatalogCustomCreditAmountResponseData customCreditAmounts) {
+            this.customCreditAmounts.add(customCreditAmounts);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "custom_credit_amounts", nulls = Nulls.SKIP)
+        public _FinalStage customCreditAmounts(List<CatalogCustomCreditAmountResponseData> customCreditAmounts) {
+            this.customCreditAmounts.clear();
+            if (customCreditAmounts != null) {
+                this.customCreditAmounts.addAll(customCreditAmounts);
+            }
             return this;
         }
 
@@ -1036,6 +1080,7 @@ public final class ComponentPreviewResponseData {
                     creditBundles,
                     creditGrants,
                     customCheckoutFields,
+                    customCreditAmounts,
                     defaultPlan,
                     displaySettings,
                     featureUsage,
@@ -1069,6 +1114,7 @@ public final class ComponentPreviewResponseData {
                     || key.equalsIgnoreCase("credit_bundles")
                     || key.equalsIgnoreCase("credit_grants")
                     || key.equalsIgnoreCase("custom_checkout_fields")
+                    || key.equalsIgnoreCase("custom_credit_amounts")
                     || key.equalsIgnoreCase("default_plan")
                     || key.equalsIgnoreCase("display_settings")
                     || key.equalsIgnoreCase("feature_usage")

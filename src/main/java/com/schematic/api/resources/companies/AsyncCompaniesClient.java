@@ -19,6 +19,7 @@ import com.schematic.api.resources.companies.requests.GetActiveCompanySubscripti
 import com.schematic.api.resources.companies.requests.GetBillingEntityChildSubscriptionsRequest;
 import com.schematic.api.resources.companies.requests.GetCompanyBillingEntityRequest;
 import com.schematic.api.resources.companies.requests.GetCompanyInferenceCostRequest;
+import com.schematic.api.resources.companies.requests.GetCompanyInferenceUsageRequest;
 import com.schematic.api.resources.companies.requests.GetEntityTraitValuesRequest;
 import com.schematic.api.resources.companies.requests.GetOrCreateCompanyMembershipRequestBody;
 import com.schematic.api.resources.companies.requests.ListCompaniesRequest;
@@ -54,6 +55,7 @@ import com.schematic.api.resources.companies.types.GetBillingEntityChildSubscrip
 import com.schematic.api.resources.companies.types.GetBillingEntitySettingsResponse;
 import com.schematic.api.resources.companies.types.GetCompanyBillingEntityResponse;
 import com.schematic.api.resources.companies.types.GetCompanyInferenceCostResponse;
+import com.schematic.api.resources.companies.types.GetCompanyInferenceUsageResponse;
 import com.schematic.api.resources.companies.types.GetCompanyResponse;
 import com.schematic.api.resources.companies.types.GetEntityTraitDefinitionResponse;
 import com.schematic.api.resources.companies.types.GetEntityTraitDefinitionUsageResponse;
@@ -291,6 +293,57 @@ public class AsyncCompaniesClient {
         CompletableFuture<BaseSchematicHttpResponse<GetCompanyInferenceCostResponse>> rawFuture =
                 this.rawClient.getCompanyInferenceCost(companyId, request, requestOptions);
         CompletableFuture<GetCompanyInferenceCostResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<GetCompanyInferenceUsageResponse> getCompanyInferenceUsage(String companyId) {
+        CompletableFuture<BaseSchematicHttpResponse<GetCompanyInferenceUsageResponse>> rawFuture =
+                this.rawClient.getCompanyInferenceUsage(companyId);
+        CompletableFuture<GetCompanyInferenceUsageResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<GetCompanyInferenceUsageResponse> getCompanyInferenceUsage(
+            String companyId, RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<GetCompanyInferenceUsageResponse>> rawFuture =
+                this.rawClient.getCompanyInferenceUsage(companyId, requestOptions);
+        CompletableFuture<GetCompanyInferenceUsageResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<GetCompanyInferenceUsageResponse> getCompanyInferenceUsage(
+            String companyId, GetCompanyInferenceUsageRequest request) {
+        CompletableFuture<BaseSchematicHttpResponse<GetCompanyInferenceUsageResponse>> rawFuture =
+                this.rawClient.getCompanyInferenceUsage(companyId, request);
+        CompletableFuture<GetCompanyInferenceUsageResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<GetCompanyInferenceUsageResponse> getCompanyInferenceUsage(
+            String companyId, GetCompanyInferenceUsageRequest request, RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<GetCompanyInferenceUsageResponse>> rawFuture =
+                this.rawClient.getCompanyInferenceUsage(companyId, request, requestOptions);
+        CompletableFuture<GetCompanyInferenceUsageResponse> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);
