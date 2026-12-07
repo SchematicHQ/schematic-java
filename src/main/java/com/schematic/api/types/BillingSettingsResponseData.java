@@ -27,16 +27,20 @@ public final class BillingSettingsResponseData {
 
     private final Optional<String> invoiceReplyToEmail;
 
+    private final boolean schematicBillingEnabled;
+
     private final Map<String, Object> additionalProperties;
 
     private BillingSettingsResponseData(
             Collector defaultCollector,
             Optional<BillingProviderType> defaultProviderType,
             Optional<String> invoiceReplyToEmail,
+            boolean schematicBillingEnabled,
             Map<String, Object> additionalProperties) {
         this.defaultCollector = defaultCollector;
         this.defaultProviderType = defaultProviderType;
         this.invoiceReplyToEmail = invoiceReplyToEmail;
+        this.schematicBillingEnabled = schematicBillingEnabled;
         this.additionalProperties = additionalProperties;
     }
 
@@ -58,6 +62,14 @@ public final class BillingSettingsResponseData {
         return invoiceReplyToEmail;
     }
 
+    /**
+     * @return Whether Schematic can bill new plans in this environment.
+     */
+    @JsonProperty("schematic_billing_enabled")
+    public boolean getSchematicBillingEnabled() {
+        return schematicBillingEnabled;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -72,12 +84,17 @@ public final class BillingSettingsResponseData {
     private boolean equalTo(BillingSettingsResponseData other) {
         return defaultCollector.equals(other.defaultCollector)
                 && defaultProviderType.equals(other.defaultProviderType)
-                && invoiceReplyToEmail.equals(other.invoiceReplyToEmail);
+                && invoiceReplyToEmail.equals(other.invoiceReplyToEmail)
+                && schematicBillingEnabled == other.schematicBillingEnabled;
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.defaultCollector, this.defaultProviderType, this.invoiceReplyToEmail);
+        return Objects.hash(
+                this.defaultCollector,
+                this.defaultProviderType,
+                this.invoiceReplyToEmail,
+                this.schematicBillingEnabled);
     }
 
     @java.lang.Override
@@ -90,9 +107,16 @@ public final class BillingSettingsResponseData {
     }
 
     public interface DefaultCollectorStage {
-        _FinalStage defaultCollector(@NotNull Collector defaultCollector);
+        SchematicBillingEnabledStage defaultCollector(@NotNull Collector defaultCollector);
 
         Builder from(BillingSettingsResponseData other);
+    }
+
+    public interface SchematicBillingEnabledStage {
+        /**
+         * <p>Whether Schematic can bill new plans in this environment.</p>
+         */
+        _FinalStage schematicBillingEnabled(boolean schematicBillingEnabled);
     }
 
     public interface _FinalStage {
@@ -115,8 +139,10 @@ public final class BillingSettingsResponseData {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements DefaultCollectorStage, _FinalStage {
+    public static final class Builder implements DefaultCollectorStage, SchematicBillingEnabledStage, _FinalStage {
         private Collector defaultCollector;
+
+        private boolean schematicBillingEnabled;
 
         private Optional<String> invoiceReplyToEmail = Optional.empty();
 
@@ -131,13 +157,25 @@ public final class BillingSettingsResponseData {
             defaultCollector(other.getDefaultCollector());
             defaultProviderType(other.getDefaultProviderType());
             invoiceReplyToEmail(other.getInvoiceReplyToEmail());
+            schematicBillingEnabled(other.getSchematicBillingEnabled());
             return this;
         }
 
         @java.lang.Override
         @JsonSetter("default_collector")
-        public _FinalStage defaultCollector(@NotNull Collector defaultCollector) {
+        public SchematicBillingEnabledStage defaultCollector(@NotNull Collector defaultCollector) {
             this.defaultCollector = Objects.requireNonNull(defaultCollector, "defaultCollector must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Whether Schematic can bill new plans in this environment.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("schematic_billing_enabled")
+        public _FinalStage schematicBillingEnabled(boolean schematicBillingEnabled) {
+            this.schematicBillingEnabled = schematicBillingEnabled;
             return this;
         }
 
@@ -177,14 +215,19 @@ public final class BillingSettingsResponseData {
         @java.lang.Override
         public BillingSettingsResponseData build() {
             return new BillingSettingsResponseData(
-                    defaultCollector, defaultProviderType, invoiceReplyToEmail, additionalProperties);
+                    defaultCollector,
+                    defaultProviderType,
+                    invoiceReplyToEmail,
+                    schematicBillingEnabled,
+                    additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("default_collector")
                     || key.equalsIgnoreCase("default_provider_type")
-                    || key.equalsIgnoreCase("invoice_reply_to_email")) {
+                    || key.equalsIgnoreCase("invoice_reply_to_email")
+                    || key.equalsIgnoreCase("schematic_billing_enabled")) {
                 return;
             }
             this.additionalProperties.put(key, value);

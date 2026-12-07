@@ -22,6 +22,8 @@ import org.jetbrains.annotations.NotNull;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = CompanyResponseData.Builder.class)
 public final class CompanyResponseData {
+    private final Optional<String> companyType;
+
     private final OffsetDateTime createdAt;
 
     private final String environmentId;
@@ -39,6 +41,7 @@ public final class CompanyResponseData {
     private final Map<String, Object> additionalProperties;
 
     private CompanyResponseData(
+            Optional<String> companyType,
             OffsetDateTime createdAt,
             String environmentId,
             String id,
@@ -47,6 +50,7 @@ public final class CompanyResponseData {
             String name,
             OffsetDateTime updatedAt,
             Map<String, Object> additionalProperties) {
+        this.companyType = companyType;
         this.createdAt = createdAt;
         this.environmentId = environmentId;
         this.id = id;
@@ -55,6 +59,14 @@ public final class CompanyResponseData {
         this.name = name;
         this.updatedAt = updatedAt;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return A label for the kind of company this is, such as account or store.
+     */
+    @JsonProperty("company_type")
+    public Optional<String> getCompanyType() {
+        return companyType;
     }
 
     @JsonProperty("created_at")
@@ -104,7 +116,8 @@ public final class CompanyResponseData {
     }
 
     private boolean equalTo(CompanyResponseData other) {
-        return createdAt.equals(other.createdAt)
+        return companyType.equals(other.companyType)
+                && createdAt.equals(other.createdAt)
                 && environmentId.equals(other.environmentId)
                 && id.equals(other.id)
                 && lastSeenAt.equals(other.lastSeenAt)
@@ -116,7 +129,14 @@ public final class CompanyResponseData {
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
-                this.createdAt, this.environmentId, this.id, this.lastSeenAt, this.logoUrl, this.name, this.updatedAt);
+                this.companyType,
+                this.createdAt,
+                this.environmentId,
+                this.id,
+                this.lastSeenAt,
+                this.logoUrl,
+                this.name,
+                this.updatedAt);
     }
 
     @java.lang.Override
@@ -157,6 +177,13 @@ public final class CompanyResponseData {
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
+        /**
+         * <p>A label for the kind of company this is, such as account or store.</p>
+         */
+        _FinalStage companyType(Optional<String> companyType);
+
+        _FinalStage companyType(String companyType);
+
         _FinalStage lastSeenAt(Optional<OffsetDateTime> lastSeenAt);
 
         _FinalStage lastSeenAt(OffsetDateTime lastSeenAt);
@@ -183,12 +210,15 @@ public final class CompanyResponseData {
 
         private Optional<OffsetDateTime> lastSeenAt = Optional.empty();
 
+        private Optional<String> companyType = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
         @java.lang.Override
         public Builder from(CompanyResponseData other) {
+            companyType(other.getCompanyType());
             createdAt(other.getCreatedAt());
             environmentId(other.getEnvironmentId());
             id(other.getId());
@@ -260,15 +290,44 @@ public final class CompanyResponseData {
             return this;
         }
 
+        /**
+         * <p>A label for the kind of company this is, such as account or store.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage companyType(String companyType) {
+            this.companyType = Optional.ofNullable(companyType);
+            return this;
+        }
+
+        /**
+         * <p>A label for the kind of company this is, such as account or store.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "company_type", nulls = Nulls.SKIP)
+        public _FinalStage companyType(Optional<String> companyType) {
+            this.companyType = companyType;
+            return this;
+        }
+
         @java.lang.Override
         public CompanyResponseData build() {
             return new CompanyResponseData(
-                    createdAt, environmentId, id, lastSeenAt, logoUrl, name, updatedAt, additionalProperties);
+                    companyType,
+                    createdAt,
+                    environmentId,
+                    id,
+                    lastSeenAt,
+                    logoUrl,
+                    name,
+                    updatedAt,
+                    additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("created_at")
+            if (key.equalsIgnoreCase("company_type")
+                    || key.equalsIgnoreCase("created_at")
                     || key.equalsIgnoreCase("environment_id")
                     || key.equalsIgnoreCase("id")
                     || key.equalsIgnoreCase("last_seen_at")

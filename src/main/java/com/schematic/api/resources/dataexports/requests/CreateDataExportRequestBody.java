@@ -16,6 +16,7 @@ import com.schematic.api.types.DataExportMetadata;
 import com.schematic.api.types.DataExportOutputFileType;
 import com.schematic.api.types.DataExportType;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -28,6 +29,8 @@ public final class CreateDataExportRequestBody {
 
     private final Optional<DataExportMetadata> metadata;
 
+    private final Optional<List<String>> notificationEmailRecipientEmailAddresses;
+
     private final DataExportOutputFileType outputFileType;
 
     private final Map<String, Object> additionalProperties;
@@ -35,10 +38,12 @@ public final class CreateDataExportRequestBody {
     private CreateDataExportRequestBody(
             DataExportType exportType,
             Optional<DataExportMetadata> metadata,
+            Optional<List<String>> notificationEmailRecipientEmailAddresses,
             DataExportOutputFileType outputFileType,
             Map<String, Object> additionalProperties) {
         this.exportType = exportType;
         this.metadata = metadata;
+        this.notificationEmailRecipientEmailAddresses = notificationEmailRecipientEmailAddresses;
         this.outputFileType = outputFileType;
         this.additionalProperties = additionalProperties;
     }
@@ -51,6 +56,14 @@ public final class CreateDataExportRequestBody {
     @JsonProperty("metadata")
     public Optional<DataExportMetadata> getMetadata() {
         return metadata;
+    }
+
+    /**
+     * @return Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API
+     */
+    @JsonProperty("notification_email_recipient_email_addresses")
+    public Optional<List<String>> getNotificationEmailRecipientEmailAddresses() {
+        return notificationEmailRecipientEmailAddresses;
     }
 
     @JsonProperty("output_file_type")
@@ -72,12 +85,14 @@ public final class CreateDataExportRequestBody {
     private boolean equalTo(CreateDataExportRequestBody other) {
         return exportType.equals(other.exportType)
                 && metadata.equals(other.metadata)
+                && notificationEmailRecipientEmailAddresses.equals(other.notificationEmailRecipientEmailAddresses)
                 && outputFileType.equals(other.outputFileType);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.exportType, this.metadata, this.outputFileType);
+        return Objects.hash(
+                this.exportType, this.metadata, this.notificationEmailRecipientEmailAddresses, this.outputFileType);
     }
 
     @java.lang.Override
@@ -109,6 +124,14 @@ public final class CreateDataExportRequestBody {
         _FinalStage metadata(Optional<DataExportMetadata> metadata);
 
         _FinalStage metadata(DataExportMetadata metadata);
+
+        /**
+         * <p>Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API</p>
+         */
+        _FinalStage notificationEmailRecipientEmailAddresses(
+                Optional<List<String>> notificationEmailRecipientEmailAddresses);
+
+        _FinalStage notificationEmailRecipientEmailAddresses(List<String> notificationEmailRecipientEmailAddresses);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -116,6 +139,8 @@ public final class CreateDataExportRequestBody {
         private DataExportType exportType;
 
         private DataExportOutputFileType outputFileType;
+
+        private Optional<List<String>> notificationEmailRecipientEmailAddresses = Optional.empty();
 
         private Optional<DataExportMetadata> metadata = Optional.empty();
 
@@ -127,6 +152,7 @@ public final class CreateDataExportRequestBody {
         public Builder from(CreateDataExportRequestBody other) {
             exportType(other.getExportType());
             metadata(other.getMetadata());
+            notificationEmailRecipientEmailAddresses(other.getNotificationEmailRecipientEmailAddresses());
             outputFileType(other.getOutputFileType());
             return this;
         }
@@ -145,6 +171,29 @@ public final class CreateDataExportRequestBody {
             return this;
         }
 
+        /**
+         * <p>Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage notificationEmailRecipientEmailAddresses(
+                List<String> notificationEmailRecipientEmailAddresses) {
+            this.notificationEmailRecipientEmailAddresses =
+                    Optional.ofNullable(notificationEmailRecipientEmailAddresses);
+            return this;
+        }
+
+        /**
+         * <p>Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "notification_email_recipient_email_addresses", nulls = Nulls.SKIP)
+        public _FinalStage notificationEmailRecipientEmailAddresses(
+                Optional<List<String>> notificationEmailRecipientEmailAddresses) {
+            this.notificationEmailRecipientEmailAddresses = notificationEmailRecipientEmailAddresses;
+            return this;
+        }
+
         @java.lang.Override
         public _FinalStage metadata(DataExportMetadata metadata) {
             this.metadata = Optional.ofNullable(metadata);
@@ -160,13 +209,19 @@ public final class CreateDataExportRequestBody {
 
         @java.lang.Override
         public CreateDataExportRequestBody build() {
-            return new CreateDataExportRequestBody(exportType, metadata, outputFileType, additionalProperties);
+            return new CreateDataExportRequestBody(
+                    exportType,
+                    metadata,
+                    notificationEmailRecipientEmailAddresses,
+                    outputFileType,
+                    additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("export_type")
                     || key.equalsIgnoreCase("metadata")
+                    || key.equalsIgnoreCase("notification_email_recipient_email_addresses")
                     || key.equalsIgnoreCase("output_file_type")) {
                 return;
             }

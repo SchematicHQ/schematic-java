@@ -38,6 +38,10 @@ public final class CreditEventLedgerResponseData {
 
     private final String companyId;
 
+    private final Optional<String> cost;
+
+    private final Optional<String> costCurrency;
+
     private final Optional<BillingCreditLedgerResponseData> credit;
 
     private final String creditName;
@@ -114,6 +118,8 @@ public final class CreditEventLedgerResponseData {
             Optional<List<CreditBurnBreakdownLine>> burnBreakdown,
             Optional<CompanyLedgerResponseData> company,
             String companyId,
+            Optional<String> cost,
+            Optional<String> costCurrency,
             Optional<BillingCreditLedgerResponseData> credit,
             String creditName,
             Optional<Currency> currency,
@@ -155,6 +161,8 @@ public final class CreditEventLedgerResponseData {
         this.burnBreakdown = burnBreakdown;
         this.company = company;
         this.companyId = companyId;
+        this.cost = cost;
+        this.costCurrency = costCurrency;
         this.credit = credit;
         this.creditName = creditName;
         this.currency = currency;
@@ -227,6 +235,22 @@ public final class CreditEventLedgerResponseData {
     @JsonProperty("company_id")
     public String getCompanyId() {
         return companyId;
+    }
+
+    /**
+     * @return The inference call's cost as a decimal amount in cost_currency (dollars, not cents, for usd). Absent unless one priced inference event drew the row. A draw that spans several grants repeats the whole cost on each row.
+     */
+    @JsonProperty("cost")
+    public Optional<String> getCost() {
+        return cost;
+    }
+
+    /**
+     * @return Lowercase ISO currency code for cost. Absent when cost is.
+     */
+    @JsonProperty("cost_currency")
+    public Optional<String> getCostCurrency() {
+        return costCurrency;
     }
 
     @JsonProperty("credit")
@@ -416,6 +440,8 @@ public final class CreditEventLedgerResponseData {
                 && burnBreakdown.equals(other.burnBreakdown)
                 && company.equals(other.company)
                 && companyId.equals(other.companyId)
+                && cost.equals(other.cost)
+                && costCurrency.equals(other.costCurrency)
                 && credit.equals(other.credit)
                 && creditName.equals(other.creditName)
                 && currency.equals(other.currency)
@@ -461,6 +487,8 @@ public final class CreditEventLedgerResponseData {
                 this.burnBreakdown,
                 this.company,
                 this.companyId,
+                this.cost,
+                this.costCurrency,
                 this.credit,
                 this.creditName,
                 this.currency,
@@ -575,6 +603,20 @@ public final class CreditEventLedgerResponseData {
         _FinalStage company(Optional<CompanyLedgerResponseData> company);
 
         _FinalStage company(CompanyLedgerResponseData company);
+
+        /**
+         * <p>The inference call's cost as a decimal amount in cost_currency (dollars, not cents, for usd). Absent unless one priced inference event drew the row. A draw that spans several grants repeats the whole cost on each row.</p>
+         */
+        _FinalStage cost(Optional<String> cost);
+
+        _FinalStage cost(String cost);
+
+        /**
+         * <p>Lowercase ISO currency code for cost. Absent when cost is.</p>
+         */
+        _FinalStage costCurrency(Optional<String> costCurrency);
+
+        _FinalStage costCurrency(String costCurrency);
 
         _FinalStage credit(Optional<BillingCreditLedgerResponseData> credit);
 
@@ -765,6 +807,10 @@ public final class CreditEventLedgerResponseData {
 
         private Optional<BillingCreditLedgerResponseData> credit = Optional.empty();
 
+        private Optional<String> costCurrency = Optional.empty();
+
+        private Optional<String> cost = Optional.empty();
+
         private Optional<CompanyLedgerResponseData> company = Optional.empty();
 
         private Optional<List<CreditBurnBreakdownLine>> burnBreakdown = Optional.empty();
@@ -788,6 +834,8 @@ public final class CreditEventLedgerResponseData {
             burnBreakdown(other.getBurnBreakdown());
             company(other.getCompany());
             companyId(other.getCompanyId());
+            cost(other.getCost());
+            costCurrency(other.getCostCurrency());
             credit(other.getCredit());
             creditName(other.getCreditName());
             currency(other.getCurrency());
@@ -1240,6 +1288,46 @@ public final class CreditEventLedgerResponseData {
             return this;
         }
 
+        /**
+         * <p>Lowercase ISO currency code for cost. Absent when cost is.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage costCurrency(String costCurrency) {
+            this.costCurrency = Optional.ofNullable(costCurrency);
+            return this;
+        }
+
+        /**
+         * <p>Lowercase ISO currency code for cost. Absent when cost is.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "cost_currency", nulls = Nulls.SKIP)
+        public _FinalStage costCurrency(Optional<String> costCurrency) {
+            this.costCurrency = costCurrency;
+            return this;
+        }
+
+        /**
+         * <p>The inference call's cost as a decimal amount in cost_currency (dollars, not cents, for usd). Absent unless one priced inference event drew the row. A draw that spans several grants repeats the whole cost on each row.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage cost(String cost) {
+            this.cost = Optional.ofNullable(cost);
+            return this;
+        }
+
+        /**
+         * <p>The inference call's cost as a decimal amount in cost_currency (dollars, not cents, for usd). Absent unless one priced inference event drew the row. A draw that spans several grants repeats the whole cost on each row.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "cost", nulls = Nulls.SKIP)
+        public _FinalStage cost(Optional<String> cost) {
+            this.cost = cost;
+            return this;
+        }
+
         @java.lang.Override
         public _FinalStage company(CompanyLedgerResponseData company) {
             this.company = Optional.ofNullable(company);
@@ -1322,6 +1410,8 @@ public final class CreditEventLedgerResponseData {
                     burnBreakdown,
                     company,
                     companyId,
+                    cost,
+                    costCurrency,
                     credit,
                     creditName,
                     currency,
@@ -1367,6 +1457,8 @@ public final class CreditEventLedgerResponseData {
                     || key.equalsIgnoreCase("burn_breakdown")
                     || key.equalsIgnoreCase("company")
                     || key.equalsIgnoreCase("company_id")
+                    || key.equalsIgnoreCase("cost")
+                    || key.equalsIgnoreCase("cost_currency")
                     || key.equalsIgnoreCase("credit")
                     || key.equalsIgnoreCase("credit_name")
                     || key.equalsIgnoreCase("currency")

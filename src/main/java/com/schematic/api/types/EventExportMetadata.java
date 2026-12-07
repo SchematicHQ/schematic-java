@@ -32,8 +32,6 @@ public final class EventExportMetadata {
 
     private final Optional<String> flagId;
 
-    private final Optional<List<String>> notificationEmailRecipientEmailAddresses;
-
     private final Optional<OffsetDateTime> startTime;
 
     private final Optional<String> userId;
@@ -46,7 +44,6 @@ public final class EventExportMetadata {
             Optional<String> eventSubtype,
             Optional<List<EventExportMetadataEventTypesItem>> eventTypes,
             Optional<String> flagId,
-            Optional<List<String>> notificationEmailRecipientEmailAddresses,
             Optional<OffsetDateTime> startTime,
             Optional<String> userId,
             Map<String, Object> additionalProperties) {
@@ -55,7 +52,6 @@ public final class EventExportMetadata {
         this.eventSubtype = eventSubtype;
         this.eventTypes = eventTypes;
         this.flagId = flagId;
-        this.notificationEmailRecipientEmailAddresses = notificationEmailRecipientEmailAddresses;
         this.startTime = startTime;
         this.userId = userId;
         this.additionalProperties = additionalProperties;
@@ -102,14 +98,6 @@ public final class EventExportMetadata {
     }
 
     /**
-     * @return Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API
-     */
-    @JsonProperty("notification_email_recipient_email_addresses")
-    public Optional<List<String>> getNotificationEmailRecipientEmailAddresses() {
-        return notificationEmailRecipientEmailAddresses;
-    }
-
-    /**
      * @return Restrict the export to events captured at or after this time
      */
     @JsonProperty("start_time")
@@ -142,7 +130,6 @@ public final class EventExportMetadata {
                 && eventSubtype.equals(other.eventSubtype)
                 && eventTypes.equals(other.eventTypes)
                 && flagId.equals(other.flagId)
-                && notificationEmailRecipientEmailAddresses.equals(other.notificationEmailRecipientEmailAddresses)
                 && startTime.equals(other.startTime)
                 && userId.equals(other.userId);
     }
@@ -155,7 +142,6 @@ public final class EventExportMetadata {
                 this.eventSubtype,
                 this.eventTypes,
                 this.flagId,
-                this.notificationEmailRecipientEmailAddresses,
                 this.startTime,
                 this.userId);
     }
@@ -181,8 +167,6 @@ public final class EventExportMetadata {
 
         private Optional<String> flagId = Optional.empty();
 
-        private Optional<List<String>> notificationEmailRecipientEmailAddresses = Optional.empty();
-
         private Optional<OffsetDateTime> startTime = Optional.empty();
 
         private Optional<String> userId = Optional.empty();
@@ -197,7 +181,6 @@ public final class EventExportMetadata {
             eventSubtype(other.getEventSubtype());
             eventTypes(other.getEventTypes());
             flagId(other.getFlagId());
-            notificationEmailRecipientEmailAddresses(other.getNotificationEmailRecipientEmailAddresses());
             startTime(other.getStartTime());
             userId(other.getUserId());
             return this;
@@ -274,22 +257,6 @@ public final class EventExportMetadata {
         }
 
         /**
-         * <p>Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API</p>
-         */
-        @JsonSetter(value = "notification_email_recipient_email_addresses", nulls = Nulls.SKIP)
-        public Builder notificationEmailRecipientEmailAddresses(
-                Optional<List<String>> notificationEmailRecipientEmailAddresses) {
-            this.notificationEmailRecipientEmailAddresses = notificationEmailRecipientEmailAddresses;
-            return this;
-        }
-
-        public Builder notificationEmailRecipientEmailAddresses(List<String> notificationEmailRecipientEmailAddresses) {
-            this.notificationEmailRecipientEmailAddresses =
-                    Optional.ofNullable(notificationEmailRecipientEmailAddresses);
-            return this;
-        }
-
-        /**
          * <p>Restrict the export to events captured at or after this time</p>
          */
         @JsonSetter(value = "start_time", nulls = Nulls.SKIP)
@@ -319,15 +286,7 @@ public final class EventExportMetadata {
 
         public EventExportMetadata build() {
             return new EventExportMetadata(
-                    companyId,
-                    endTime,
-                    eventSubtype,
-                    eventTypes,
-                    flagId,
-                    notificationEmailRecipientEmailAddresses,
-                    startTime,
-                    userId,
-                    additionalProperties);
+                    companyId, endTime, eventSubtype, eventTypes, flagId, startTime, userId, additionalProperties);
         }
 
         @JsonAnySetter
@@ -337,7 +296,6 @@ public final class EventExportMetadata {
                     || key.equalsIgnoreCase("event_subtype")
                     || key.equalsIgnoreCase("event_types")
                     || key.equalsIgnoreCase("flag_id")
-                    || key.equalsIgnoreCase("notification_email_recipient_email_addresses")
                     || key.equalsIgnoreCase("start_time")
                     || key.equalsIgnoreCase("user_id")) {
                 return;

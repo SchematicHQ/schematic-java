@@ -45,9 +45,11 @@ import com.schematic.api.resources.companies.requests.ListPlanTraitsRequest;
 import com.schematic.api.resources.companies.requests.ListUsersRequest;
 import com.schematic.api.resources.companies.requests.LookupCompanyRequest;
 import com.schematic.api.resources.companies.requests.LookupUserRequest;
+import com.schematic.api.resources.companies.requests.SetCompanyParentRequestBody;
 import com.schematic.api.resources.companies.requests.UpdateBillingEntitySettingsRequestBody;
 import com.schematic.api.resources.companies.requests.UpdateEntityTraitDefinitionRequestBody;
 import com.schematic.api.resources.companies.requests.UpdatePlanTraitBulkRequestBody;
+import com.schematic.api.resources.companies.types.ClearCompanyParentResponse;
 import com.schematic.api.resources.companies.types.CountCompaniesResponse;
 import com.schematic.api.resources.companies.types.CountEntityKeyDefinitionsResponse;
 import com.schematic.api.resources.companies.types.CountEntityKeysResponse;
@@ -88,6 +90,7 @@ import com.schematic.api.resources.companies.types.ListPlanTraitsResponse;
 import com.schematic.api.resources.companies.types.ListUsersResponse;
 import com.schematic.api.resources.companies.types.LookupCompanyResponse;
 import com.schematic.api.resources.companies.types.LookupUserResponse;
+import com.schematic.api.resources.companies.types.SetCompanyParentResponse;
 import com.schematic.api.resources.companies.types.UpdateBillingEntitySettingsResponse;
 import com.schematic.api.resources.companies.types.UpdateEntityTraitDefinitionResponse;
 import com.schematic.api.resources.companies.types.UpdatePlanTraitsBulkResponse;
@@ -140,6 +143,14 @@ public class RawCompaniesClient {
                     request.getCancelAtPeriodEnd().get(),
                     false);
         }
+        if (request.getCompanyType().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "company_type", request.getCompanyType().get(), false);
+        }
+        if (request.getExcludeChildren().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "exclude_children", request.getExcludeChildren().get(), false);
+        }
         if (request.getHasScheduledDowngrade().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl,
@@ -153,6 +164,10 @@ public class RawCompaniesClient {
                     "monetized_subscriptions",
                     request.getMonetizedSubscriptions().get(),
                     false);
+        }
+        if (request.getParentId().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "parent_id", request.getParentId().get(), false);
         }
         if (request.getPlanId().isPresent()) {
             QueryStringMapper.addQueryParameter(
@@ -742,6 +757,177 @@ public class RawCompaniesClient {
         }
     }
 
+    public BaseSchematicHttpResponse<SetCompanyParentResponse> setCompanyParent(String companyId) {
+        return setCompanyParent(companyId, SetCompanyParentRequestBody.builder().build());
+    }
+
+    public BaseSchematicHttpResponse<SetCompanyParentResponse> setCompanyParent(
+            String companyId, RequestOptions requestOptions) {
+        return setCompanyParent(companyId, SetCompanyParentRequestBody.builder().build(), requestOptions);
+    }
+
+    public BaseSchematicHttpResponse<SetCompanyParentResponse> setCompanyParent(
+            String companyId, SetCompanyParentRequestBody request) {
+        return setCompanyParent(companyId, request, null);
+    }
+
+    public BaseSchematicHttpResponse<SetCompanyParentResponse> setCompanyParent(
+            String companyId, SetCompanyParentRequestBody request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("companies")
+                .addPathSegment(PathSegments.validate(companyId))
+                .addPathSegments("parent");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        RequestBody body;
+        try {
+            body = RequestBody.create(
+                    ObjectMappers.JSON_MAPPER.writeValueAsBytes(BodyProperties.merge(
+                            request, requestOptions != null ? requestOptions.getBodyProperties() : null)),
+                    MediaTypes.APPLICATION_JSON);
+        } catch (JsonProcessingException e) {
+            throw new BaseSchematicException("Failed to serialize request", e);
+        }
+        Request okhttpRequest = new Request.Builder()
+                .url(httpUrl.build())
+                .method("PUT", body)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Content-Type", "application/json")
+                .addHeader("Accept", "application/json")
+                .build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        try (Response response = client.newCall(okhttpRequest).execute()) {
+            ResponseBody responseBody = response.body();
+            String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+            if (response.isSuccessful()) {
+                return new BaseSchematicHttpResponse<>(
+                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, SetCompanyParentResponse.class),
+                        response);
+            }
+            try {
+                switch (response.code()) {
+                    case 400:
+                        throw new BadRequestError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ApiError.class), response);
+                    case 401:
+                        throw new UnauthorizedError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ApiError.class), response);
+                    case 403:
+                        throw new ForbiddenError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ApiError.class), response);
+                    case 404:
+                        throw new NotFoundError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ApiError.class), response);
+                    case 500:
+                        throw new InternalServerError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ApiError.class), response);
+                }
+            } catch (JsonProcessingException ignored) {
+                // unable to map error response, throwing generic error
+            }
+            Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+            throw new BaseSchematicApiException(
+                    "Error with status code " + response.code(), response.code(), errorBody, response);
+        } catch (JsonProcessingException e) {
+            throw new BaseSchematicException("Failed to deserialize response: " + e.getMessage(), e);
+        } catch (IOException e) {
+            throw new BaseSchematicException("Network error executing HTTP request", e);
+        }
+    }
+
+    public BaseSchematicHttpResponse<ClearCompanyParentResponse> clearCompanyParent(String companyId) {
+        return clearCompanyParent(companyId, null);
+    }
+
+    public BaseSchematicHttpResponse<ClearCompanyParentResponse> clearCompanyParent(
+            String companyId, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("companies")
+                .addPathSegment(PathSegments.validate(companyId))
+                .addPathSegments("parent");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request okhttpRequest = new Request.Builder()
+                .url(httpUrl.build())
+                .method(
+                        "DELETE",
+                        BodyProperties.toRequestBody(
+                                requestOptions != null ? requestOptions.getBodyProperties() : null, null))
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json")
+                .build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        try (Response response = client.newCall(okhttpRequest).execute()) {
+            ResponseBody responseBody = response.body();
+            String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+            if (response.isSuccessful()) {
+                return new BaseSchematicHttpResponse<>(
+                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ClearCompanyParentResponse.class),
+                        response);
+            }
+            try {
+                switch (response.code()) {
+                    case 400:
+                        throw new BadRequestError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ApiError.class), response);
+                    case 401:
+                        throw new UnauthorizedError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ApiError.class), response);
+                    case 403:
+                        throw new ForbiddenError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ApiError.class), response);
+                    case 404:
+                        throw new NotFoundError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ApiError.class), response);
+                    case 500:
+                        throw new InternalServerError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ApiError.class), response);
+                }
+            } catch (JsonProcessingException ignored) {
+                // unable to map error response, throwing generic error
+            }
+            Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+            throw new BaseSchematicApiException(
+                    "Error with status code " + response.code(), response.code(), errorBody, response);
+        } catch (JsonProcessingException e) {
+            throw new BaseSchematicException("Failed to deserialize response: " + e.getMessage(), e);
+        } catch (IOException e) {
+            throw new BaseSchematicException("Network error executing HTTP request", e);
+        }
+    }
+
     public BaseSchematicHttpResponse<CountCompaniesResponse> countCompanies() {
         return countCompanies(CountCompaniesRequest.builder().build());
     }
@@ -766,6 +952,14 @@ public class RawCompaniesClient {
                     request.getCancelAtPeriodEnd().get(),
                     false);
         }
+        if (request.getCompanyType().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "company_type", request.getCompanyType().get(), false);
+        }
+        if (request.getExcludeChildren().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "exclude_children", request.getExcludeChildren().get(), false);
+        }
         if (request.getHasScheduledDowngrade().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl,
@@ -779,6 +973,10 @@ public class RawCompaniesClient {
                     "monetized_subscriptions",
                     request.getMonetizedSubscriptions().get(),
                     false);
+        }
+        if (request.getParentId().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "parent_id", request.getParentId().get(), false);
         }
         if (request.getPlanId().isPresent()) {
             QueryStringMapper.addQueryParameter(

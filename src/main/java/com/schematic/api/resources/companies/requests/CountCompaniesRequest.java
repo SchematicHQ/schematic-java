@@ -39,9 +39,15 @@ public final class CountCompaniesRequest {
 
     private final Optional<Boolean> cancelAtPeriodEnd;
 
+    private final Optional<String> companyType;
+
+    private final Optional<Boolean> excludeChildren;
+
     private final Optional<Boolean> hasScheduledDowngrade;
 
     private final Optional<Boolean> monetizedSubscriptions;
+
+    private final Optional<String> parentId;
 
     private final Optional<String> planId;
 
@@ -79,8 +85,11 @@ public final class CountCompaniesRequest {
             Optional<List<SubscriptionStatus>> subscriptionStatuses,
             Optional<List<SubscriptionType>> subscriptionTypes,
             Optional<Boolean> cancelAtPeriodEnd,
+            Optional<String> companyType,
+            Optional<Boolean> excludeChildren,
             Optional<Boolean> hasScheduledDowngrade,
             Optional<Boolean> monetizedSubscriptions,
+            Optional<String> parentId,
             Optional<String> planId,
             Optional<String> planVersionId,
             Optional<Boolean> planVersionUnpublished,
@@ -102,8 +111,11 @@ public final class CountCompaniesRequest {
         this.subscriptionStatuses = subscriptionStatuses;
         this.subscriptionTypes = subscriptionTypes;
         this.cancelAtPeriodEnd = cancelAtPeriodEnd;
+        this.companyType = companyType;
+        this.excludeChildren = excludeChildren;
         this.hasScheduledDowngrade = hasScheduledDowngrade;
         this.monetizedSubscriptions = monetizedSubscriptions;
+        this.parentId = parentId;
         this.planId = planId;
         this.planVersionId = planVersionId;
         this.planVersionUnpublished = planVersionUnpublished;
@@ -177,6 +189,22 @@ public final class CountCompaniesRequest {
     }
 
     /**
+     * @return Filter companies by their type label
+     */
+    @JsonProperty("company_type")
+    public Optional<String> getCompanyType() {
+        return companyType;
+    }
+
+    /**
+     * @return If true, leave out companies that have a parent. Ignored when parent_id or ids is set.
+     */
+    @JsonProperty("exclude_children")
+    public Optional<Boolean> getExcludeChildren() {
+        return excludeChildren;
+    }
+
+    /**
      * @return If true, filter companies that have a pending scheduled downgrade; if false, filter companies that do not
      */
     @JsonProperty("has_scheduled_downgrade")
@@ -190,6 +218,14 @@ public final class CountCompaniesRequest {
     @JsonProperty("monetized_subscriptions")
     public Optional<Boolean> getMonetizedSubscriptions() {
         return monetizedSubscriptions;
+    }
+
+    /**
+     * @return Filter to the children of this company (starts with comp_)
+     */
+    @JsonProperty("parent_id")
+    public Optional<String> getParentId() {
+        return parentId;
     }
 
     /**
@@ -315,8 +351,11 @@ public final class CountCompaniesRequest {
                 && subscriptionStatuses.equals(other.subscriptionStatuses)
                 && subscriptionTypes.equals(other.subscriptionTypes)
                 && cancelAtPeriodEnd.equals(other.cancelAtPeriodEnd)
+                && companyType.equals(other.companyType)
+                && excludeChildren.equals(other.excludeChildren)
                 && hasScheduledDowngrade.equals(other.hasScheduledDowngrade)
                 && monetizedSubscriptions.equals(other.monetizedSubscriptions)
+                && parentId.equals(other.parentId)
                 && planId.equals(other.planId)
                 && planVersionId.equals(other.planVersionId)
                 && planVersionUnpublished.equals(other.planVersionUnpublished)
@@ -342,8 +381,11 @@ public final class CountCompaniesRequest {
                 this.subscriptionStatuses,
                 this.subscriptionTypes,
                 this.cancelAtPeriodEnd,
+                this.companyType,
+                this.excludeChildren,
                 this.hasScheduledDowngrade,
                 this.monetizedSubscriptions,
+                this.parentId,
                 this.planId,
                 this.planVersionId,
                 this.planVersionUnpublished,
@@ -384,9 +426,15 @@ public final class CountCompaniesRequest {
 
         private Optional<Boolean> cancelAtPeriodEnd = Optional.empty();
 
+        private Optional<String> companyType = Optional.empty();
+
+        private Optional<Boolean> excludeChildren = Optional.empty();
+
         private Optional<Boolean> hasScheduledDowngrade = Optional.empty();
 
         private Optional<Boolean> monetizedSubscriptions = Optional.empty();
+
+        private Optional<String> parentId = Optional.empty();
 
         private Optional<String> planId = Optional.empty();
 
@@ -426,8 +474,11 @@ public final class CountCompaniesRequest {
             subscriptionStatuses(other.getSubscriptionStatuses());
             subscriptionTypes(other.getSubscriptionTypes());
             cancelAtPeriodEnd(other.getCancelAtPeriodEnd());
+            companyType(other.getCompanyType());
+            excludeChildren(other.getExcludeChildren());
             hasScheduledDowngrade(other.getHasScheduledDowngrade());
             monetizedSubscriptions(other.getMonetizedSubscriptions());
+            parentId(other.getParentId());
             planId(other.getPlanId());
             planVersionId(other.getPlanVersionId());
             planVersionUnpublished(other.getPlanVersionUnpublished());
@@ -573,6 +624,34 @@ public final class CountCompaniesRequest {
         }
 
         /**
+         * <p>Filter companies by their type label</p>
+         */
+        @JsonSetter(value = "company_type", nulls = Nulls.SKIP)
+        public Builder companyType(Optional<String> companyType) {
+            this.companyType = companyType;
+            return this;
+        }
+
+        public Builder companyType(String companyType) {
+            this.companyType = Optional.ofNullable(companyType);
+            return this;
+        }
+
+        /**
+         * <p>If true, leave out companies that have a parent. Ignored when parent_id or ids is set.</p>
+         */
+        @JsonSetter(value = "exclude_children", nulls = Nulls.SKIP)
+        public Builder excludeChildren(Optional<Boolean> excludeChildren) {
+            this.excludeChildren = excludeChildren;
+            return this;
+        }
+
+        public Builder excludeChildren(Boolean excludeChildren) {
+            this.excludeChildren = Optional.ofNullable(excludeChildren);
+            return this;
+        }
+
+        /**
          * <p>If true, filter companies that have a pending scheduled downgrade; if false, filter companies that do not</p>
          */
         @JsonSetter(value = "has_scheduled_downgrade", nulls = Nulls.SKIP)
@@ -597,6 +676,20 @@ public final class CountCompaniesRequest {
 
         public Builder monetizedSubscriptions(Boolean monetizedSubscriptions) {
             this.monetizedSubscriptions = Optional.ofNullable(monetizedSubscriptions);
+            return this;
+        }
+
+        /**
+         * <p>Filter to the children of this company (starts with comp_)</p>
+         */
+        @JsonSetter(value = "parent_id", nulls = Nulls.SKIP)
+        public Builder parentId(Optional<String> parentId) {
+            this.parentId = parentId;
+            return this;
+        }
+
+        public Builder parentId(String parentId) {
+            this.parentId = Optional.ofNullable(parentId);
             return this;
         }
 
@@ -791,8 +884,11 @@ public final class CountCompaniesRequest {
                     subscriptionStatuses,
                     subscriptionTypes,
                     cancelAtPeriodEnd,
+                    companyType,
+                    excludeChildren,
                     hasScheduledDowngrade,
                     monetizedSubscriptions,
+                    parentId,
                     planId,
                     planVersionId,
                     planVersionUnpublished,
@@ -818,8 +914,11 @@ public final class CountCompaniesRequest {
                     || key.equalsIgnoreCase("subscription_statuses")
                     || key.equalsIgnoreCase("subscription_types")
                     || key.equalsIgnoreCase("cancel_at_period_end")
+                    || key.equalsIgnoreCase("company_type")
+                    || key.equalsIgnoreCase("exclude_children")
                     || key.equalsIgnoreCase("has_scheduled_downgrade")
                     || key.equalsIgnoreCase("monetized_subscriptions")
+                    || key.equalsIgnoreCase("parent_id")
                     || key.equalsIgnoreCase("plan_id")
                     || key.equalsIgnoreCase("plan_version_id")
                     || key.equalsIgnoreCase("plan_version_unpublished")

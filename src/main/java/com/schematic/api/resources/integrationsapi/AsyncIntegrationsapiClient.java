@@ -9,9 +9,13 @@ import com.schematic.api.core.RequestOptions;
 import com.schematic.api.resources.integrationsapi.requests.ClaimStripeSandboxKeysRequestBody;
 import com.schematic.api.resources.integrationsapi.requests.InstallStripeSandboxRequestBody;
 import com.schematic.api.resources.integrationsapi.requests.ListIntegrationsRequest;
+import com.schematic.api.resources.integrationsapi.requests.ListZuoraCreditBundleMappingsRequest;
+import com.schematic.api.resources.integrationsapi.requests.SetStripePaymentsOnlyRequestBody;
 import com.schematic.api.resources.integrationsapi.requests.StartDataImportRequestBody;
+import com.schematic.api.resources.integrationsapi.requests.UpsertZuoraCreditBundleMappingRequestBody;
 import com.schematic.api.resources.integrationsapi.types.AssumeStripeInstalledResponse;
 import com.schematic.api.resources.integrationsapi.types.ClaimStripeSandboxKeysResponse;
+import com.schematic.api.resources.integrationsapi.types.DeleteZuoraCreditBundleMappingResponse;
 import com.schematic.api.resources.integrationsapi.types.GetIntegrationWebhookUrlResponse;
 import com.schematic.api.resources.integrationsapi.types.GetStripeSandboxClaimLinkResponse;
 import com.schematic.api.resources.integrationsapi.types.GetStripeSandboxKeysResponse;
@@ -23,10 +27,13 @@ import com.schematic.api.resources.integrationsapi.types.InstallStripeClaimableS
 import com.schematic.api.resources.integrationsapi.types.InstallStripeResponse;
 import com.schematic.api.resources.integrationsapi.types.ListIntegrationsResponse;
 import com.schematic.api.resources.integrationsapi.types.ListStripeSandboxCountriesResponse;
+import com.schematic.api.resources.integrationsapi.types.ListZuoraCreditBundleMappingsResponse;
 import com.schematic.api.resources.integrationsapi.types.LoadSampleDataSetResponse;
 import com.schematic.api.resources.integrationsapi.types.RunIntegrationResponse;
+import com.schematic.api.resources.integrationsapi.types.SetStripePaymentsOnlyResponse;
 import com.schematic.api.resources.integrationsapi.types.StartDataImportResponse;
 import com.schematic.api.resources.integrationsapi.types.UninstallIntegrationResponse;
+import com.schematic.api.resources.integrationsapi.types.UpsertZuoraCreditBundleMappingResponse;
 import com.schematic.api.types.InstallIntegrationRequestBody;
 import java.util.concurrent.CompletableFuture;
 
@@ -212,6 +219,56 @@ public class AsyncIntegrationsapiClient {
         CompletableFuture<BaseSchematicHttpResponse<LoadSampleDataSetResponse>> rawFuture =
                 this.rawClient.loadSampleDataSet(requestOptions);
         CompletableFuture<LoadSampleDataSetResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<SetStripePaymentsOnlyResponse> setStripePaymentsOnly() {
+        CompletableFuture<BaseSchematicHttpResponse<SetStripePaymentsOnlyResponse>> rawFuture =
+                this.rawClient.setStripePaymentsOnly();
+        CompletableFuture<SetStripePaymentsOnlyResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<SetStripePaymentsOnlyResponse> setStripePaymentsOnly(RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<SetStripePaymentsOnlyResponse>> rawFuture =
+                this.rawClient.setStripePaymentsOnly(requestOptions);
+        CompletableFuture<SetStripePaymentsOnlyResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<SetStripePaymentsOnlyResponse> setStripePaymentsOnly(
+            SetStripePaymentsOnlyRequestBody request) {
+        CompletableFuture<BaseSchematicHttpResponse<SetStripePaymentsOnlyResponse>> rawFuture =
+                this.rawClient.setStripePaymentsOnly(request);
+        CompletableFuture<SetStripePaymentsOnlyResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<SetStripePaymentsOnlyResponse> setStripePaymentsOnly(
+            SetStripePaymentsOnlyRequestBody request, RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<SetStripePaymentsOnlyResponse>> rawFuture =
+                this.rawClient.setStripePaymentsOnly(request, requestOptions);
+        CompletableFuture<SetStripePaymentsOnlyResponse> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);
@@ -442,6 +499,116 @@ public class AsyncIntegrationsapiClient {
         CompletableFuture<BaseSchematicHttpResponse<GetZuoraCalloutSigningSecretResponse>> rawFuture =
                 this.rawClient.getZuoraCalloutSigningSecret(requestOptions);
         CompletableFuture<GetZuoraCalloutSigningSecretResponse> future =
+                rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<ListZuoraCreditBundleMappingsResponse> listZuoraCreditBundleMappings() {
+        CompletableFuture<BaseSchematicHttpResponse<ListZuoraCreditBundleMappingsResponse>> rawFuture =
+                this.rawClient.listZuoraCreditBundleMappings();
+        CompletableFuture<ListZuoraCreditBundleMappingsResponse> future =
+                rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<ListZuoraCreditBundleMappingsResponse> listZuoraCreditBundleMappings(
+            RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<ListZuoraCreditBundleMappingsResponse>> rawFuture =
+                this.rawClient.listZuoraCreditBundleMappings(requestOptions);
+        CompletableFuture<ListZuoraCreditBundleMappingsResponse> future =
+                rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<ListZuoraCreditBundleMappingsResponse> listZuoraCreditBundleMappings(
+            ListZuoraCreditBundleMappingsRequest request) {
+        CompletableFuture<BaseSchematicHttpResponse<ListZuoraCreditBundleMappingsResponse>> rawFuture =
+                this.rawClient.listZuoraCreditBundleMappings(request);
+        CompletableFuture<ListZuoraCreditBundleMappingsResponse> future =
+                rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<ListZuoraCreditBundleMappingsResponse> listZuoraCreditBundleMappings(
+            ListZuoraCreditBundleMappingsRequest request, RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<ListZuoraCreditBundleMappingsResponse>> rawFuture =
+                this.rawClient.listZuoraCreditBundleMappings(request, requestOptions);
+        CompletableFuture<ListZuoraCreditBundleMappingsResponse> future =
+                rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<UpsertZuoraCreditBundleMappingResponse> upsertZuoraCreditBundleMapping(
+            UpsertZuoraCreditBundleMappingRequestBody request) {
+        CompletableFuture<BaseSchematicHttpResponse<UpsertZuoraCreditBundleMappingResponse>> rawFuture =
+                this.rawClient.upsertZuoraCreditBundleMapping(request);
+        CompletableFuture<UpsertZuoraCreditBundleMappingResponse> future =
+                rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<UpsertZuoraCreditBundleMappingResponse> upsertZuoraCreditBundleMapping(
+            UpsertZuoraCreditBundleMappingRequestBody request, RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<UpsertZuoraCreditBundleMappingResponse>> rawFuture =
+                this.rawClient.upsertZuoraCreditBundleMapping(request, requestOptions);
+        CompletableFuture<UpsertZuoraCreditBundleMappingResponse> future =
+                rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<DeleteZuoraCreditBundleMappingResponse> deleteZuoraCreditBundleMapping(String mappingId) {
+        CompletableFuture<BaseSchematicHttpResponse<DeleteZuoraCreditBundleMappingResponse>> rawFuture =
+                this.rawClient.deleteZuoraCreditBundleMapping(mappingId);
+        CompletableFuture<DeleteZuoraCreditBundleMappingResponse> future =
+                rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<DeleteZuoraCreditBundleMappingResponse> deleteZuoraCreditBundleMapping(
+            String mappingId, RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<DeleteZuoraCreditBundleMappingResponse>> rawFuture =
+                this.rawClient.deleteZuoraCreditBundleMapping(mappingId, requestOptions);
+        CompletableFuture<DeleteZuoraCreditBundleMappingResponse> future =
                 rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {

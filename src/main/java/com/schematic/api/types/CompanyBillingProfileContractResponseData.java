@@ -56,6 +56,12 @@ public final class CompanyBillingProfileContractResponseData {
 
     private final PaymentGating paymentGating;
 
+    private final Optional<PaymentGating> paymentGatingDefault;
+
+    private final Optional<PaymentGating> paymentGatingInForce;
+
+    private final Optional<PaymentGatingSource> paymentGatingSource;
+
     private final Optional<String> paymentMethodId;
 
     private final Optional<ContractPostpaidResponseData> postpaid;
@@ -65,6 +71,8 @@ public final class CompanyBillingProfileContractResponseData {
     private final BillingProviderType providerType;
 
     private final Optional<String> purchaseOrder;
+
+    private final Optional<ContractStripeUnpaidResponseData> stripeUnpaid;
 
     private final OffsetDateTime updatedAt;
 
@@ -88,11 +96,15 @@ public final class CompanyBillingProfileContractResponseData {
             Optional<String> name,
             Optional<Long> overdraftLimit,
             PaymentGating paymentGating,
+            Optional<PaymentGating> paymentGatingDefault,
+            Optional<PaymentGating> paymentGatingInForce,
+            Optional<PaymentGatingSource> paymentGatingSource,
             Optional<String> paymentMethodId,
             Optional<ContractPostpaidResponseData> postpaid,
             Optional<ProrationBehavior> prorationBehavior,
             BillingProviderType providerType,
             Optional<String> purchaseOrder,
+            Optional<ContractStripeUnpaidResponseData> stripeUnpaid,
             OffsetDateTime updatedAt,
             Map<String, Object> additionalProperties) {
         this.accountId = accountId;
@@ -112,11 +124,15 @@ public final class CompanyBillingProfileContractResponseData {
         this.name = name;
         this.overdraftLimit = overdraftLimit;
         this.paymentGating = paymentGating;
+        this.paymentGatingDefault = paymentGatingDefault;
+        this.paymentGatingInForce = paymentGatingInForce;
+        this.paymentGatingSource = paymentGatingSource;
         this.paymentMethodId = paymentMethodId;
         this.postpaid = postpaid;
         this.prorationBehavior = prorationBehavior;
         this.providerType = providerType;
         this.purchaseOrder = purchaseOrder;
+        this.stripeUnpaid = stripeUnpaid;
         this.updatedAt = updatedAt;
         this.additionalProperties = additionalProperties;
     }
@@ -212,6 +228,30 @@ public final class CompanyBillingProfileContractResponseData {
         return paymentGating;
     }
 
+    /**
+     * @return What payment_gating default resolves to for the company's plan, whether or not the contract sets its own rule. Set only when reading the contract on its own.
+     */
+    @JsonProperty("payment_gating_default")
+    public Optional<PaymentGating> getPaymentGatingDefault() {
+        return paymentGatingDefault;
+    }
+
+    /**
+     * @return What an unpaid invoice does to the company's access, with payment_gating default resolved through the company's plan: keep_serving on a custom plan, follow_stripe otherwise. Set only when reading the contract on its own.
+     */
+    @JsonProperty("payment_gating_in_force")
+    public Optional<PaymentGating> getPaymentGatingInForce() {
+        return paymentGatingInForce;
+    }
+
+    /**
+     * @return Whether payment_gating_in_force comes from the company's plan or is set on the contract. Set only when reading the contract on its own.
+     */
+    @JsonProperty("payment_gating_source")
+    public Optional<PaymentGatingSource> getPaymentGatingSource() {
+        return paymentGatingSource;
+    }
+
     @JsonProperty("payment_method_id")
     public Optional<String> getPaymentMethodId() {
         return paymentMethodId;
@@ -238,6 +278,14 @@ public final class CompanyBillingProfileContractResponseData {
     @JsonProperty("purchase_order")
     public Optional<String> getPurchaseOrder() {
         return purchaseOrder;
+    }
+
+    /**
+     * @return The company's Stripe subscription while it is unpaid: past due, or unpaid or canceled while the contract kept the company's plan. Set only when reading the company's default contract that Stripe bills.
+     */
+    @JsonProperty("stripe_unpaid")
+    public Optional<ContractStripeUnpaidResponseData> getStripeUnpaid() {
+        return stripeUnpaid;
     }
 
     @JsonProperty("updated_at")
@@ -275,11 +323,15 @@ public final class CompanyBillingProfileContractResponseData {
                 && name.equals(other.name)
                 && overdraftLimit.equals(other.overdraftLimit)
                 && paymentGating.equals(other.paymentGating)
+                && paymentGatingDefault.equals(other.paymentGatingDefault)
+                && paymentGatingInForce.equals(other.paymentGatingInForce)
+                && paymentGatingSource.equals(other.paymentGatingSource)
                 && paymentMethodId.equals(other.paymentMethodId)
                 && postpaid.equals(other.postpaid)
                 && prorationBehavior.equals(other.prorationBehavior)
                 && providerType.equals(other.providerType)
                 && purchaseOrder.equals(other.purchaseOrder)
+                && stripeUnpaid.equals(other.stripeUnpaid)
                 && updatedAt.equals(other.updatedAt);
     }
 
@@ -303,11 +355,15 @@ public final class CompanyBillingProfileContractResponseData {
                 this.name,
                 this.overdraftLimit,
                 this.paymentGating,
+                this.paymentGatingDefault,
+                this.paymentGatingInForce,
+                this.paymentGatingSource,
                 this.paymentMethodId,
                 this.postpaid,
                 this.prorationBehavior,
                 this.providerType,
                 this.purchaseOrder,
+                this.stripeUnpaid,
                 this.updatedAt);
     }
 
@@ -411,6 +467,27 @@ public final class CompanyBillingProfileContractResponseData {
 
         _FinalStage overdraftLimit(Long overdraftLimit);
 
+        /**
+         * <p>What payment_gating default resolves to for the company's plan, whether or not the contract sets its own rule. Set only when reading the contract on its own.</p>
+         */
+        _FinalStage paymentGatingDefault(Optional<PaymentGating> paymentGatingDefault);
+
+        _FinalStage paymentGatingDefault(PaymentGating paymentGatingDefault);
+
+        /**
+         * <p>What an unpaid invoice does to the company's access, with payment_gating default resolved through the company's plan: keep_serving on a custom plan, follow_stripe otherwise. Set only when reading the contract on its own.</p>
+         */
+        _FinalStage paymentGatingInForce(Optional<PaymentGating> paymentGatingInForce);
+
+        _FinalStage paymentGatingInForce(PaymentGating paymentGatingInForce);
+
+        /**
+         * <p>Whether payment_gating_in_force comes from the company's plan or is set on the contract. Set only when reading the contract on its own.</p>
+         */
+        _FinalStage paymentGatingSource(Optional<PaymentGatingSource> paymentGatingSource);
+
+        _FinalStage paymentGatingSource(PaymentGatingSource paymentGatingSource);
+
         _FinalStage paymentMethodId(Optional<String> paymentMethodId);
 
         _FinalStage paymentMethodId(String paymentMethodId);
@@ -429,6 +506,13 @@ public final class CompanyBillingProfileContractResponseData {
         _FinalStage purchaseOrder(Optional<String> purchaseOrder);
 
         _FinalStage purchaseOrder(String purchaseOrder);
+
+        /**
+         * <p>The company's Stripe subscription while it is unpaid: past due, or unpaid or canceled while the contract kept the company's plan. Set only when reading the company's default contract that Stripe bills.</p>
+         */
+        _FinalStage stripeUnpaid(Optional<ContractStripeUnpaidResponseData> stripeUnpaid);
+
+        _FinalStage stripeUnpaid(ContractStripeUnpaidResponseData stripeUnpaid);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -467,6 +551,8 @@ public final class CompanyBillingProfileContractResponseData {
 
         private OffsetDateTime updatedAt;
 
+        private Optional<ContractStripeUnpaidResponseData> stripeUnpaid = Optional.empty();
+
         private Optional<String> purchaseOrder = Optional.empty();
 
         private Optional<ProrationBehavior> prorationBehavior = Optional.empty();
@@ -474,6 +560,12 @@ public final class CompanyBillingProfileContractResponseData {
         private Optional<ContractPostpaidResponseData> postpaid = Optional.empty();
 
         private Optional<String> paymentMethodId = Optional.empty();
+
+        private Optional<PaymentGatingSource> paymentGatingSource = Optional.empty();
+
+        private Optional<PaymentGating> paymentGatingInForce = Optional.empty();
+
+        private Optional<PaymentGating> paymentGatingDefault = Optional.empty();
 
         private Optional<Long> overdraftLimit = Optional.empty();
 
@@ -514,11 +606,15 @@ public final class CompanyBillingProfileContractResponseData {
             name(other.getName());
             overdraftLimit(other.getOverdraftLimit());
             paymentGating(other.getPaymentGating());
+            paymentGatingDefault(other.getPaymentGatingDefault());
+            paymentGatingInForce(other.getPaymentGatingInForce());
+            paymentGatingSource(other.getPaymentGatingSource());
             paymentMethodId(other.getPaymentMethodId());
             postpaid(other.getPostpaid());
             prorationBehavior(other.getProrationBehavior());
             providerType(other.getProviderType());
             purchaseOrder(other.getPurchaseOrder());
+            stripeUnpaid(other.getStripeUnpaid());
             updatedAt(other.getUpdatedAt());
             return this;
         }
@@ -600,6 +696,26 @@ public final class CompanyBillingProfileContractResponseData {
             return this;
         }
 
+        /**
+         * <p>The company's Stripe subscription while it is unpaid: past due, or unpaid or canceled while the contract kept the company's plan. Set only when reading the company's default contract that Stripe bills.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage stripeUnpaid(ContractStripeUnpaidResponseData stripeUnpaid) {
+            this.stripeUnpaid = Optional.ofNullable(stripeUnpaid);
+            return this;
+        }
+
+        /**
+         * <p>The company's Stripe subscription while it is unpaid: past due, or unpaid or canceled while the contract kept the company's plan. Set only when reading the company's default contract that Stripe bills.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "stripe_unpaid", nulls = Nulls.SKIP)
+        public _FinalStage stripeUnpaid(Optional<ContractStripeUnpaidResponseData> stripeUnpaid) {
+            this.stripeUnpaid = stripeUnpaid;
+            return this;
+        }
+
         @java.lang.Override
         public _FinalStage purchaseOrder(String purchaseOrder) {
             this.purchaseOrder = Optional.ofNullable(purchaseOrder);
@@ -656,6 +772,66 @@ public final class CompanyBillingProfileContractResponseData {
         @JsonSetter(value = "payment_method_id", nulls = Nulls.SKIP)
         public _FinalStage paymentMethodId(Optional<String> paymentMethodId) {
             this.paymentMethodId = paymentMethodId;
+            return this;
+        }
+
+        /**
+         * <p>Whether payment_gating_in_force comes from the company's plan or is set on the contract. Set only when reading the contract on its own.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage paymentGatingSource(PaymentGatingSource paymentGatingSource) {
+            this.paymentGatingSource = Optional.ofNullable(paymentGatingSource);
+            return this;
+        }
+
+        /**
+         * <p>Whether payment_gating_in_force comes from the company's plan or is set on the contract. Set only when reading the contract on its own.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "payment_gating_source", nulls = Nulls.SKIP)
+        public _FinalStage paymentGatingSource(Optional<PaymentGatingSource> paymentGatingSource) {
+            this.paymentGatingSource = paymentGatingSource;
+            return this;
+        }
+
+        /**
+         * <p>What an unpaid invoice does to the company's access, with payment_gating default resolved through the company's plan: keep_serving on a custom plan, follow_stripe otherwise. Set only when reading the contract on its own.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage paymentGatingInForce(PaymentGating paymentGatingInForce) {
+            this.paymentGatingInForce = Optional.ofNullable(paymentGatingInForce);
+            return this;
+        }
+
+        /**
+         * <p>What an unpaid invoice does to the company's access, with payment_gating default resolved through the company's plan: keep_serving on a custom plan, follow_stripe otherwise. Set only when reading the contract on its own.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "payment_gating_in_force", nulls = Nulls.SKIP)
+        public _FinalStage paymentGatingInForce(Optional<PaymentGating> paymentGatingInForce) {
+            this.paymentGatingInForce = paymentGatingInForce;
+            return this;
+        }
+
+        /**
+         * <p>What payment_gating default resolves to for the company's plan, whether or not the contract sets its own rule. Set only when reading the contract on its own.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage paymentGatingDefault(PaymentGating paymentGatingDefault) {
+            this.paymentGatingDefault = Optional.ofNullable(paymentGatingDefault);
+            return this;
+        }
+
+        /**
+         * <p>What payment_gating default resolves to for the company's plan, whether or not the contract sets its own rule. Set only when reading the contract on its own.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "payment_gating_default", nulls = Nulls.SKIP)
+        public _FinalStage paymentGatingDefault(Optional<PaymentGating> paymentGatingDefault) {
+            this.paymentGatingDefault = paymentGatingDefault;
             return this;
         }
 
@@ -797,11 +973,15 @@ public final class CompanyBillingProfileContractResponseData {
                     name,
                     overdraftLimit,
                     paymentGating,
+                    paymentGatingDefault,
+                    paymentGatingInForce,
+                    paymentGatingSource,
                     paymentMethodId,
                     postpaid,
                     prorationBehavior,
                     providerType,
                     purchaseOrder,
+                    stripeUnpaid,
                     updatedAt,
                     additionalProperties);
         }
@@ -825,11 +1005,15 @@ public final class CompanyBillingProfileContractResponseData {
                     || key.equalsIgnoreCase("name")
                     || key.equalsIgnoreCase("overdraft_limit")
                     || key.equalsIgnoreCase("payment_gating")
+                    || key.equalsIgnoreCase("payment_gating_default")
+                    || key.equalsIgnoreCase("payment_gating_in_force")
+                    || key.equalsIgnoreCase("payment_gating_source")
                     || key.equalsIgnoreCase("payment_method_id")
                     || key.equalsIgnoreCase("postpaid")
                     || key.equalsIgnoreCase("proration_behavior")
                     || key.equalsIgnoreCase("provider_type")
                     || key.equalsIgnoreCase("purchase_order")
+                    || key.equalsIgnoreCase("stripe_unpaid")
                     || key.equalsIgnoreCase("updated_at")) {
                 return;
             }

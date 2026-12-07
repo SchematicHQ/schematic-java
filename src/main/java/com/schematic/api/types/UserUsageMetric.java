@@ -11,6 +11,8 @@ public final class UserUsageMetric {
 
     public static final UserUsageMetric CREDITS = new UserUsageMetric(Value.CREDITS, "credits");
 
+    public static final UserUsageMetric COST = new UserUsageMetric(Value.COST, "cost");
+
     private final Value value;
 
     private final String string;
@@ -47,6 +49,8 @@ public final class UserUsageMetric {
                 return visitor.visitFeature();
             case CREDITS:
                 return visitor.visitCredits();
+            case COST:
+                return visitor.visitCost();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -60,12 +64,16 @@ public final class UserUsageMetric {
                 return FEATURE;
             case "credits":
                 return CREDITS;
+            case "cost":
+                return COST;
             default:
                 return new UserUsageMetric(Value.UNKNOWN, value);
         }
     }
 
     public enum Value {
+        COST,
+
         CREDITS,
 
         FEATURE,
@@ -74,6 +82,8 @@ public final class UserUsageMetric {
     }
 
     public interface Visitor<T> {
+        T visitCost();
+
         T visitCredits();
 
         T visitFeature();

@@ -32,6 +32,7 @@ import com.schematic.api.resources.plans.types.ListCustomPlanBillingsResponse;
 import com.schematic.api.resources.plans.types.ListPlanIssuesResponse;
 import com.schematic.api.resources.plans.types.ListPlansResponse;
 import com.schematic.api.resources.plans.types.MarkCustomPlanBillingPaidResponse;
+import com.schematic.api.resources.plans.types.PreviewNativePublishResponse;
 import com.schematic.api.resources.plans.types.PreviewPublishPlanVersionResponse;
 import com.schematic.api.resources.plans.types.PublishPlanVersionResponse;
 import com.schematic.api.resources.plans.types.RetryCustomPlanBillingResponse;
@@ -289,6 +290,18 @@ public class PlansClient {
             String planVersionId, GetPlanVersionDiffRequest request, RequestOptions requestOptions) {
         return this.rawClient
                 .getPlanVersionDiff(planVersionId, request, requestOptions)
+                .body();
+    }
+
+    public PreviewNativePublishResponse previewNativePublish(
+            String planVersionId, PublishPlanVersionRequestBody request) {
+        return this.rawClient.previewNativePublish(planVersionId, request).body();
+    }
+
+    public PreviewNativePublishResponse previewNativePublish(
+            String planVersionId, PublishPlanVersionRequestBody request, RequestOptions requestOptions) {
+        return this.rawClient
+                .previewNativePublish(planVersionId, request, requestOptions)
                 .body();
     }
 

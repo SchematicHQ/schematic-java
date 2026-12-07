@@ -31,9 +31,11 @@ import com.schematic.api.resources.companies.requests.ListPlanTraitsRequest;
 import com.schematic.api.resources.companies.requests.ListUsersRequest;
 import com.schematic.api.resources.companies.requests.LookupCompanyRequest;
 import com.schematic.api.resources.companies.requests.LookupUserRequest;
+import com.schematic.api.resources.companies.requests.SetCompanyParentRequestBody;
 import com.schematic.api.resources.companies.requests.UpdateBillingEntitySettingsRequestBody;
 import com.schematic.api.resources.companies.requests.UpdateEntityTraitDefinitionRequestBody;
 import com.schematic.api.resources.companies.requests.UpdatePlanTraitBulkRequestBody;
+import com.schematic.api.resources.companies.types.ClearCompanyParentResponse;
 import com.schematic.api.resources.companies.types.CountCompaniesResponse;
 import com.schematic.api.resources.companies.types.CountEntityKeyDefinitionsResponse;
 import com.schematic.api.resources.companies.types.CountEntityKeysResponse;
@@ -74,6 +76,7 @@ import com.schematic.api.resources.companies.types.ListPlanTraitsResponse;
 import com.schematic.api.resources.companies.types.ListUsersResponse;
 import com.schematic.api.resources.companies.types.LookupCompanyResponse;
 import com.schematic.api.resources.companies.types.LookupUserResponse;
+import com.schematic.api.resources.companies.types.SetCompanyParentResponse;
 import com.schematic.api.resources.companies.types.UpdateBillingEntitySettingsResponse;
 import com.schematic.api.resources.companies.types.UpdateEntityTraitDefinitionResponse;
 import com.schematic.api.resources.companies.types.UpdatePlanTraitsBulkResponse;
@@ -344,6 +347,82 @@ public class AsyncCompaniesClient {
         CompletableFuture<BaseSchematicHttpResponse<GetCompanyInferenceUsageResponse>> rawFuture =
                 this.rawClient.getCompanyInferenceUsage(companyId, request, requestOptions);
         CompletableFuture<GetCompanyInferenceUsageResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<SetCompanyParentResponse> setCompanyParent(String companyId) {
+        CompletableFuture<BaseSchematicHttpResponse<SetCompanyParentResponse>> rawFuture =
+                this.rawClient.setCompanyParent(companyId);
+        CompletableFuture<SetCompanyParentResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<SetCompanyParentResponse> setCompanyParent(
+            String companyId, RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<SetCompanyParentResponse>> rawFuture =
+                this.rawClient.setCompanyParent(companyId, requestOptions);
+        CompletableFuture<SetCompanyParentResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<SetCompanyParentResponse> setCompanyParent(
+            String companyId, SetCompanyParentRequestBody request) {
+        CompletableFuture<BaseSchematicHttpResponse<SetCompanyParentResponse>> rawFuture =
+                this.rawClient.setCompanyParent(companyId, request);
+        CompletableFuture<SetCompanyParentResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<SetCompanyParentResponse> setCompanyParent(
+            String companyId, SetCompanyParentRequestBody request, RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<SetCompanyParentResponse>> rawFuture =
+                this.rawClient.setCompanyParent(companyId, request, requestOptions);
+        CompletableFuture<SetCompanyParentResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<ClearCompanyParentResponse> clearCompanyParent(String companyId) {
+        CompletableFuture<BaseSchematicHttpResponse<ClearCompanyParentResponse>> rawFuture =
+                this.rawClient.clearCompanyParent(companyId);
+        CompletableFuture<ClearCompanyParentResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<ClearCompanyParentResponse> clearCompanyParent(
+            String companyId, RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<ClearCompanyParentResponse>> rawFuture =
+                this.rawClient.clearCompanyParent(companyId, requestOptions);
+        CompletableFuture<ClearCompanyParentResponse> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);

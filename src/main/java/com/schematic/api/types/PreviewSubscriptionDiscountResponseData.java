@@ -24,6 +24,10 @@ import org.jetbrains.annotations.NotNull;
 public final class PreviewSubscriptionDiscountResponseData {
     private final Optional<Long> amountOff;
 
+    private final Optional<Long> amountOffPerPeriod;
+
+    private final Optional<DiscountTarget> appliesTo;
+
     private final String couponName;
 
     private final Optional<Currency> currency;
@@ -38,6 +42,8 @@ public final class PreviewSubscriptionDiscountResponseData {
 
     private final boolean isActive;
 
+    private final Optional<String> lineKey;
+
     private final Optional<Double> percentOff;
 
     private final Optional<String> promoCodeExternalId;
@@ -48,6 +54,8 @@ public final class PreviewSubscriptionDiscountResponseData {
 
     private PreviewSubscriptionDiscountResponseData(
             Optional<Long> amountOff,
+            Optional<Long> amountOffPerPeriod,
+            Optional<DiscountTarget> appliesTo,
             String couponName,
             Optional<Currency> currency,
             Optional<String> customerFacingCode,
@@ -55,11 +63,14 @@ public final class PreviewSubscriptionDiscountResponseData {
             Optional<Long> durationInMonths,
             Optional<OffsetDateTime> endedAt,
             boolean isActive,
+            Optional<String> lineKey,
             Optional<Double> percentOff,
             Optional<String> promoCodeExternalId,
             OffsetDateTime startedAt,
             Map<String, Object> additionalProperties) {
         this.amountOff = amountOff;
+        this.amountOffPerPeriod = amountOffPerPeriod;
+        this.appliesTo = appliesTo;
         this.couponName = couponName;
         this.currency = currency;
         this.customerFacingCode = customerFacingCode;
@@ -67,6 +78,7 @@ public final class PreviewSubscriptionDiscountResponseData {
         this.durationInMonths = durationInMonths;
         this.endedAt = endedAt;
         this.isActive = isActive;
+        this.lineKey = lineKey;
         this.percentOff = percentOff;
         this.promoCodeExternalId = promoCodeExternalId;
         this.startedAt = startedAt;
@@ -76,6 +88,22 @@ public final class PreviewSubscriptionDiscountResponseData {
     @JsonProperty("amount_off")
     public Optional<Long> getAmountOff() {
         return amountOff;
+    }
+
+    /**
+     * @return For a discount Schematic bills, what it takes off a full period of the lines it reduces, in minor units. Usage billed in arrears is left out.
+     */
+    @JsonProperty("amount_off_per_period")
+    public Optional<Long> getAmountOffPerPeriod() {
+        return amountOffPerPeriod;
+    }
+
+    /**
+     * @return For a discount Schematic bills, what it reduces: the plan base price, one line, or the whole subscription.
+     */
+    @JsonProperty("applies_to")
+    public Optional<DiscountTarget> getAppliesTo() {
+        return appliesTo;
     }
 
     @JsonProperty("coupon_name")
@@ -113,6 +141,14 @@ public final class PreviewSubscriptionDiscountResponseData {
         return isActive;
     }
 
+    /**
+     * @return For a discount Schematic bills on one line, the line: feature:&lt;feature_id&gt;, addon:&lt;add_on_id&gt;, credit:&lt;credit_id&gt;:grant_billed or credit:&lt;credit_id&gt;:arrears.
+     */
+    @JsonProperty("line_key")
+    public Optional<String> getLineKey() {
+        return lineKey;
+    }
+
     @JsonProperty("percent_off")
     public Optional<Double> getPercentOff() {
         return percentOff;
@@ -142,6 +178,8 @@ public final class PreviewSubscriptionDiscountResponseData {
 
     private boolean equalTo(PreviewSubscriptionDiscountResponseData other) {
         return amountOff.equals(other.amountOff)
+                && amountOffPerPeriod.equals(other.amountOffPerPeriod)
+                && appliesTo.equals(other.appliesTo)
                 && couponName.equals(other.couponName)
                 && currency.equals(other.currency)
                 && customerFacingCode.equals(other.customerFacingCode)
@@ -149,6 +187,7 @@ public final class PreviewSubscriptionDiscountResponseData {
                 && durationInMonths.equals(other.durationInMonths)
                 && endedAt.equals(other.endedAt)
                 && isActive == other.isActive
+                && lineKey.equals(other.lineKey)
                 && percentOff.equals(other.percentOff)
                 && promoCodeExternalId.equals(other.promoCodeExternalId)
                 && startedAt.equals(other.startedAt);
@@ -158,6 +197,8 @@ public final class PreviewSubscriptionDiscountResponseData {
     public int hashCode() {
         return Objects.hash(
                 this.amountOff,
+                this.amountOffPerPeriod,
+                this.appliesTo,
                 this.couponName,
                 this.currency,
                 this.customerFacingCode,
@@ -165,6 +206,7 @@ public final class PreviewSubscriptionDiscountResponseData {
                 this.durationInMonths,
                 this.endedAt,
                 this.isActive,
+                this.lineKey,
                 this.percentOff,
                 this.promoCodeExternalId,
                 this.startedAt);
@@ -208,6 +250,20 @@ public final class PreviewSubscriptionDiscountResponseData {
 
         _FinalStage amountOff(Long amountOff);
 
+        /**
+         * <p>For a discount Schematic bills, what it takes off a full period of the lines it reduces, in minor units. Usage billed in arrears is left out.</p>
+         */
+        _FinalStage amountOffPerPeriod(Optional<Long> amountOffPerPeriod);
+
+        _FinalStage amountOffPerPeriod(Long amountOffPerPeriod);
+
+        /**
+         * <p>For a discount Schematic bills, what it reduces: the plan base price, one line, or the whole subscription.</p>
+         */
+        _FinalStage appliesTo(Optional<DiscountTarget> appliesTo);
+
+        _FinalStage appliesTo(DiscountTarget appliesTo);
+
         _FinalStage currency(Optional<Currency> currency);
 
         _FinalStage currency(Currency currency);
@@ -223,6 +279,13 @@ public final class PreviewSubscriptionDiscountResponseData {
         _FinalStage endedAt(Optional<OffsetDateTime> endedAt);
 
         _FinalStage endedAt(OffsetDateTime endedAt);
+
+        /**
+         * <p>For a discount Schematic bills on one line, the line: feature:&lt;feature_id&gt;, addon:&lt;add_on_id&gt;, credit:&lt;credit_id&gt;:grant_billed or credit:&lt;credit_id&gt;:arrears.</p>
+         */
+        _FinalStage lineKey(Optional<String> lineKey);
+
+        _FinalStage lineKey(String lineKey);
 
         _FinalStage percentOff(Optional<Double> percentOff);
 
@@ -248,6 +311,8 @@ public final class PreviewSubscriptionDiscountResponseData {
 
         private Optional<Double> percentOff = Optional.empty();
 
+        private Optional<String> lineKey = Optional.empty();
+
         private Optional<OffsetDateTime> endedAt = Optional.empty();
 
         private Optional<Long> durationInMonths = Optional.empty();
@@ -255,6 +320,10 @@ public final class PreviewSubscriptionDiscountResponseData {
         private Optional<String> customerFacingCode = Optional.empty();
 
         private Optional<Currency> currency = Optional.empty();
+
+        private Optional<DiscountTarget> appliesTo = Optional.empty();
+
+        private Optional<Long> amountOffPerPeriod = Optional.empty();
 
         private Optional<Long> amountOff = Optional.empty();
 
@@ -265,6 +334,8 @@ public final class PreviewSubscriptionDiscountResponseData {
         @java.lang.Override
         public Builder from(PreviewSubscriptionDiscountResponseData other) {
             amountOff(other.getAmountOff());
+            amountOffPerPeriod(other.getAmountOffPerPeriod());
+            appliesTo(other.getAppliesTo());
             couponName(other.getCouponName());
             currency(other.getCurrency());
             customerFacingCode(other.getCustomerFacingCode());
@@ -272,6 +343,7 @@ public final class PreviewSubscriptionDiscountResponseData {
             durationInMonths(other.getDurationInMonths());
             endedAt(other.getEndedAt());
             isActive(other.getIsActive());
+            lineKey(other.getLineKey());
             percentOff(other.getPercentOff());
             promoCodeExternalId(other.getPromoCodeExternalId());
             startedAt(other.getStartedAt());
@@ -332,6 +404,26 @@ public final class PreviewSubscriptionDiscountResponseData {
             return this;
         }
 
+        /**
+         * <p>For a discount Schematic bills on one line, the line: feature:&lt;feature_id&gt;, addon:&lt;add_on_id&gt;, credit:&lt;credit_id&gt;:grant_billed or credit:&lt;credit_id&gt;:arrears.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage lineKey(String lineKey) {
+            this.lineKey = Optional.ofNullable(lineKey);
+            return this;
+        }
+
+        /**
+         * <p>For a discount Schematic bills on one line, the line: feature:&lt;feature_id&gt;, addon:&lt;add_on_id&gt;, credit:&lt;credit_id&gt;:grant_billed or credit:&lt;credit_id&gt;:arrears.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "line_key", nulls = Nulls.SKIP)
+        public _FinalStage lineKey(Optional<String> lineKey) {
+            this.lineKey = lineKey;
+            return this;
+        }
+
         @java.lang.Override
         public _FinalStage endedAt(OffsetDateTime endedAt) {
             this.endedAt = Optional.ofNullable(endedAt);
@@ -384,6 +476,46 @@ public final class PreviewSubscriptionDiscountResponseData {
             return this;
         }
 
+        /**
+         * <p>For a discount Schematic bills, what it reduces: the plan base price, one line, or the whole subscription.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage appliesTo(DiscountTarget appliesTo) {
+            this.appliesTo = Optional.ofNullable(appliesTo);
+            return this;
+        }
+
+        /**
+         * <p>For a discount Schematic bills, what it reduces: the plan base price, one line, or the whole subscription.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "applies_to", nulls = Nulls.SKIP)
+        public _FinalStage appliesTo(Optional<DiscountTarget> appliesTo) {
+            this.appliesTo = appliesTo;
+            return this;
+        }
+
+        /**
+         * <p>For a discount Schematic bills, what it takes off a full period of the lines it reduces, in minor units. Usage billed in arrears is left out.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage amountOffPerPeriod(Long amountOffPerPeriod) {
+            this.amountOffPerPeriod = Optional.ofNullable(amountOffPerPeriod);
+            return this;
+        }
+
+        /**
+         * <p>For a discount Schematic bills, what it takes off a full period of the lines it reduces, in minor units. Usage billed in arrears is left out.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "amount_off_per_period", nulls = Nulls.SKIP)
+        public _FinalStage amountOffPerPeriod(Optional<Long> amountOffPerPeriod) {
+            this.amountOffPerPeriod = amountOffPerPeriod;
+            return this;
+        }
+
         @java.lang.Override
         public _FinalStage amountOff(Long amountOff) {
             this.amountOff = Optional.ofNullable(amountOff);
@@ -401,6 +533,8 @@ public final class PreviewSubscriptionDiscountResponseData {
         public PreviewSubscriptionDiscountResponseData build() {
             return new PreviewSubscriptionDiscountResponseData(
                     amountOff,
+                    amountOffPerPeriod,
+                    appliesTo,
                     couponName,
                     currency,
                     customerFacingCode,
@@ -408,6 +542,7 @@ public final class PreviewSubscriptionDiscountResponseData {
                     durationInMonths,
                     endedAt,
                     isActive,
+                    lineKey,
                     percentOff,
                     promoCodeExternalId,
                     startedAt,
@@ -417,6 +552,8 @@ public final class PreviewSubscriptionDiscountResponseData {
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("amount_off")
+                    || key.equalsIgnoreCase("amount_off_per_period")
+                    || key.equalsIgnoreCase("applies_to")
                     || key.equalsIgnoreCase("coupon_name")
                     || key.equalsIgnoreCase("currency")
                     || key.equalsIgnoreCase("customer_facing_code")
@@ -424,6 +561,7 @@ public final class PreviewSubscriptionDiscountResponseData {
                     || key.equalsIgnoreCase("duration_in_months")
                     || key.equalsIgnoreCase("ended_at")
                     || key.equalsIgnoreCase("is_active")
+                    || key.equalsIgnoreCase("line_key")
                     || key.equalsIgnoreCase("percent_off")
                     || key.equalsIgnoreCase("promo_code_external_id")
                     || key.equalsIgnoreCase("started_at")) {

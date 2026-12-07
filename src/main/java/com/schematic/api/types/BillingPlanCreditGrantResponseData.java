@@ -80,6 +80,10 @@ public final class BillingPlanCreditGrantResponseData {
 
     private final Optional<Double> overdraftLimit;
 
+    private final Optional<Double> overdraftMaxLimit;
+
+    private final boolean overdraftUserControlled;
+
     private final Optional<PreviewObjectResponseData> plan;
 
     private final String planId;
@@ -149,6 +153,8 @@ public final class BillingPlanCreditGrantResponseData {
             String id,
             Optional<String> licenseId,
             Optional<Double> overdraftLimit,
+            Optional<Double> overdraftMaxLimit,
+            boolean overdraftUserControlled,
             Optional<PreviewObjectResponseData> plan,
             String planId,
             String planName,
@@ -197,6 +203,8 @@ public final class BillingPlanCreditGrantResponseData {
         this.id = id;
         this.licenseId = licenseId;
         this.overdraftLimit = overdraftLimit;
+        this.overdraftMaxLimit = overdraftMaxLimit;
+        this.overdraftUserControlled = overdraftUserControlled;
         this.plan = plan;
         this.planId = planId;
         this.planName = planName;
@@ -395,6 +403,22 @@ public final class BillingPlanCreditGrantResponseData {
         return overdraftLimit;
     }
 
+    /**
+     * @return The highest overdraft limit a company may set for itself, in credits. Absent means a company may pick any limit.
+     */
+    @JsonProperty("overdraft_max_limit")
+    public Optional<Double> getOverdraftMaxLimit() {
+        return overdraftMaxLimit;
+    }
+
+    /**
+     * @return Whether companies on this plan may set their own overdraft limit for this credit. When true, overdraft_limit is the default for a company that has not set one.
+     */
+    @JsonProperty("overdraft_user_controlled")
+    public boolean getOverdraftUserControlled() {
+        return overdraftUserControlled;
+    }
+
     @JsonProperty("plan")
     public Optional<PreviewObjectResponseData> getPlan() {
         return plan;
@@ -567,6 +591,8 @@ public final class BillingPlanCreditGrantResponseData {
                 && id.equals(other.id)
                 && licenseId.equals(other.licenseId)
                 && overdraftLimit.equals(other.overdraftLimit)
+                && overdraftMaxLimit.equals(other.overdraftMaxLimit)
+                && overdraftUserControlled == other.overdraftUserControlled
                 && plan.equals(other.plan)
                 && planId.equals(other.planId)
                 && planName.equals(other.planName)
@@ -619,6 +645,8 @@ public final class BillingPlanCreditGrantResponseData {
                 this.id,
                 this.licenseId,
                 this.overdraftLimit,
+                this.overdraftMaxLimit,
+                this.overdraftUserControlled,
                 this.plan,
                 this.planId,
                 this.planName,
@@ -710,7 +738,14 @@ public final class BillingPlanCreditGrantResponseData {
     }
 
     public interface IdStage {
-        PlanIdStage id(@NotNull String id);
+        OverdraftUserControlledStage id(@NotNull String id);
+    }
+
+    public interface OverdraftUserControlledStage {
+        /**
+         * <p>Whether companies on this plan may set their own overdraft limit for this credit. When true, overdraft_limit is the default for a company that has not set one.</p>
+         */
+        PlanIdStage overdraftUserControlled(boolean overdraftUserControlled);
     }
 
     public interface PlanIdStage {
@@ -842,6 +877,13 @@ public final class BillingPlanCreditGrantResponseData {
 
         _FinalStage overdraftLimit(Double overdraftLimit);
 
+        /**
+         * <p>The highest overdraft limit a company may set for itself, in credits. Absent means a company may pick any limit.</p>
+         */
+        _FinalStage overdraftMaxLimit(Optional<Double> overdraftMaxLimit);
+
+        _FinalStage overdraftMaxLimit(Double overdraftMaxLimit);
+
         _FinalStage plan(Optional<PreviewObjectResponseData> plan);
 
         _FinalStage plan(PreviewObjectResponseData plan);
@@ -936,6 +978,7 @@ public final class BillingPlanCreditGrantResponseData {
                     CreditIdStage,
                     CreditNameStage,
                     IdStage,
+                    OverdraftUserControlledStage,
                     PlanIdStage,
                     PlanNameStage,
                     PostpaidEnabledStage,
@@ -964,6 +1007,8 @@ public final class BillingPlanCreditGrantResponseData {
         private String creditName;
 
         private String id;
+
+        private boolean overdraftUserControlled;
 
         private String planId;
 
@@ -1002,6 +1047,8 @@ public final class BillingPlanCreditGrantResponseData {
         private Optional<String> planVersionId = Optional.empty();
 
         private Optional<PreviewObjectResponseData> plan = Optional.empty();
+
+        private Optional<Double> overdraftMaxLimit = Optional.empty();
 
         private Optional<Double> overdraftLimit = Optional.empty();
 
@@ -1071,6 +1118,8 @@ public final class BillingPlanCreditGrantResponseData {
             id(other.getId());
             licenseId(other.getLicenseId());
             overdraftLimit(other.getOverdraftLimit());
+            overdraftMaxLimit(other.getOverdraftMaxLimit());
+            overdraftUserControlled(other.getOverdraftUserControlled());
             plan(other.getPlan());
             planId(other.getPlanId());
             planName(other.getPlanName());
@@ -1191,8 +1240,19 @@ public final class BillingPlanCreditGrantResponseData {
 
         @java.lang.Override
         @JsonSetter("id")
-        public PlanIdStage id(@NotNull String id) {
+        public OverdraftUserControlledStage id(@NotNull String id) {
             this.id = Objects.requireNonNull(id, "id must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Whether companies on this plan may set their own overdraft limit for this credit. When true, overdraft_limit is the default for a company that has not set one.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("overdraft_user_controlled")
+        public PlanIdStage overdraftUserControlled(boolean overdraftUserControlled) {
+            this.overdraftUserControlled = overdraftUserControlled;
             return this;
         }
 
@@ -1510,6 +1570,26 @@ public final class BillingPlanCreditGrantResponseData {
         }
 
         /**
+         * <p>The highest overdraft limit a company may set for itself, in credits. Absent means a company may pick any limit.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage overdraftMaxLimit(Double overdraftMaxLimit) {
+            this.overdraftMaxLimit = Optional.ofNullable(overdraftMaxLimit);
+            return this;
+        }
+
+        /**
+         * <p>The highest overdraft limit a company may set for itself, in credits. Absent means a company may pick any limit.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "overdraft_max_limit", nulls = Nulls.SKIP)
+        public _FinalStage overdraftMaxLimit(Optional<Double> overdraftMaxLimit) {
+            this.overdraftMaxLimit = overdraftMaxLimit;
+            return this;
+        }
+
+        /**
          * <p>Optional limit on how far the balance may go below zero, in credits. A floor on the balance, not an allowance per invoice window: consumption is denied once the balance would fall below minus this figure, and stays denied until a new grant lands or the negative balance is settled. Absent means no limit.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -1803,6 +1883,8 @@ public final class BillingPlanCreditGrantResponseData {
                     id,
                     licenseId,
                     overdraftLimit,
+                    overdraftMaxLimit,
+                    overdraftUserControlled,
                     plan,
                     planId,
                     planName,
@@ -1855,6 +1937,8 @@ public final class BillingPlanCreditGrantResponseData {
                     || key.equalsIgnoreCase("id")
                     || key.equalsIgnoreCase("license_id")
                     || key.equalsIgnoreCase("overdraft_limit")
+                    || key.equalsIgnoreCase("overdraft_max_limit")
+                    || key.equalsIgnoreCase("overdraft_user_controlled")
                     || key.equalsIgnoreCase("plan")
                     || key.equalsIgnoreCase("plan_id")
                     || key.equalsIgnoreCase("plan_name")

@@ -26,7 +26,11 @@ import java.util.Optional;
 public final class ListCompaniesParams {
     private final Optional<Boolean> cancelAtPeriodEnd;
 
+    private final Optional<String> companyType;
+
     private final Optional<List<String>> creditTypeIds;
+
+    private final Optional<Boolean> excludeChildren;
 
     private final Optional<Boolean> hasScheduledDowngrade;
 
@@ -37,6 +41,8 @@ public final class ListCompaniesParams {
     private final Optional<Boolean> monetizedSubscriptions;
 
     private final Optional<Long> offset;
+
+    private final Optional<String> parentId;
 
     private final Optional<String> planId;
 
@@ -72,12 +78,15 @@ public final class ListCompaniesParams {
 
     private ListCompaniesParams(
             Optional<Boolean> cancelAtPeriodEnd,
+            Optional<String> companyType,
             Optional<List<String>> creditTypeIds,
+            Optional<Boolean> excludeChildren,
             Optional<Boolean> hasScheduledDowngrade,
             Optional<List<String>> ids,
             Optional<Long> limit,
             Optional<Boolean> monetizedSubscriptions,
             Optional<Long> offset,
+            Optional<String> parentId,
             Optional<String> planId,
             Optional<List<String>> planIds,
             Optional<String> planVersionId,
@@ -95,12 +104,15 @@ public final class ListCompaniesParams {
             Optional<Boolean> withoutSubscription,
             Map<String, Object> additionalProperties) {
         this.cancelAtPeriodEnd = cancelAtPeriodEnd;
+        this.companyType = companyType;
         this.creditTypeIds = creditTypeIds;
+        this.excludeChildren = excludeChildren;
         this.hasScheduledDowngrade = hasScheduledDowngrade;
         this.ids = ids;
         this.limit = limit;
         this.monetizedSubscriptions = monetizedSubscriptions;
         this.offset = offset;
+        this.parentId = parentId;
         this.planId = planId;
         this.planIds = planIds;
         this.planVersionId = planVersionId;
@@ -128,11 +140,27 @@ public final class ListCompaniesParams {
     }
 
     /**
+     * @return Filter companies by their type label
+     */
+    @JsonProperty("company_type")
+    public Optional<String> getCompanyType() {
+        return companyType;
+    }
+
+    /**
      * @return Filter companies by one or more credit type IDs (each ID starts with bcrd_)
      */
     @JsonProperty("credit_type_ids")
     public Optional<List<String>> getCreditTypeIds() {
         return creditTypeIds;
+    }
+
+    /**
+     * @return If true, leave out companies that have a parent. Ignored when parent_id or ids is set.
+     */
+    @JsonProperty("exclude_children")
+    public Optional<Boolean> getExcludeChildren() {
+        return excludeChildren;
     }
 
     /**
@@ -173,6 +201,14 @@ public final class ListCompaniesParams {
     @JsonProperty("offset")
     public Optional<Long> getOffset() {
         return offset;
+    }
+
+    /**
+     * @return Filter to the children of this company (starts with comp_)
+     */
+    @JsonProperty("parent_id")
+    public Optional<String> getParentId() {
+        return parentId;
     }
 
     /**
@@ -308,12 +344,15 @@ public final class ListCompaniesParams {
 
     private boolean equalTo(ListCompaniesParams other) {
         return cancelAtPeriodEnd.equals(other.cancelAtPeriodEnd)
+                && companyType.equals(other.companyType)
                 && creditTypeIds.equals(other.creditTypeIds)
+                && excludeChildren.equals(other.excludeChildren)
                 && hasScheduledDowngrade.equals(other.hasScheduledDowngrade)
                 && ids.equals(other.ids)
                 && limit.equals(other.limit)
                 && monetizedSubscriptions.equals(other.monetizedSubscriptions)
                 && offset.equals(other.offset)
+                && parentId.equals(other.parentId)
                 && planId.equals(other.planId)
                 && planIds.equals(other.planIds)
                 && planVersionId.equals(other.planVersionId)
@@ -335,12 +374,15 @@ public final class ListCompaniesParams {
     public int hashCode() {
         return Objects.hash(
                 this.cancelAtPeriodEnd,
+                this.companyType,
                 this.creditTypeIds,
+                this.excludeChildren,
                 this.hasScheduledDowngrade,
                 this.ids,
                 this.limit,
                 this.monetizedSubscriptions,
                 this.offset,
+                this.parentId,
                 this.planId,
                 this.planIds,
                 this.planVersionId,
@@ -371,7 +413,11 @@ public final class ListCompaniesParams {
     public static final class Builder {
         private Optional<Boolean> cancelAtPeriodEnd = Optional.empty();
 
+        private Optional<String> companyType = Optional.empty();
+
         private Optional<List<String>> creditTypeIds = Optional.empty();
+
+        private Optional<Boolean> excludeChildren = Optional.empty();
 
         private Optional<Boolean> hasScheduledDowngrade = Optional.empty();
 
@@ -382,6 +428,8 @@ public final class ListCompaniesParams {
         private Optional<Boolean> monetizedSubscriptions = Optional.empty();
 
         private Optional<Long> offset = Optional.empty();
+
+        private Optional<String> parentId = Optional.empty();
 
         private Optional<String> planId = Optional.empty();
 
@@ -419,12 +467,15 @@ public final class ListCompaniesParams {
 
         public Builder from(ListCompaniesParams other) {
             cancelAtPeriodEnd(other.getCancelAtPeriodEnd());
+            companyType(other.getCompanyType());
             creditTypeIds(other.getCreditTypeIds());
+            excludeChildren(other.getExcludeChildren());
             hasScheduledDowngrade(other.getHasScheduledDowngrade());
             ids(other.getIds());
             limit(other.getLimit());
             monetizedSubscriptions(other.getMonetizedSubscriptions());
             offset(other.getOffset());
+            parentId(other.getParentId());
             planId(other.getPlanId());
             planIds(other.getPlanIds());
             planVersionId(other.getPlanVersionId());
@@ -458,6 +509,20 @@ public final class ListCompaniesParams {
         }
 
         /**
+         * <p>Filter companies by their type label</p>
+         */
+        @JsonSetter(value = "company_type", nulls = Nulls.SKIP)
+        public Builder companyType(Optional<String> companyType) {
+            this.companyType = companyType;
+            return this;
+        }
+
+        public Builder companyType(String companyType) {
+            this.companyType = Optional.ofNullable(companyType);
+            return this;
+        }
+
+        /**
          * <p>Filter companies by one or more credit type IDs (each ID starts with bcrd_)</p>
          */
         @JsonSetter(value = "credit_type_ids", nulls = Nulls.SKIP)
@@ -468,6 +533,20 @@ public final class ListCompaniesParams {
 
         public Builder creditTypeIds(List<String> creditTypeIds) {
             this.creditTypeIds = Optional.ofNullable(creditTypeIds);
+            return this;
+        }
+
+        /**
+         * <p>If true, leave out companies that have a parent. Ignored when parent_id or ids is set.</p>
+         */
+        @JsonSetter(value = "exclude_children", nulls = Nulls.SKIP)
+        public Builder excludeChildren(Optional<Boolean> excludeChildren) {
+            this.excludeChildren = excludeChildren;
+            return this;
+        }
+
+        public Builder excludeChildren(Boolean excludeChildren) {
+            this.excludeChildren = Optional.ofNullable(excludeChildren);
             return this;
         }
 
@@ -538,6 +617,20 @@ public final class ListCompaniesParams {
 
         public Builder offset(Long offset) {
             this.offset = Optional.ofNullable(offset);
+            return this;
+        }
+
+        /**
+         * <p>Filter to the children of this company (starts with comp_)</p>
+         */
+        @JsonSetter(value = "parent_id", nulls = Nulls.SKIP)
+        public Builder parentId(Optional<String> parentId) {
+            this.parentId = parentId;
+            return this;
+        }
+
+        public Builder parentId(String parentId) {
+            this.parentId = Optional.ofNullable(parentId);
             return this;
         }
 
@@ -754,12 +847,15 @@ public final class ListCompaniesParams {
         public ListCompaniesParams build() {
             return new ListCompaniesParams(
                     cancelAtPeriodEnd,
+                    companyType,
                     creditTypeIds,
+                    excludeChildren,
                     hasScheduledDowngrade,
                     ids,
                     limit,
                     monetizedSubscriptions,
                     offset,
+                    parentId,
                     planId,
                     planIds,
                     planVersionId,
@@ -781,12 +877,15 @@ public final class ListCompaniesParams {
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("cancel_at_period_end")
+                    || key.equalsIgnoreCase("company_type")
                     || key.equalsIgnoreCase("credit_type_ids")
+                    || key.equalsIgnoreCase("exclude_children")
                     || key.equalsIgnoreCase("has_scheduled_downgrade")
                     || key.equalsIgnoreCase("ids")
                     || key.equalsIgnoreCase("limit")
                     || key.equalsIgnoreCase("monetized_subscriptions")
                     || key.equalsIgnoreCase("offset")
+                    || key.equalsIgnoreCase("parent_id")
                     || key.equalsIgnoreCase("plan_id")
                     || key.equalsIgnoreCase("plan_ids")
                     || key.equalsIgnoreCase("plan_version_id")

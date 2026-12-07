@@ -13,7 +13,9 @@ import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.schematic.api.core.ObjectMappers;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -46,7 +48,11 @@ public final class BillingNativeSubscriptionLineResponseData {
 
     private final String id;
 
+    private final List<BillingNativeIncludedCreditResponseData> includedCredits;
+
     private final LineKind kind;
+
+    private final Optional<String> lineKey;
 
     private final long quantity;
 
@@ -79,7 +85,9 @@ public final class BillingNativeSubscriptionLineResponseData {
             Optional<OffsetDateTime> effectiveTo,
             Optional<String> featureName,
             String id,
+            List<BillingNativeIncludedCreditResponseData> includedCredits,
             LineKind kind,
+            Optional<String> lineKey,
             long quantity,
             String sourceId,
             Optional<String> sourceName,
@@ -101,7 +109,9 @@ public final class BillingNativeSubscriptionLineResponseData {
         this.effectiveTo = effectiveTo;
         this.featureName = featureName;
         this.id = id;
+        this.includedCredits = includedCredits;
         this.kind = kind;
+        this.lineKey = lineKey;
         this.quantity = quantity;
         this.sourceId = sourceId;
         this.sourceName = sourceName;
@@ -188,9 +198,25 @@ public final class BillingNativeSubscriptionLineResponseData {
         return id;
     }
 
+    /**
+     * @return The credits the plan grants inside its price, which are no line of their own. Empty except on the base line.
+     */
+    @JsonProperty("included_credits")
+    public List<BillingNativeIncludedCreditResponseData> getIncludedCredits() {
+        return includedCredits;
+    }
+
     @JsonProperty("kind")
     public LineKind getKind() {
         return kind;
+    }
+
+    /**
+     * @return What a discount on just this line names it by: feature:&lt;feature_id&gt;, addon:&lt;add_on_id&gt; or credit:&lt;credit_id&gt;:grant_billed. Null on the plan's own price.
+     */
+    @JsonProperty("line_key")
+    public Optional<String> getLineKey() {
+        return lineKey;
     }
 
     @JsonProperty("quantity")
@@ -270,7 +296,9 @@ public final class BillingNativeSubscriptionLineResponseData {
                 && effectiveTo.equals(other.effectiveTo)
                 && featureName.equals(other.featureName)
                 && id.equals(other.id)
+                && includedCredits.equals(other.includedCredits)
                 && kind.equals(other.kind)
+                && lineKey.equals(other.lineKey)
                 && quantity == other.quantity
                 && sourceId.equals(other.sourceId)
                 && sourceName.equals(other.sourceName)
@@ -296,7 +324,9 @@ public final class BillingNativeSubscriptionLineResponseData {
                 this.effectiveTo,
                 this.featureName,
                 this.id,
+                this.includedCredits,
                 this.kind,
+                this.lineKey,
                 this.quantity,
                 this.sourceId,
                 this.sourceName,
@@ -412,6 +442,22 @@ public final class BillingNativeSubscriptionLineResponseData {
         _FinalStage featureName(String featureName);
 
         /**
+         * <p>The credits the plan grants inside its price, which are no line of their own. Empty except on the base line.</p>
+         */
+        _FinalStage includedCredits(List<BillingNativeIncludedCreditResponseData> includedCredits);
+
+        _FinalStage addIncludedCredits(BillingNativeIncludedCreditResponseData includedCredits);
+
+        _FinalStage addAllIncludedCredits(List<BillingNativeIncludedCreditResponseData> includedCredits);
+
+        /**
+         * <p>What a discount on just this line names it by: feature:&lt;feature_id&gt;, addon:&lt;add_on_id&gt; or credit:&lt;credit_id&gt;:grant_billed. Null on the plan's own price.</p>
+         */
+        _FinalStage lineKey(Optional<String> lineKey);
+
+        _FinalStage lineKey(String lineKey);
+
+        /**
          * <p>The name of the plan, add-on or credit the line compiles from.</p>
          */
         _FinalStage sourceName(Optional<String> sourceName);
@@ -487,6 +533,10 @@ public final class BillingNativeSubscriptionLineResponseData {
 
         private Optional<String> sourceName = Optional.empty();
 
+        private Optional<String> lineKey = Optional.empty();
+
+        private List<BillingNativeIncludedCreditResponseData> includedCredits = new ArrayList<>();
+
         private Optional<String> featureName = Optional.empty();
 
         private Optional<OffsetDateTime> effectiveTo = Optional.empty();
@@ -513,7 +563,9 @@ public final class BillingNativeSubscriptionLineResponseData {
             effectiveTo(other.getEffectiveTo());
             featureName(other.getFeatureName());
             id(other.getId());
+            includedCredits(other.getIncludedCredits());
             kind(other.getKind());
+            lineKey(other.getLineKey());
             quantity(other.getQuantity());
             sourceId(other.getSourceId());
             sourceName(other.getSourceName());
@@ -702,6 +754,61 @@ public final class BillingNativeSubscriptionLineResponseData {
         }
 
         /**
+         * <p>What a discount on just this line names it by: feature:&lt;feature_id&gt;, addon:&lt;add_on_id&gt; or credit:&lt;credit_id&gt;:grant_billed. Null on the plan's own price.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage lineKey(String lineKey) {
+            this.lineKey = Optional.ofNullable(lineKey);
+            return this;
+        }
+
+        /**
+         * <p>What a discount on just this line names it by: feature:&lt;feature_id&gt;, addon:&lt;add_on_id&gt; or credit:&lt;credit_id&gt;:grant_billed. Null on the plan's own price.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "line_key", nulls = Nulls.SKIP)
+        public _FinalStage lineKey(Optional<String> lineKey) {
+            this.lineKey = lineKey;
+            return this;
+        }
+
+        /**
+         * <p>The credits the plan grants inside its price, which are no line of their own. Empty except on the base line.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addAllIncludedCredits(List<BillingNativeIncludedCreditResponseData> includedCredits) {
+            if (includedCredits != null) {
+                this.includedCredits.addAll(includedCredits);
+            }
+            return this;
+        }
+
+        /**
+         * <p>The credits the plan grants inside its price, which are no line of their own. Empty except on the base line.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addIncludedCredits(BillingNativeIncludedCreditResponseData includedCredits) {
+            this.includedCredits.add(includedCredits);
+            return this;
+        }
+
+        /**
+         * <p>The credits the plan grants inside its price, which are no line of their own. Empty except on the base line.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "included_credits", nulls = Nulls.SKIP)
+        public _FinalStage includedCredits(List<BillingNativeIncludedCreditResponseData> includedCredits) {
+            this.includedCredits.clear();
+            if (includedCredits != null) {
+                this.includedCredits.addAll(includedCredits);
+            }
+            return this;
+        }
+
+        /**
          * <p>The feature the line bills for when its price belongs to a plan entitlement, such as seats. Null on a plan's own price, an add-on's and a credit's.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -789,7 +896,9 @@ public final class BillingNativeSubscriptionLineResponseData {
                     effectiveTo,
                     featureName,
                     id,
+                    includedCredits,
                     kind,
+                    lineKey,
                     quantity,
                     sourceId,
                     sourceName,
@@ -815,7 +924,9 @@ public final class BillingNativeSubscriptionLineResponseData {
                     || key.equalsIgnoreCase("effective_to")
                     || key.equalsIgnoreCase("feature_name")
                     || key.equalsIgnoreCase("id")
+                    || key.equalsIgnoreCase("included_credits")
                     || key.equalsIgnoreCase("kind")
+                    || key.equalsIgnoreCase("line_key")
                     || key.equalsIgnoreCase("quantity")
                     || key.equalsIgnoreCase("source_id")
                     || key.equalsIgnoreCase("source_name")

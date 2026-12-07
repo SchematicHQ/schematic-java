@@ -13,7 +13,6 @@ import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.schematic.api.core.ObjectMappers;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -25,18 +24,12 @@ public final class CreditBalanceExportMetadata {
 
     private final Optional<String> companyId;
 
-    private final Optional<List<String>> notificationEmailRecipientEmailAddresses;
-
     private final Map<String, Object> additionalProperties;
 
     private CreditBalanceExportMetadata(
-            Optional<String> billingCreditId,
-            Optional<String> companyId,
-            Optional<List<String>> notificationEmailRecipientEmailAddresses,
-            Map<String, Object> additionalProperties) {
+            Optional<String> billingCreditId, Optional<String> companyId, Map<String, Object> additionalProperties) {
         this.billingCreditId = billingCreditId;
         this.companyId = companyId;
-        this.notificationEmailRecipientEmailAddresses = notificationEmailRecipientEmailAddresses;
         this.additionalProperties = additionalProperties;
     }
 
@@ -56,14 +49,6 @@ public final class CreditBalanceExportMetadata {
         return companyId;
     }
 
-    /**
-     * @return Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API
-     */
-    @JsonProperty("notification_email_recipient_email_addresses")
-    public Optional<List<String>> getNotificationEmailRecipientEmailAddresses() {
-        return notificationEmailRecipientEmailAddresses;
-    }
-
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -76,14 +61,12 @@ public final class CreditBalanceExportMetadata {
     }
 
     private boolean equalTo(CreditBalanceExportMetadata other) {
-        return billingCreditId.equals(other.billingCreditId)
-                && companyId.equals(other.companyId)
-                && notificationEmailRecipientEmailAddresses.equals(other.notificationEmailRecipientEmailAddresses);
+        return billingCreditId.equals(other.billingCreditId) && companyId.equals(other.companyId);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.billingCreditId, this.companyId, this.notificationEmailRecipientEmailAddresses);
+        return Objects.hash(this.billingCreditId, this.companyId);
     }
 
     @java.lang.Override
@@ -101,8 +84,6 @@ public final class CreditBalanceExportMetadata {
 
         private Optional<String> companyId = Optional.empty();
 
-        private Optional<List<String>> notificationEmailRecipientEmailAddresses = Optional.empty();
-
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
@@ -110,7 +91,6 @@ public final class CreditBalanceExportMetadata {
         public Builder from(CreditBalanceExportMetadata other) {
             billingCreditId(other.getBillingCreditId());
             companyId(other.getCompanyId());
-            notificationEmailRecipientEmailAddresses(other.getNotificationEmailRecipientEmailAddresses());
             return this;
         }
 
@@ -142,32 +122,13 @@ public final class CreditBalanceExportMetadata {
             return this;
         }
 
-        /**
-         * <p>Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API</p>
-         */
-        @JsonSetter(value = "notification_email_recipient_email_addresses", nulls = Nulls.SKIP)
-        public Builder notificationEmailRecipientEmailAddresses(
-                Optional<List<String>> notificationEmailRecipientEmailAddresses) {
-            this.notificationEmailRecipientEmailAddresses = notificationEmailRecipientEmailAddresses;
-            return this;
-        }
-
-        public Builder notificationEmailRecipientEmailAddresses(List<String> notificationEmailRecipientEmailAddresses) {
-            this.notificationEmailRecipientEmailAddresses =
-                    Optional.ofNullable(notificationEmailRecipientEmailAddresses);
-            return this;
-        }
-
         public CreditBalanceExportMetadata build() {
-            return new CreditBalanceExportMetadata(
-                    billingCreditId, companyId, notificationEmailRecipientEmailAddresses, additionalProperties);
+            return new CreditBalanceExportMetadata(billingCreditId, companyId, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("billing_credit_id")
-                    || key.equalsIgnoreCase("company_id")
-                    || key.equalsIgnoreCase("notification_email_recipient_email_addresses")) {
+            if (key.equalsIgnoreCase("billing_credit_id") || key.equalsIgnoreCase("company_id")) {
                 return;
             }
             this.additionalProperties.put(key, value);

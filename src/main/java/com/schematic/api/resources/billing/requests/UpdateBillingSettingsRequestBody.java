@@ -28,16 +28,20 @@ public final class UpdateBillingSettingsRequestBody {
 
     private final Optional<String> invoiceReplyToEmail;
 
+    private final Optional<Boolean> schematicBillingEnabled;
+
     private final Map<String, Object> additionalProperties;
 
     private UpdateBillingSettingsRequestBody(
             Optional<Collector> defaultCollector,
             Optional<BillingProviderType> defaultProviderType,
             Optional<String> invoiceReplyToEmail,
+            Optional<Boolean> schematicBillingEnabled,
             Map<String, Object> additionalProperties) {
         this.defaultCollector = defaultCollector;
         this.defaultProviderType = defaultProviderType;
         this.invoiceReplyToEmail = invoiceReplyToEmail;
+        this.schematicBillingEnabled = schematicBillingEnabled;
         this.additionalProperties = additionalProperties;
     }
 
@@ -46,6 +50,9 @@ public final class UpdateBillingSettingsRequestBody {
         return defaultCollector;
     }
 
+    /**
+     * @return The provider that bills new plans and contracts when nothing else names one. Stripe needs a Stripe connection that bills, and Schematic needs Schematic Billing on. Send null to use the connected provider.
+     */
     @JsonProperty("default_provider_type")
     public Optional<BillingProviderType> getDefaultProviderType() {
         return defaultProviderType;
@@ -57,6 +64,14 @@ public final class UpdateBillingSettingsRequestBody {
     @JsonProperty("invoice_reply_to_email")
     public Optional<String> getInvoiceReplyToEmail() {
         return invoiceReplyToEmail;
+    }
+
+    /**
+     * @return Whether Schematic can bill new plans in this environment. Turning it off stops new Schematic-billed plans. Companies Schematic already bills stay on Schematic.
+     */
+    @JsonProperty("schematic_billing_enabled")
+    public Optional<Boolean> getSchematicBillingEnabled() {
+        return schematicBillingEnabled;
     }
 
     @java.lang.Override
@@ -73,12 +88,17 @@ public final class UpdateBillingSettingsRequestBody {
     private boolean equalTo(UpdateBillingSettingsRequestBody other) {
         return defaultCollector.equals(other.defaultCollector)
                 && defaultProviderType.equals(other.defaultProviderType)
-                && invoiceReplyToEmail.equals(other.invoiceReplyToEmail);
+                && invoiceReplyToEmail.equals(other.invoiceReplyToEmail)
+                && schematicBillingEnabled.equals(other.schematicBillingEnabled);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.defaultCollector, this.defaultProviderType, this.invoiceReplyToEmail);
+        return Objects.hash(
+                this.defaultCollector,
+                this.defaultProviderType,
+                this.invoiceReplyToEmail,
+                this.schematicBillingEnabled);
     }
 
     @java.lang.Override
@@ -98,6 +118,8 @@ public final class UpdateBillingSettingsRequestBody {
 
         private Optional<String> invoiceReplyToEmail = Optional.empty();
 
+        private Optional<Boolean> schematicBillingEnabled = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
@@ -106,6 +128,7 @@ public final class UpdateBillingSettingsRequestBody {
             defaultCollector(other.getDefaultCollector());
             defaultProviderType(other.getDefaultProviderType());
             invoiceReplyToEmail(other.getInvoiceReplyToEmail());
+            schematicBillingEnabled(other.getSchematicBillingEnabled());
             return this;
         }
 
@@ -120,6 +143,9 @@ public final class UpdateBillingSettingsRequestBody {
             return this;
         }
 
+        /**
+         * <p>The provider that bills new plans and contracts when nothing else names one. Stripe needs a Stripe connection that bills, and Schematic needs Schematic Billing on. Send null to use the connected provider.</p>
+         */
         @JsonSetter(value = "default_provider_type", nulls = Nulls.SKIP)
         public Builder defaultProviderType(Optional<BillingProviderType> defaultProviderType) {
             this.defaultProviderType = defaultProviderType;
@@ -145,16 +171,35 @@ public final class UpdateBillingSettingsRequestBody {
             return this;
         }
 
+        /**
+         * <p>Whether Schematic can bill new plans in this environment. Turning it off stops new Schematic-billed plans. Companies Schematic already bills stay on Schematic.</p>
+         */
+        @JsonSetter(value = "schematic_billing_enabled", nulls = Nulls.SKIP)
+        public Builder schematicBillingEnabled(Optional<Boolean> schematicBillingEnabled) {
+            this.schematicBillingEnabled = schematicBillingEnabled;
+            return this;
+        }
+
+        public Builder schematicBillingEnabled(Boolean schematicBillingEnabled) {
+            this.schematicBillingEnabled = Optional.ofNullable(schematicBillingEnabled);
+            return this;
+        }
+
         public UpdateBillingSettingsRequestBody build() {
             return new UpdateBillingSettingsRequestBody(
-                    defaultCollector, defaultProviderType, invoiceReplyToEmail, additionalProperties);
+                    defaultCollector,
+                    defaultProviderType,
+                    invoiceReplyToEmail,
+                    schematicBillingEnabled,
+                    additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("default_collector")
                     || key.equalsIgnoreCase("default_provider_type")
-                    || key.equalsIgnoreCase("invoice_reply_to_email")) {
+                    || key.equalsIgnoreCase("invoice_reply_to_email")
+                    || key.equalsIgnoreCase("schematic_billing_enabled")) {
                 return;
             }
             this.additionalProperties.put(key, value);

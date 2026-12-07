@@ -23,6 +23,8 @@ import org.jetbrains.annotations.NotNull;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = CompanyUserUsageMetricsResponseData.Builder.class)
 public final class CompanyUserUsageMetricsResponseData {
+    private final List<Currency> costCurrencies;
+
     private final OffsetDateTime endTime;
 
     private final List<FeatureResponseData> features;
@@ -34,16 +36,26 @@ public final class CompanyUserUsageMetricsResponseData {
     private final Map<String, Object> additionalProperties;
 
     private CompanyUserUsageMetricsResponseData(
+            List<Currency> costCurrencies,
             OffsetDateTime endTime,
             List<FeatureResponseData> features,
             boolean hasCredits,
             OffsetDateTime startTime,
             Map<String, Object> additionalProperties) {
+        this.costCurrencies = costCurrencies;
         this.endTime = endTime;
         this.features = features;
         this.hasCredits = hasCredits;
         this.startTime = startTime;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return Currencies the company's model calls were priced in within the window, the one with the most calls first; empty when none were priced
+     */
+    @JsonProperty("cost_currencies")
+    public List<Currency> getCostCurrencies() {
+        return costCurrencies;
     }
 
     /**
@@ -91,7 +103,8 @@ public final class CompanyUserUsageMetricsResponseData {
     }
 
     private boolean equalTo(CompanyUserUsageMetricsResponseData other) {
-        return endTime.equals(other.endTime)
+        return costCurrencies.equals(other.costCurrencies)
+                && endTime.equals(other.endTime)
                 && features.equals(other.features)
                 && hasCredits == other.hasCredits
                 && startTime.equals(other.startTime);
@@ -99,7 +112,7 @@ public final class CompanyUserUsageMetricsResponseData {
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.endTime, this.features, this.hasCredits, this.startTime);
+        return Objects.hash(this.costCurrencies, this.endTime, this.features, this.hasCredits, this.startTime);
     }
 
     @java.lang.Override
@@ -142,6 +155,15 @@ public final class CompanyUserUsageMetricsResponseData {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
+         * <p>Currencies the company's model calls were priced in within the window, the one with the most calls first; empty when none were priced</p>
+         */
+        _FinalStage costCurrencies(List<Currency> costCurrencies);
+
+        _FinalStage addCostCurrencies(Currency costCurrencies);
+
+        _FinalStage addAllCostCurrencies(List<Currency> costCurrencies);
+
+        /**
          * <p>Event-based features the company has user-attributed usage for in the window; a feature with usage but no entitlement is still listed</p>
          */
         _FinalStage features(List<FeatureResponseData> features);
@@ -161,12 +183,15 @@ public final class CompanyUserUsageMetricsResponseData {
 
         private List<FeatureResponseData> features = new ArrayList<>();
 
+        private List<Currency> costCurrencies = new ArrayList<>();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
         @java.lang.Override
         public Builder from(CompanyUserUsageMetricsResponseData other) {
+            costCurrencies(other.getCostCurrencies());
             endTime(other.getEndTime());
             features(other.getFeatures());
             hasCredits(other.getHasCredits());
@@ -242,15 +267,51 @@ public final class CompanyUserUsageMetricsResponseData {
             return this;
         }
 
+        /**
+         * <p>Currencies the company's model calls were priced in within the window, the one with the most calls first; empty when none were priced</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addAllCostCurrencies(List<Currency> costCurrencies) {
+            if (costCurrencies != null) {
+                this.costCurrencies.addAll(costCurrencies);
+            }
+            return this;
+        }
+
+        /**
+         * <p>Currencies the company's model calls were priced in within the window, the one with the most calls first; empty when none were priced</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addCostCurrencies(Currency costCurrencies) {
+            this.costCurrencies.add(costCurrencies);
+            return this;
+        }
+
+        /**
+         * <p>Currencies the company's model calls were priced in within the window, the one with the most calls first; empty when none were priced</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "cost_currencies", nulls = Nulls.SKIP)
+        public _FinalStage costCurrencies(List<Currency> costCurrencies) {
+            this.costCurrencies.clear();
+            if (costCurrencies != null) {
+                this.costCurrencies.addAll(costCurrencies);
+            }
+            return this;
+        }
+
         @java.lang.Override
         public CompanyUserUsageMetricsResponseData build() {
             return new CompanyUserUsageMetricsResponseData(
-                    endTime, features, hasCredits, startTime, additionalProperties);
+                    costCurrencies, endTime, features, hasCredits, startTime, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("end_time")
+            if (key.equalsIgnoreCase("cost_currencies")
+                    || key.equalsIgnoreCase("end_time")
                     || key.equalsIgnoreCase("features")
                     || key.equalsIgnoreCase("has_credits")
                     || key.equalsIgnoreCase("start_time")) {

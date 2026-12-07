@@ -66,6 +66,10 @@ public final class UpdateBillingPlanCreditGrantRequestBody {
 
     private final Optional<Double> overdraftLimit;
 
+    private final Optional<Double> overdraftMaxLimit;
+
+    private final Optional<Boolean> overdraftUserControlled;
+
     private final Optional<Boolean> postpaidEnabled;
 
     private final Optional<Long> postpaidRatePerUnit;
@@ -117,6 +121,8 @@ public final class UpdateBillingPlanCreditGrantRequestBody {
             Optional<Long> expiryUnitCount,
             Optional<String> licenseId,
             Optional<Double> overdraftLimit,
+            Optional<Double> overdraftMaxLimit,
+            Optional<Boolean> overdraftUserControlled,
             Optional<Boolean> postpaidEnabled,
             Optional<Long> postpaidRatePerUnit,
             Optional<String> postpaidRatePerUnitDecimal,
@@ -153,6 +159,8 @@ public final class UpdateBillingPlanCreditGrantRequestBody {
         this.expiryUnitCount = expiryUnitCount;
         this.licenseId = licenseId;
         this.overdraftLimit = overdraftLimit;
+        this.overdraftMaxLimit = overdraftMaxLimit;
+        this.overdraftUserControlled = overdraftUserControlled;
         this.postpaidEnabled = postpaidEnabled;
         this.postpaidRatePerUnit = postpaidRatePerUnit;
         this.postpaidRatePerUnitDecimal = postpaidRatePerUnitDecimal;
@@ -301,6 +309,22 @@ public final class UpdateBillingPlanCreditGrantRequestBody {
     }
 
     /**
+     * @return Optional highest overdraft limit a company may set for itself, in credits. When overdraft_user_controlled is true, requires an overdraft_limit no higher than it. Send null to let a company pick any limit.
+     */
+    @JsonProperty("overdraft_max_limit")
+    public Optional<Double> getOverdraftMaxLimit() {
+        return overdraftMaxLimit;
+    }
+
+    /**
+     * @return Whether companies on this plan may set their own overdraft limit for this credit. When true, overdraft_limit is the default for a company that has not set one.
+     */
+    @JsonProperty("overdraft_user_controlled")
+    public Optional<Boolean> getOverdraftUserControlled() {
+        return overdraftUserControlled;
+    }
+
+    /**
      * @return Whether consumption may continue past a zero balance. When false (the default) the flag check denies once the balance is exhausted, which is the existing behavior. When true, consumption continues and accrues at postpaid_rate_per_unit, settled on arrears_cadence. Intended for invoice-billed customers on net terms, who have no card for auto top-up to charge.
      */
     @JsonProperty("postpaid_enabled")
@@ -430,6 +454,8 @@ public final class UpdateBillingPlanCreditGrantRequestBody {
                 && expiryUnitCount.equals(other.expiryUnitCount)
                 && licenseId.equals(other.licenseId)
                 && overdraftLimit.equals(other.overdraftLimit)
+                && overdraftMaxLimit.equals(other.overdraftMaxLimit)
+                && overdraftUserControlled.equals(other.overdraftUserControlled)
                 && postpaidEnabled.equals(other.postpaidEnabled)
                 && postpaidRatePerUnit.equals(other.postpaidRatePerUnit)
                 && postpaidRatePerUnitDecimal.equals(other.postpaidRatePerUnitDecimal)
@@ -470,6 +496,8 @@ public final class UpdateBillingPlanCreditGrantRequestBody {
                 this.expiryUnitCount,
                 this.licenseId,
                 this.overdraftLimit,
+                this.overdraftMaxLimit,
+                this.overdraftUserControlled,
                 this.postpaidEnabled,
                 this.postpaidRatePerUnit,
                 this.postpaidRatePerUnitDecimal,
@@ -621,6 +649,20 @@ public final class UpdateBillingPlanCreditGrantRequestBody {
         _FinalStage overdraftLimit(Double overdraftLimit);
 
         /**
+         * <p>Optional highest overdraft limit a company may set for itself, in credits. When overdraft_user_controlled is true, requires an overdraft_limit no higher than it. Send null to let a company pick any limit.</p>
+         */
+        _FinalStage overdraftMaxLimit(Optional<Double> overdraftMaxLimit);
+
+        _FinalStage overdraftMaxLimit(Double overdraftMaxLimit);
+
+        /**
+         * <p>Whether companies on this plan may set their own overdraft limit for this credit. When true, overdraft_limit is the default for a company that has not set one.</p>
+         */
+        _FinalStage overdraftUserControlled(Optional<Boolean> overdraftUserControlled);
+
+        _FinalStage overdraftUserControlled(Boolean overdraftUserControlled);
+
+        /**
          * <p>Whether consumption may continue past a zero balance. When false (the default) the flag check denies once the balance is exhausted, which is the existing behavior. When true, consumption continues and accrues at postpaid_rate_per_unit, settled on arrears_cadence. Intended for invoice-billed customers on net terms, who have no card for auto top-up to charge.</p>
          */
         _FinalStage postpaidEnabled(Optional<Boolean> postpaidEnabled);
@@ -723,6 +765,10 @@ public final class UpdateBillingPlanCreditGrantRequestBody {
 
         private Optional<Boolean> postpaidEnabled = Optional.empty();
 
+        private Optional<Boolean> overdraftUserControlled = Optional.empty();
+
+        private Optional<Double> overdraftMaxLimit = Optional.empty();
+
         private Optional<Double> overdraftLimit = Optional.empty();
 
         private Optional<String> licenseId = Optional.empty();
@@ -795,6 +841,8 @@ public final class UpdateBillingPlanCreditGrantRequestBody {
             expiryUnitCount(other.getExpiryUnitCount());
             licenseId(other.getLicenseId());
             overdraftLimit(other.getOverdraftLimit());
+            overdraftMaxLimit(other.getOverdraftMaxLimit());
+            overdraftUserControlled(other.getOverdraftUserControlled());
             postpaidEnabled(other.getPostpaidEnabled());
             postpaidRatePerUnit(other.getPostpaidRatePerUnit());
             postpaidRatePerUnitDecimal(other.getPostpaidRatePerUnitDecimal());
@@ -1035,6 +1083,46 @@ public final class UpdateBillingPlanCreditGrantRequestBody {
         @JsonSetter(value = "postpaid_enabled", nulls = Nulls.SKIP)
         public _FinalStage postpaidEnabled(Optional<Boolean> postpaidEnabled) {
             this.postpaidEnabled = postpaidEnabled;
+            return this;
+        }
+
+        /**
+         * <p>Whether companies on this plan may set their own overdraft limit for this credit. When true, overdraft_limit is the default for a company that has not set one.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage overdraftUserControlled(Boolean overdraftUserControlled) {
+            this.overdraftUserControlled = Optional.ofNullable(overdraftUserControlled);
+            return this;
+        }
+
+        /**
+         * <p>Whether companies on this plan may set their own overdraft limit for this credit. When true, overdraft_limit is the default for a company that has not set one.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "overdraft_user_controlled", nulls = Nulls.SKIP)
+        public _FinalStage overdraftUserControlled(Optional<Boolean> overdraftUserControlled) {
+            this.overdraftUserControlled = overdraftUserControlled;
+            return this;
+        }
+
+        /**
+         * <p>Optional highest overdraft limit a company may set for itself, in credits. When overdraft_user_controlled is true, requires an overdraft_limit no higher than it. Send null to let a company pick any limit.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage overdraftMaxLimit(Double overdraftMaxLimit) {
+            this.overdraftMaxLimit = Optional.ofNullable(overdraftMaxLimit);
+            return this;
+        }
+
+        /**
+         * <p>Optional highest overdraft limit a company may set for itself, in credits. When overdraft_user_controlled is true, requires an overdraft_limit no higher than it. Send null to let a company pick any limit.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "overdraft_max_limit", nulls = Nulls.SKIP)
+        public _FinalStage overdraftMaxLimit(Optional<Double> overdraftMaxLimit) {
+            this.overdraftMaxLimit = overdraftMaxLimit;
             return this;
         }
 
@@ -1398,6 +1486,8 @@ public final class UpdateBillingPlanCreditGrantRequestBody {
                     expiryUnitCount,
                     licenseId,
                     overdraftLimit,
+                    overdraftMaxLimit,
+                    overdraftUserControlled,
                     postpaidEnabled,
                     postpaidRatePerUnit,
                     postpaidRatePerUnitDecimal,
@@ -1438,6 +1528,8 @@ public final class UpdateBillingPlanCreditGrantRequestBody {
                     || key.equalsIgnoreCase("expiry_unit_count")
                     || key.equalsIgnoreCase("license_id")
                     || key.equalsIgnoreCase("overdraft_limit")
+                    || key.equalsIgnoreCase("overdraft_max_limit")
+                    || key.equalsIgnoreCase("overdraft_user_controlled")
                     || key.equalsIgnoreCase("postpaid_enabled")
                     || key.equalsIgnoreCase("postpaid_rate_per_unit")
                     || key.equalsIgnoreCase("postpaid_rate_per_unit_decimal")

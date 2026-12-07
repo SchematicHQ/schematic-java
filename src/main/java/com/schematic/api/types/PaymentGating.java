@@ -7,6 +7,10 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class PaymentGating {
+    public static final PaymentGating DEFAULT = new PaymentGating(Value.DEFAULT, "default");
+
+    public static final PaymentGating FOLLOW_STRIPE = new PaymentGating(Value.FOLLOW_STRIPE, "follow_stripe");
+
     public static final PaymentGating REVOKE_AFTER = new PaymentGating(Value.REVOKE_AFTER, "revoke_after");
 
     public static final PaymentGating KEEP_SERVING = new PaymentGating(Value.KEEP_SERVING, "keep_serving");
@@ -43,6 +47,10 @@ public final class PaymentGating {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
+            case DEFAULT:
+                return visitor.visitDefault();
+            case FOLLOW_STRIPE:
+                return visitor.visitFollowStripe();
             case REVOKE_AFTER:
                 return visitor.visitRevokeAfter();
             case KEEP_SERVING:
@@ -56,6 +64,10 @@ public final class PaymentGating {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static PaymentGating valueOf(String value) {
         switch (value) {
+            case "default":
+                return DEFAULT;
+            case "follow_stripe":
+                return FOLLOW_STRIPE;
             case "revoke_after":
                 return REVOKE_AFTER;
             case "keep_serving":
@@ -66,6 +78,10 @@ public final class PaymentGating {
     }
 
     public enum Value {
+        DEFAULT,
+
+        FOLLOW_STRIPE,
+
         KEEP_SERVING,
 
         REVOKE_AFTER,
@@ -74,6 +90,10 @@ public final class PaymentGating {
     }
 
     public interface Visitor<T> {
+        T visitDefault();
+
+        T visitFollowStripe();
+
         T visitKeepServing();
 
         T visitRevokeAfter();

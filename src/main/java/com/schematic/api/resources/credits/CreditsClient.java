@@ -24,12 +24,14 @@ import com.schematic.api.resources.credits.requests.GetCreditSpendPolicyUsageReq
 import com.schematic.api.resources.credits.requests.ListBillingCreditsRequest;
 import com.schematic.api.resources.credits.requests.ListBillingPlanCreditGrantsRequest;
 import com.schematic.api.resources.credits.requests.ListCompanyCreditBalancesRequest;
+import com.schematic.api.resources.credits.requests.ListCompanyCreditOverdraftsRequest;
 import com.schematic.api.resources.credits.requests.ListCompanyGrantsRequest;
 import com.schematic.api.resources.credits.requests.ListCreditBundlesRequest;
 import com.schematic.api.resources.credits.requests.ListCreditEventLedgerRequest;
 import com.schematic.api.resources.credits.requests.ListCreditSpendPoliciesRequest;
 import com.schematic.api.resources.credits.requests.ListGrantsForCreditRequest;
 import com.schematic.api.resources.credits.requests.ReserveCreditsRequestBody;
+import com.schematic.api.resources.credits.requests.SaveCompanyCreditOverdraftRequestBody;
 import com.schematic.api.resources.credits.requests.UpdateBillingCreditRequestBody;
 import com.schematic.api.resources.credits.requests.UpdateCreditBundleDetailsRequestBody;
 import com.schematic.api.resources.credits.requests.UpdateCreditSpendPolicyRequestBody;
@@ -61,6 +63,7 @@ import com.schematic.api.resources.credits.types.GrantBillingCreditsToCompanyRes
 import com.schematic.api.resources.credits.types.ListBillingCreditsResponse;
 import com.schematic.api.resources.credits.types.ListBillingPlanCreditGrantsResponse;
 import com.schematic.api.resources.credits.types.ListCompanyCreditBalancesResponse;
+import com.schematic.api.resources.credits.types.ListCompanyCreditOverdraftsResponse;
 import com.schematic.api.resources.credits.types.ListCompanyGrantsResponse;
 import com.schematic.api.resources.credits.types.ListCreditBundlesResponse;
 import com.schematic.api.resources.credits.types.ListCreditEventLedgerResponse;
@@ -69,6 +72,7 @@ import com.schematic.api.resources.credits.types.ListGrantsForCreditResponse;
 import com.schematic.api.resources.credits.types.ReleaseCreditLeaseResponse;
 import com.schematic.api.resources.credits.types.ReleaseCreditReservationResponse;
 import com.schematic.api.resources.credits.types.ReserveCreditsResponse;
+import com.schematic.api.resources.credits.types.SaveCompanyCreditOverdraftResponse;
 import com.schematic.api.resources.credits.types.SoftDeleteBillingCreditResponse;
 import com.schematic.api.resources.credits.types.UpdateBillingCreditResponse;
 import com.schematic.api.resources.credits.types.UpdateBillingPlanCreditGrantResponse;
@@ -237,6 +241,39 @@ public class CreditsClient {
     public CountCreditBundlesResponse countCreditBundles(
             CountCreditBundlesRequest request, RequestOptions requestOptions) {
         return this.rawClient.countCreditBundles(request, requestOptions).body();
+    }
+
+    public ListCompanyCreditOverdraftsResponse listCompanyCreditOverdrafts(ListCompanyCreditOverdraftsRequest request) {
+        return this.rawClient.listCompanyCreditOverdrafts(request).body();
+    }
+
+    public ListCompanyCreditOverdraftsResponse listCompanyCreditOverdrafts(
+            ListCompanyCreditOverdraftsRequest request, RequestOptions requestOptions) {
+        return this.rawClient
+                .listCompanyCreditOverdrafts(request, requestOptions)
+                .body();
+    }
+
+    public SaveCompanyCreditOverdraftResponse saveCompanyCreditOverdraft(
+            SaveCompanyCreditOverdraftRequestBody request) {
+        return this.rawClient.saveCompanyCreditOverdraft(request).body();
+    }
+
+    public SaveCompanyCreditOverdraftResponse saveCompanyCreditOverdraft(
+            SaveCompanyCreditOverdraftRequestBody request, RequestOptions requestOptions) {
+        return this.rawClient
+                .saveCompanyCreditOverdraft(request, requestOptions)
+                .body();
+    }
+
+    public void deleteCompanyCreditOverdraft(String companyId, String creditId) {
+        this.rawClient.deleteCompanyCreditOverdraft(companyId, creditId).body();
+    }
+
+    public void deleteCompanyCreditOverdraft(String companyId, String creditId, RequestOptions requestOptions) {
+        this.rawClient
+                .deleteCompanyCreditOverdraft(companyId, creditId, requestOptions)
+                .body();
     }
 
     public CountBillingCreditsResponse countBillingCredits() {

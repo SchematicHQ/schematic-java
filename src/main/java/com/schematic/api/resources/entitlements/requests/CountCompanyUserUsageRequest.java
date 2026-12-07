@@ -12,6 +12,7 @@ import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.schematic.api.core.ObjectMappers;
+import com.schematic.api.types.Currency;
 import com.schematic.api.types.UserUsageMetric;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
@@ -24,6 +25,8 @@ import org.jetbrains.annotations.NotNull;
 @JsonDeserialize(builder = CountCompanyUserUsageRequest.Builder.class)
 public final class CountCompanyUserUsageRequest {
     private final String companyId;
+
+    private final Optional<Currency> currency;
 
     private final Optional<OffsetDateTime> endTime;
 
@@ -41,6 +44,7 @@ public final class CountCompanyUserUsageRequest {
 
     private CountCompanyUserUsageRequest(
             String companyId,
+            Optional<Currency> currency,
             Optional<OffsetDateTime> endTime,
             Optional<String> featureId,
             UserUsageMetric metric,
@@ -49,6 +53,7 @@ public final class CountCompanyUserUsageRequest {
             Optional<OffsetDateTime> startTime,
             Map<String, Object> additionalProperties) {
         this.companyId = companyId;
+        this.currency = currency;
         this.endTime = endTime;
         this.featureId = featureId;
         this.metric = metric;
@@ -64,6 +69,14 @@ public final class CountCompanyUserUsageRequest {
     @JsonProperty("company_id")
     public String getCompanyId() {
         return companyId;
+    }
+
+    /**
+     * @return Currency to report cost in when metric is cost; defaults to the currency most of the company's priced model calls are in
+     */
+    @JsonProperty("currency")
+    public Optional<Currency> getCurrency() {
+        return currency;
     }
 
     /**
@@ -127,6 +140,7 @@ public final class CountCompanyUserUsageRequest {
 
     private boolean equalTo(CountCompanyUserUsageRequest other) {
         return companyId.equals(other.companyId)
+                && currency.equals(other.currency)
                 && endTime.equals(other.endTime)
                 && featureId.equals(other.featureId)
                 && metric.equals(other.metric)
@@ -138,7 +152,14 @@ public final class CountCompanyUserUsageRequest {
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
-                this.companyId, this.endTime, this.featureId, this.metric, this.limit, this.offset, this.startTime);
+                this.companyId,
+                this.currency,
+                this.endTime,
+                this.featureId,
+                this.metric,
+                this.limit,
+                this.offset,
+                this.startTime);
     }
 
     @java.lang.Override
@@ -172,6 +193,13 @@ public final class CountCompanyUserUsageRequest {
         _FinalStage additionalProperty(String key, Object value);
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+        /**
+         * <p>Currency to report cost in when metric is cost; defaults to the currency most of the company's priced model calls are in</p>
+         */
+        _FinalStage currency(Optional<Currency> currency);
+
+        _FinalStage currency(Currency currency);
 
         /**
          * <p>End of the usage window (exclusive); defaults to now</p>
@@ -225,6 +253,8 @@ public final class CountCompanyUserUsageRequest {
 
         private Optional<OffsetDateTime> endTime = Optional.empty();
 
+        private Optional<Currency> currency = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
@@ -232,6 +262,7 @@ public final class CountCompanyUserUsageRequest {
         @java.lang.Override
         public Builder from(CountCompanyUserUsageRequest other) {
             companyId(other.getCompanyId());
+            currency(other.getCurrency());
             endTime(other.getEndTime());
             featureId(other.getFeatureId());
             metric(other.getMetric());
@@ -363,15 +394,36 @@ public final class CountCompanyUserUsageRequest {
             return this;
         }
 
+        /**
+         * <p>Currency to report cost in when metric is cost; defaults to the currency most of the company's priced model calls are in</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage currency(Currency currency) {
+            this.currency = Optional.ofNullable(currency);
+            return this;
+        }
+
+        /**
+         * <p>Currency to report cost in when metric is cost; defaults to the currency most of the company's priced model calls are in</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "currency", nulls = Nulls.SKIP)
+        public _FinalStage currency(Optional<Currency> currency) {
+            this.currency = currency;
+            return this;
+        }
+
         @java.lang.Override
         public CountCompanyUserUsageRequest build() {
             return new CountCompanyUserUsageRequest(
-                    companyId, endTime, featureId, metric, limit, offset, startTime, additionalProperties);
+                    companyId, currency, endTime, featureId, metric, limit, offset, startTime, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("company_id")
+                    || key.equalsIgnoreCase("currency")
                     || key.equalsIgnoreCase("end_time")
                     || key.equalsIgnoreCase("feature_id")
                     || key.equalsIgnoreCase("metric")
