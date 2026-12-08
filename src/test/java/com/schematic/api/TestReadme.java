@@ -58,6 +58,7 @@ class SchematicReadmeTest {
 
         OffsetDateTime now = OffsetDateTime.now();
         CompanyDetailResponseData responseData = CompanyDetailResponseData.builder()
+                .childrenCount(0)
                 .createdAt(now)
                 .environmentId("test-env")
                 .id("test-id")
