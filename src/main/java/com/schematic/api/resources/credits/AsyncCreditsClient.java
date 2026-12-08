@@ -25,12 +25,14 @@ import com.schematic.api.resources.credits.requests.GetCreditSpendPolicyUsageReq
 import com.schematic.api.resources.credits.requests.ListBillingCreditsRequest;
 import com.schematic.api.resources.credits.requests.ListBillingPlanCreditGrantsRequest;
 import com.schematic.api.resources.credits.requests.ListCompanyCreditBalancesRequest;
+import com.schematic.api.resources.credits.requests.ListCompanyCreditOverdraftsRequest;
 import com.schematic.api.resources.credits.requests.ListCompanyGrantsRequest;
 import com.schematic.api.resources.credits.requests.ListCreditBundlesRequest;
 import com.schematic.api.resources.credits.requests.ListCreditEventLedgerRequest;
 import com.schematic.api.resources.credits.requests.ListCreditSpendPoliciesRequest;
 import com.schematic.api.resources.credits.requests.ListGrantsForCreditRequest;
 import com.schematic.api.resources.credits.requests.ReserveCreditsRequestBody;
+import com.schematic.api.resources.credits.requests.SaveCompanyCreditOverdraftRequestBody;
 import com.schematic.api.resources.credits.requests.UpdateBillingCreditRequestBody;
 import com.schematic.api.resources.credits.requests.UpdateCreditBundleDetailsRequestBody;
 import com.schematic.api.resources.credits.requests.UpdateCreditSpendPolicyRequestBody;
@@ -62,6 +64,7 @@ import com.schematic.api.resources.credits.types.GrantBillingCreditsToCompanyRes
 import com.schematic.api.resources.credits.types.ListBillingCreditsResponse;
 import com.schematic.api.resources.credits.types.ListBillingPlanCreditGrantsResponse;
 import com.schematic.api.resources.credits.types.ListCompanyCreditBalancesResponse;
+import com.schematic.api.resources.credits.types.ListCompanyCreditOverdraftsResponse;
 import com.schematic.api.resources.credits.types.ListCompanyGrantsResponse;
 import com.schematic.api.resources.credits.types.ListCreditBundlesResponse;
 import com.schematic.api.resources.credits.types.ListCreditEventLedgerResponse;
@@ -70,6 +73,7 @@ import com.schematic.api.resources.credits.types.ListGrantsForCreditResponse;
 import com.schematic.api.resources.credits.types.ReleaseCreditLeaseResponse;
 import com.schematic.api.resources.credits.types.ReleaseCreditReservationResponse;
 import com.schematic.api.resources.credits.types.ReserveCreditsResponse;
+import com.schematic.api.resources.credits.types.SaveCompanyCreditOverdraftResponse;
 import com.schematic.api.resources.credits.types.SoftDeleteBillingCreditResponse;
 import com.schematic.api.resources.credits.types.UpdateBillingCreditResponse;
 import com.schematic.api.resources.credits.types.UpdateBillingPlanCreditGrantResponse;
@@ -489,6 +493,85 @@ public class AsyncCreditsClient {
         CompletableFuture<BaseSchematicHttpResponse<CountCreditBundlesResponse>> rawFuture =
                 this.rawClient.countCreditBundles(request, requestOptions);
         CompletableFuture<CountCreditBundlesResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<ListCompanyCreditOverdraftsResponse> listCompanyCreditOverdrafts(
+            ListCompanyCreditOverdraftsRequest request) {
+        CompletableFuture<BaseSchematicHttpResponse<ListCompanyCreditOverdraftsResponse>> rawFuture =
+                this.rawClient.listCompanyCreditOverdrafts(request);
+        CompletableFuture<ListCompanyCreditOverdraftsResponse> future =
+                rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<ListCompanyCreditOverdraftsResponse> listCompanyCreditOverdrafts(
+            ListCompanyCreditOverdraftsRequest request, RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<ListCompanyCreditOverdraftsResponse>> rawFuture =
+                this.rawClient.listCompanyCreditOverdrafts(request, requestOptions);
+        CompletableFuture<ListCompanyCreditOverdraftsResponse> future =
+                rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<SaveCompanyCreditOverdraftResponse> saveCompanyCreditOverdraft(
+            SaveCompanyCreditOverdraftRequestBody request) {
+        CompletableFuture<BaseSchematicHttpResponse<SaveCompanyCreditOverdraftResponse>> rawFuture =
+                this.rawClient.saveCompanyCreditOverdraft(request);
+        CompletableFuture<SaveCompanyCreditOverdraftResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<SaveCompanyCreditOverdraftResponse> saveCompanyCreditOverdraft(
+            SaveCompanyCreditOverdraftRequestBody request, RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<SaveCompanyCreditOverdraftResponse>> rawFuture =
+                this.rawClient.saveCompanyCreditOverdraft(request, requestOptions);
+        CompletableFuture<SaveCompanyCreditOverdraftResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<Void> deleteCompanyCreditOverdraft(String companyId, String creditId) {
+        CompletableFuture<BaseSchematicHttpResponse<Void>> rawFuture =
+                this.rawClient.deleteCompanyCreditOverdraft(companyId, creditId);
+        CompletableFuture<Void> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<Void> deleteCompanyCreditOverdraft(
+            String companyId, String creditId, RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<Void>> rawFuture =
+                this.rawClient.deleteCompanyCreditOverdraft(companyId, creditId, requestOptions);
+        CompletableFuture<Void> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);

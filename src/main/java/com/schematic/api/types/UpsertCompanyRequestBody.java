@@ -28,6 +28,8 @@ public final class UpsertCompanyRequestBody {
 
     private final Optional<String> basePlanPriceId;
 
+    private final Optional<String> companyType;
+
     private final Optional<String> id;
 
     private final Map<String, String> keys;
@@ -35,6 +37,10 @@ public final class UpsertCompanyRequestBody {
     private final Optional<OffsetDateTime> lastSeenAt;
 
     private final Optional<String> name;
+
+    private final Optional<String> parentCompanyId;
+
+    private final Optional<Map<String, String>> parentKeys;
 
     private final Optional<Boolean> preventKeyRemap;
 
@@ -49,10 +55,13 @@ public final class UpsertCompanyRequestBody {
     private UpsertCompanyRequestBody(
             Optional<String> basePlanId,
             Optional<String> basePlanPriceId,
+            Optional<String> companyType,
             Optional<String> id,
             Map<String, String> keys,
             Optional<OffsetDateTime> lastSeenAt,
             Optional<String> name,
+            Optional<String> parentCompanyId,
+            Optional<Map<String, String>> parentKeys,
             Optional<Boolean> preventKeyRemap,
             Optional<List<String>> removeKeys,
             Optional<Map<String, JsonNode>> traits,
@@ -60,10 +69,13 @@ public final class UpsertCompanyRequestBody {
             Map<String, Object> additionalProperties) {
         this.basePlanId = basePlanId;
         this.basePlanPriceId = basePlanPriceId;
+        this.companyType = companyType;
         this.id = id;
         this.keys = keys;
         this.lastSeenAt = lastSeenAt;
         this.name = name;
+        this.parentCompanyId = parentCompanyId;
+        this.parentKeys = parentKeys;
         this.preventKeyRemap = preventKeyRemap;
         this.removeKeys = removeKeys;
         this.traits = traits;
@@ -85,6 +97,14 @@ public final class UpsertCompanyRequestBody {
     @JsonProperty("base_plan_price_id")
     public Optional<String> getBasePlanPriceId() {
         return basePlanPriceId;
+    }
+
+    /**
+     * @return A label for the kind of company this is, such as account or store. Omit it or send it blank to leave the label unchanged.
+     */
+    @JsonProperty("company_type")
+    public Optional<String> getCompanyType() {
+        return companyType;
     }
 
     /**
@@ -111,6 +131,22 @@ public final class UpsertCompanyRequestBody {
     @JsonProperty("name")
     public Optional<String> getName() {
         return name;
+    }
+
+    /**
+     * @return Make this company a child of the company with this ID (starts with comp_). Send this or parent_keys, not both. Omit both to leave the parent unchanged.
+     */
+    @JsonProperty("parent_company_id")
+    public Optional<String> getParentCompanyId() {
+        return parentCompanyId;
+    }
+
+    /**
+     * @return Make this company a child of the company with these keys. Send this or parent_company_id, not both. Omit both to leave the parent unchanged.
+     */
+    @JsonProperty("parent_keys")
+    public Optional<Map<String, String>> getParentKeys() {
+        return parentKeys;
     }
 
     @JsonProperty("prevent_key_remap")
@@ -153,10 +189,13 @@ public final class UpsertCompanyRequestBody {
     private boolean equalTo(UpsertCompanyRequestBody other) {
         return basePlanId.equals(other.basePlanId)
                 && basePlanPriceId.equals(other.basePlanPriceId)
+                && companyType.equals(other.companyType)
                 && id.equals(other.id)
                 && keys.equals(other.keys)
                 && lastSeenAt.equals(other.lastSeenAt)
                 && name.equals(other.name)
+                && parentCompanyId.equals(other.parentCompanyId)
+                && parentKeys.equals(other.parentKeys)
                 && preventKeyRemap.equals(other.preventKeyRemap)
                 && removeKeys.equals(other.removeKeys)
                 && traits.equals(other.traits)
@@ -168,10 +207,13 @@ public final class UpsertCompanyRequestBody {
         return Objects.hash(
                 this.basePlanId,
                 this.basePlanPriceId,
+                this.companyType,
                 this.id,
                 this.keys,
                 this.lastSeenAt,
                 this.name,
+                this.parentCompanyId,
+                this.parentKeys,
                 this.preventKeyRemap,
                 this.removeKeys,
                 this.traits,
@@ -193,6 +235,8 @@ public final class UpsertCompanyRequestBody {
 
         private Optional<String> basePlanPriceId = Optional.empty();
 
+        private Optional<String> companyType = Optional.empty();
+
         private Optional<String> id = Optional.empty();
 
         private Map<String, String> keys = new LinkedHashMap<>();
@@ -200,6 +244,10 @@ public final class UpsertCompanyRequestBody {
         private Optional<OffsetDateTime> lastSeenAt = Optional.empty();
 
         private Optional<String> name = Optional.empty();
+
+        private Optional<String> parentCompanyId = Optional.empty();
+
+        private Optional<Map<String, String>> parentKeys = Optional.empty();
 
         private Optional<Boolean> preventKeyRemap = Optional.empty();
 
@@ -216,10 +264,13 @@ public final class UpsertCompanyRequestBody {
         public Builder from(UpsertCompanyRequestBody other) {
             basePlanId(other.getBasePlanId());
             basePlanPriceId(other.getBasePlanPriceId());
+            companyType(other.getCompanyType());
             id(other.getId());
             keys(other.getKeys());
             lastSeenAt(other.getLastSeenAt());
             name(other.getName());
+            parentCompanyId(other.getParentCompanyId());
+            parentKeys(other.getParentKeys());
             preventKeyRemap(other.getPreventKeyRemap());
             removeKeys(other.getRemoveKeys());
             traits(other.getTraits());
@@ -252,6 +303,20 @@ public final class UpsertCompanyRequestBody {
 
         public Builder basePlanPriceId(String basePlanPriceId) {
             this.basePlanPriceId = Optional.ofNullable(basePlanPriceId);
+            return this;
+        }
+
+        /**
+         * <p>A label for the kind of company this is, such as account or store. Omit it or send it blank to leave the label unchanged.</p>
+         */
+        @JsonSetter(value = "company_type", nulls = Nulls.SKIP)
+        public Builder companyType(Optional<String> companyType) {
+            this.companyType = companyType;
+            return this;
+        }
+
+        public Builder companyType(String companyType) {
+            this.companyType = Optional.ofNullable(companyType);
             return this;
         }
 
@@ -315,6 +380,34 @@ public final class UpsertCompanyRequestBody {
             return this;
         }
 
+        /**
+         * <p>Make this company a child of the company with this ID (starts with comp_). Send this or parent_keys, not both. Omit both to leave the parent unchanged.</p>
+         */
+        @JsonSetter(value = "parent_company_id", nulls = Nulls.SKIP)
+        public Builder parentCompanyId(Optional<String> parentCompanyId) {
+            this.parentCompanyId = parentCompanyId;
+            return this;
+        }
+
+        public Builder parentCompanyId(String parentCompanyId) {
+            this.parentCompanyId = Optional.ofNullable(parentCompanyId);
+            return this;
+        }
+
+        /**
+         * <p>Make this company a child of the company with these keys. Send this or parent_company_id, not both. Omit both to leave the parent unchanged.</p>
+         */
+        @JsonSetter(value = "parent_keys", nulls = Nulls.SKIP)
+        public Builder parentKeys(Optional<Map<String, String>> parentKeys) {
+            this.parentKeys = parentKeys;
+            return this;
+        }
+
+        public Builder parentKeys(Map<String, String> parentKeys) {
+            this.parentKeys = Optional.ofNullable(parentKeys);
+            return this;
+        }
+
         @JsonSetter(value = "prevent_key_remap", nulls = Nulls.SKIP)
         public Builder preventKeyRemap(Optional<Boolean> preventKeyRemap) {
             this.preventKeyRemap = preventKeyRemap;
@@ -369,10 +462,13 @@ public final class UpsertCompanyRequestBody {
             return new UpsertCompanyRequestBody(
                     basePlanId,
                     basePlanPriceId,
+                    companyType,
                     id,
                     keys,
                     lastSeenAt,
                     name,
+                    parentCompanyId,
+                    parentKeys,
                     preventKeyRemap,
                     removeKeys,
                     traits,
@@ -384,10 +480,13 @@ public final class UpsertCompanyRequestBody {
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("base_plan_id")
                     || key.equalsIgnoreCase("base_plan_price_id")
+                    || key.equalsIgnoreCase("company_type")
                     || key.equalsIgnoreCase("id")
                     || key.equalsIgnoreCase("keys")
                     || key.equalsIgnoreCase("last_seen_at")
                     || key.equalsIgnoreCase("name")
+                    || key.equalsIgnoreCase("parent_company_id")
+                    || key.equalsIgnoreCase("parent_keys")
                     || key.equalsIgnoreCase("prevent_key_remap")
                     || key.equalsIgnoreCase("remove_keys")
                     || key.equalsIgnoreCase("traits")

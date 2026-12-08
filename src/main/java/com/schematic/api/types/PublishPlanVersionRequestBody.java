@@ -46,6 +46,8 @@ public final class PublishPlanVersionRequestBody {
 
     private final Optional<Long> daysUntilDue;
 
+    private final Optional<List<SetDiscount>> discounts;
+
     private final Optional<OffsetDateTime> endDate;
 
     private final List<String> excludedCompanyIds;
@@ -88,6 +90,7 @@ public final class PublishPlanVersionRequestBody {
             Optional<List<CheckoutFieldValue>> customFieldValues,
             Optional<String> customerEmail,
             Optional<Long> daysUntilDue,
+            Optional<List<SetDiscount>> discounts,
             Optional<OffsetDateTime> endDate,
             List<String> excludedCompanyIds,
             Optional<Long> gatingDays,
@@ -114,6 +117,7 @@ public final class PublishPlanVersionRequestBody {
         this.customFieldValues = customFieldValues;
         this.customerEmail = customerEmail;
         this.daysUntilDue = daysUntilDue;
+        this.discounts = discounts;
         this.endDate = endDate;
         this.excludedCompanyIds = excludedCompanyIds;
         this.gatingDays = gatingDays;
@@ -211,6 +215,14 @@ public final class PublishPlanVersionRequestBody {
     }
 
     /**
+     * @return Discounts the subscription a custom plan's first publish starts carries from its first invoice, by discount_id or defined inline with new. Only when Schematic bills the company, and not with a trial.
+     */
+    @JsonProperty("discounts")
+    public Optional<List<SetDiscount>> getDiscounts() {
+        return discounts;
+    }
+
+    /**
      * @return When a custom plan that doesn't renew ends: the subscription is canceled, the company moves to the fallback plan, and no renewal invoice is raised. Required when the version's renewal_policy is expire_to_default, and refused otherwise. Moved back to the last renewal on or before it, which must leave at least one whole billing period. Only honored on a first publish that starts a subscription.
      */
     @JsonProperty("end_date")
@@ -224,7 +236,7 @@ public final class PublishPlanVersionRequestBody {
     }
 
     /**
-     * @return With payment_gating revoke_after, how many days past due an invoice may go before the company loses the plan. 0 revokes at once. Only applies when Schematic bills the company. Applies to the company's contract and never creates a plan version. Omitted keeps the contract's setting.
+     * @return With payment_gating revoke_after, how many days past due an invoice may go before the company loses the plan. 0 revokes at once. Only when Schematic bills the company. Applies to the company's contract and never creates a plan version. Omitted keeps the contract's setting.
      */
     @JsonProperty("gating_days")
     public Optional<Long> getGatingDays() {
@@ -237,7 +249,7 @@ public final class PublishPlanVersionRequestBody {
     }
 
     /**
-     * @return What happens to the company's access when an invoice passes its due date: keep_serving keeps the plan and marks the subscription past due; revoke_after takes the plan away after gating_days. Only applies when Schematic bills the company, to every invoice on its contract, and never creates a plan version. Omitted keeps the contract's setting, which is keep_serving unless changed.
+     * @return What happens to the company's access when an invoice passes its due date. keep_serving keeps the plan and marks the subscription past due. revoke_after takes the plan away after gating_days, only when Schematic bills the company. When Stripe bills it, follow_stripe leaves access to the subscription's status, as on a standard plan, and default follows the plan, which keeps serving on a custom plan. Applies to every invoice on the company's contract and never creates a plan version. Omitted keeps the contract's setting.
      */
     @JsonProperty("payment_gating")
     public Optional<PaymentGating> getPaymentGating() {
@@ -333,6 +345,7 @@ public final class PublishPlanVersionRequestBody {
                 && customFieldValues.equals(other.customFieldValues)
                 && customerEmail.equals(other.customerEmail)
                 && daysUntilDue.equals(other.daysUntilDue)
+                && discounts.equals(other.discounts)
                 && endDate.equals(other.endDate)
                 && excludedCompanyIds.equals(other.excludedCompanyIds)
                 && gatingDays.equals(other.gatingDays)
@@ -363,6 +376,7 @@ public final class PublishPlanVersionRequestBody {
                 this.customFieldValues,
                 this.customerEmail,
                 this.daysUntilDue,
+                this.discounts,
                 this.endDate,
                 this.excludedCompanyIds,
                 this.gatingDays,
@@ -470,6 +484,13 @@ public final class PublishPlanVersionRequestBody {
         _FinalStage daysUntilDue(Long daysUntilDue);
 
         /**
+         * <p>Discounts the subscription a custom plan's first publish starts carries from its first invoice, by discount_id or defined inline with new. Only when Schematic bills the company, and not with a trial.</p>
+         */
+        _FinalStage discounts(Optional<List<SetDiscount>> discounts);
+
+        _FinalStage discounts(List<SetDiscount> discounts);
+
+        /**
          * <p>When a custom plan that doesn't renew ends: the subscription is canceled, the company moves to the fallback plan, and no renewal invoice is raised. Required when the version's renewal_policy is expire_to_default, and refused otherwise. Moved back to the last renewal on or before it, which must leave at least one whole billing period. Only honored on a first publish that starts a subscription.</p>
          */
         _FinalStage endDate(Optional<OffsetDateTime> endDate);
@@ -483,14 +504,14 @@ public final class PublishPlanVersionRequestBody {
         _FinalStage addAllExcludedCompanyIds(List<String> excludedCompanyIds);
 
         /**
-         * <p>With payment_gating revoke_after, how many days past due an invoice may go before the company loses the plan. 0 revokes at once. Only applies when Schematic bills the company. Applies to the company's contract and never creates a plan version. Omitted keeps the contract's setting.</p>
+         * <p>With payment_gating revoke_after, how many days past due an invoice may go before the company loses the plan. 0 revokes at once. Only when Schematic bills the company. Applies to the company's contract and never creates a plan version. Omitted keeps the contract's setting.</p>
          */
         _FinalStage gatingDays(Optional<Long> gatingDays);
 
         _FinalStage gatingDays(Long gatingDays);
 
         /**
-         * <p>What happens to the company's access when an invoice passes its due date: keep_serving keeps the plan and marks the subscription past due; revoke_after takes the plan away after gating_days. Only applies when Schematic bills the company, to every invoice on its contract, and never creates a plan version. Omitted keeps the contract's setting, which is keep_serving unless changed.</p>
+         * <p>What happens to the company's access when an invoice passes its due date. keep_serving keeps the plan and marks the subscription past due. revoke_after takes the plan away after gating_days, only when Schematic bills the company. When Stripe bills it, follow_stripe leaves access to the subscription's status, as on a standard plan, and default follows the plan, which keeps serving on a custom plan. Applies to every invoice on the company's contract and never creates a plan version. Omitted keeps the contract's setting.</p>
          */
         _FinalStage paymentGating(Optional<PaymentGating> paymentGating);
 
@@ -584,6 +605,8 @@ public final class PublishPlanVersionRequestBody {
 
         private Optional<OffsetDateTime> endDate = Optional.empty();
 
+        private Optional<List<SetDiscount>> discounts = Optional.empty();
+
         private Optional<Long> daysUntilDue = Optional.empty();
 
         private Optional<String> customerEmail = Optional.empty();
@@ -623,6 +646,7 @@ public final class PublishPlanVersionRequestBody {
             customFieldValues(other.getCustomFieldValues());
             customerEmail(other.getCustomerEmail());
             daysUntilDue(other.getDaysUntilDue());
+            discounts(other.getDiscounts());
             endDate(other.getEndDate());
             excludedCompanyIds(other.getExcludedCompanyIds());
             gatingDays(other.getGatingDays());
@@ -814,7 +838,7 @@ public final class PublishPlanVersionRequestBody {
         }
 
         /**
-         * <p>What happens to the company's access when an invoice passes its due date: keep_serving keeps the plan and marks the subscription past due; revoke_after takes the plan away after gating_days. Only applies when Schematic bills the company, to every invoice on its contract, and never creates a plan version. Omitted keeps the contract's setting, which is keep_serving unless changed.</p>
+         * <p>What happens to the company's access when an invoice passes its due date. keep_serving keeps the plan and marks the subscription past due. revoke_after takes the plan away after gating_days, only when Schematic bills the company. When Stripe bills it, follow_stripe leaves access to the subscription's status, as on a standard plan, and default follows the plan, which keeps serving on a custom plan. Applies to every invoice on the company's contract and never creates a plan version. Omitted keeps the contract's setting.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -824,7 +848,7 @@ public final class PublishPlanVersionRequestBody {
         }
 
         /**
-         * <p>What happens to the company's access when an invoice passes its due date: keep_serving keeps the plan and marks the subscription past due; revoke_after takes the plan away after gating_days. Only applies when Schematic bills the company, to every invoice on its contract, and never creates a plan version. Omitted keeps the contract's setting, which is keep_serving unless changed.</p>
+         * <p>What happens to the company's access when an invoice passes its due date. keep_serving keeps the plan and marks the subscription past due. revoke_after takes the plan away after gating_days, only when Schematic bills the company. When Stripe bills it, follow_stripe leaves access to the subscription's status, as on a standard plan, and default follows the plan, which keeps serving on a custom plan. Applies to every invoice on the company's contract and never creates a plan version. Omitted keeps the contract's setting.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "payment_gating", nulls = Nulls.SKIP)
@@ -834,7 +858,7 @@ public final class PublishPlanVersionRequestBody {
         }
 
         /**
-         * <p>With payment_gating revoke_after, how many days past due an invoice may go before the company loses the plan. 0 revokes at once. Only applies when Schematic bills the company. Applies to the company's contract and never creates a plan version. Omitted keeps the contract's setting.</p>
+         * <p>With payment_gating revoke_after, how many days past due an invoice may go before the company loses the plan. 0 revokes at once. Only when Schematic bills the company. Applies to the company's contract and never creates a plan version. Omitted keeps the contract's setting.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -844,7 +868,7 @@ public final class PublishPlanVersionRequestBody {
         }
 
         /**
-         * <p>With payment_gating revoke_after, how many days past due an invoice may go before the company loses the plan. 0 revokes at once. Only applies when Schematic bills the company. Applies to the company's contract and never creates a plan version. Omitted keeps the contract's setting.</p>
+         * <p>With payment_gating revoke_after, how many days past due an invoice may go before the company loses the plan. 0 revokes at once. Only when Schematic bills the company. Applies to the company's contract and never creates a plan version. Omitted keeps the contract's setting.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "gating_days", nulls = Nulls.SKIP)
@@ -894,6 +918,26 @@ public final class PublishPlanVersionRequestBody {
         @JsonSetter(value = "end_date", nulls = Nulls.SKIP)
         public _FinalStage endDate(Optional<OffsetDateTime> endDate) {
             this.endDate = endDate;
+            return this;
+        }
+
+        /**
+         * <p>Discounts the subscription a custom plan's first publish starts carries from its first invoice, by discount_id or defined inline with new. Only when Schematic bills the company, and not with a trial.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage discounts(List<SetDiscount> discounts) {
+            this.discounts = Optional.ofNullable(discounts);
+            return this;
+        }
+
+        /**
+         * <p>Discounts the subscription a custom plan's first publish starts carries from its first invoice, by discount_id or defined inline with new. Only when Schematic bills the company, and not with a trial.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "discounts", nulls = Nulls.SKIP)
+        public _FinalStage discounts(Optional<List<SetDiscount>> discounts) {
+            this.discounts = discounts;
             return this;
         }
 
@@ -1110,6 +1154,7 @@ public final class PublishPlanVersionRequestBody {
                     customFieldValues,
                     customerEmail,
                     daysUntilDue,
+                    discounts,
                     endDate,
                     excludedCompanyIds,
                     gatingDays,
@@ -1140,6 +1185,7 @@ public final class PublishPlanVersionRequestBody {
                     || key.equalsIgnoreCase("custom_field_values")
                     || key.equalsIgnoreCase("customer_email")
                     || key.equalsIgnoreCase("days_until_due")
+                    || key.equalsIgnoreCase("discounts")
                     || key.equalsIgnoreCase("end_date")
                     || key.equalsIgnoreCase("excluded_company_ids")
                     || key.equalsIgnoreCase("gating_days")

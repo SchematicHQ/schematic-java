@@ -59,6 +59,8 @@ import com.schematic.api.resources.billing.types.GetCompanyContractResponse;
 import com.schematic.api.resources.billing.types.GetCompanyNativeSubscriptionResponse;
 import com.schematic.api.resources.billing.types.GetCompanyTrialResponse;
 import com.schematic.api.resources.billing.types.GetCompanyUpcomingInvoicesResponse;
+import com.schematic.api.resources.billing.types.GetDiscountResponse;
+import com.schematic.api.resources.billing.types.GetDiscountUsageResponse;
 import com.schematic.api.resources.billing.types.ListBillingInvoicesResponse;
 import com.schematic.api.resources.billing.types.ListBillingPricesResponse;
 import com.schematic.api.resources.billing.types.ListBillingProductPricesResponse;
@@ -71,6 +73,7 @@ import com.schematic.api.resources.billing.types.ListInvoicesResponse;
 import com.schematic.api.resources.billing.types.ListMetersResponse;
 import com.schematic.api.resources.billing.types.ListPaymentMethodsResponse;
 import com.schematic.api.resources.billing.types.MarkBillingInvoicePaidResponse;
+import com.schematic.api.resources.billing.types.MoveStripeToDefaultPlanResponse;
 import com.schematic.api.resources.billing.types.MoveToDefaultPlanResponse;
 import com.schematic.api.resources.billing.types.ReissueNativeInvoiceLinkResponse;
 import com.schematic.api.resources.billing.types.RevokeNativeInvoiceLinkResponse;
@@ -221,6 +224,14 @@ public class BillingClient {
         return this.rawClient.createDiscount(request, requestOptions).body();
     }
 
+    public GetDiscountResponse getDiscount(String discountId) {
+        return this.rawClient.getDiscount(discountId).body();
+    }
+
+    public GetDiscountResponse getDiscount(String discountId, RequestOptions requestOptions) {
+        return this.rawClient.getDiscount(discountId, requestOptions).body();
+    }
+
     public UpdateDiscountResponse updateDiscount(String discountId, UpsertDiscountRequestBody request) {
         return this.rawClient.updateDiscount(discountId, request).body();
     }
@@ -238,6 +249,14 @@ public class BillingClient {
 
     public ArchiveDiscountResponse archiveDiscount(String discountId, RequestOptions requestOptions) {
         return this.rawClient.archiveDiscount(discountId, requestOptions).body();
+    }
+
+    public GetDiscountUsageResponse getDiscountUsage(String discountId) {
+        return this.rawClient.getDiscountUsage(discountId).body();
+    }
+
+    public GetDiscountUsageResponse getDiscountUsage(String discountId, RequestOptions requestOptions) {
+        return this.rawClient.getDiscountUsage(discountId, requestOptions).body();
     }
 
     public CountDiscountsResponse countDiscounts() {
@@ -618,6 +637,14 @@ public class BillingClient {
 
     public MoveToDefaultPlanResponse moveToDefaultPlan(String companyId, RequestOptions requestOptions) {
         return this.rawClient.moveToDefaultPlan(companyId, requestOptions).body();
+    }
+
+    public MoveStripeToDefaultPlanResponse moveStripeToDefaultPlan(String companyId) {
+        return this.rawClient.moveStripeToDefaultPlan(companyId).body();
+    }
+
+    public MoveStripeToDefaultPlanResponse moveStripeToDefaultPlan(String companyId, RequestOptions requestOptions) {
+        return this.rawClient.moveStripeToDefaultPlan(companyId, requestOptions).body();
     }
 
     public GetCompanyTrialResponse getCompanyTrial(String companyId) {

@@ -3146,6 +3146,10 @@ public class AsyncRawEntitlementsClient {
                 .newBuilder()
                 .addPathSegments("user-usage-by-company/users");
         QueryStringMapper.addQueryParameter(httpUrl, "company_id", request.getCompanyId(), false);
+        if (request.getCurrency().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "currency", request.getCurrency().get(), false);
+        }
         if (request.getEndTime().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "end_time", request.getEndTime().get(), false);
@@ -3267,6 +3271,10 @@ public class AsyncRawEntitlementsClient {
                 .newBuilder()
                 .addPathSegments("user-usage-by-company/users/count");
         QueryStringMapper.addQueryParameter(httpUrl, "company_id", request.getCompanyId(), false);
+        if (request.getCurrency().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "currency", request.getCurrency().get(), false);
+        }
         if (request.getEndTime().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "end_time", request.getEndTime().get(), false);

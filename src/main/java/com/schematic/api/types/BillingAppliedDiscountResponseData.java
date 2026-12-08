@@ -22,17 +22,23 @@ import org.jetbrains.annotations.NotNull;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = BillingAppliedDiscountResponseData.Builder.class)
 public final class BillingAppliedDiscountResponseData {
+    private final Optional<Long> amountOffPerPeriod;
+
     private final DiscountTarget appliesTo;
 
     private final String companyId;
 
     private final OffsetDateTime createdAt;
 
+    private final Optional<Currency> currency;
+
     private final Optional<BillingDiscountResponseData> discount;
 
     private final Optional<OffsetDateTime> endedAt;
 
     private final String id;
+
+    private final Optional<String> lineKey;
 
     private final long periodsUsed;
 
@@ -45,28 +51,42 @@ public final class BillingAppliedDiscountResponseData {
     private final Map<String, Object> additionalProperties;
 
     private BillingAppliedDiscountResponseData(
+            Optional<Long> amountOffPerPeriod,
             DiscountTarget appliesTo,
             String companyId,
             OffsetDateTime createdAt,
+            Optional<Currency> currency,
             Optional<BillingDiscountResponseData> discount,
             Optional<OffsetDateTime> endedAt,
             String id,
+            Optional<String> lineKey,
             long periodsUsed,
             OffsetDateTime startsAt,
             DiscountStatus status,
             String subscriptionId,
             Map<String, Object> additionalProperties) {
+        this.amountOffPerPeriod = amountOffPerPeriod;
         this.appliesTo = appliesTo;
         this.companyId = companyId;
         this.createdAt = createdAt;
+        this.currency = currency;
         this.discount = discount;
         this.endedAt = endedAt;
         this.id = id;
+        this.lineKey = lineKey;
         this.periodsUsed = periodsUsed;
         this.startsAt = startsAt;
         this.status = status;
         this.subscriptionId = subscriptionId;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return For a discount still to run, what it takes off a full period of the subscription's recurring lines, in minor units of currency. Usage billed in arrears is left out.
+     */
+    @JsonProperty("amount_off_per_period")
+    public Optional<Long> getAmountOffPerPeriod() {
+        return amountOffPerPeriod;
     }
 
     @JsonProperty("applies_to")
@@ -82,6 +102,14 @@ public final class BillingAppliedDiscountResponseData {
     @JsonProperty("created_at")
     public OffsetDateTime getCreatedAt() {
         return createdAt;
+    }
+
+    /**
+     * @return What amount_off_per_period is in: the subscription's currency when the discount starts.
+     */
+    @JsonProperty("currency")
+    public Optional<Currency> getCurrency() {
+        return currency;
     }
 
     @JsonProperty("discount")
@@ -100,6 +128,11 @@ public final class BillingAppliedDiscountResponseData {
     @JsonProperty("id")
     public String getId() {
         return id;
+    }
+
+    @JsonProperty("line_key")
+    public Optional<String> getLineKey() {
+        return lineKey;
     }
 
     /**
@@ -141,12 +174,15 @@ public final class BillingAppliedDiscountResponseData {
     }
 
     private boolean equalTo(BillingAppliedDiscountResponseData other) {
-        return appliesTo.equals(other.appliesTo)
+        return amountOffPerPeriod.equals(other.amountOffPerPeriod)
+                && appliesTo.equals(other.appliesTo)
                 && companyId.equals(other.companyId)
                 && createdAt.equals(other.createdAt)
+                && currency.equals(other.currency)
                 && discount.equals(other.discount)
                 && endedAt.equals(other.endedAt)
                 && id.equals(other.id)
+                && lineKey.equals(other.lineKey)
                 && periodsUsed == other.periodsUsed
                 && startsAt.equals(other.startsAt)
                 && status.equals(other.status)
@@ -156,12 +192,15 @@ public final class BillingAppliedDiscountResponseData {
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
+                this.amountOffPerPeriod,
                 this.appliesTo,
                 this.companyId,
                 this.createdAt,
+                this.currency,
                 this.discount,
                 this.endedAt,
                 this.id,
+                this.lineKey,
                 this.periodsUsed,
                 this.startsAt,
                 this.status,
@@ -224,6 +263,20 @@ public final class BillingAppliedDiscountResponseData {
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
+        /**
+         * <p>For a discount still to run, what it takes off a full period of the subscription's recurring lines, in minor units of currency. Usage billed in arrears is left out.</p>
+         */
+        _FinalStage amountOffPerPeriod(Optional<Long> amountOffPerPeriod);
+
+        _FinalStage amountOffPerPeriod(Long amountOffPerPeriod);
+
+        /**
+         * <p>What amount_off_per_period is in: the subscription's currency when the discount starts.</p>
+         */
+        _FinalStage currency(Optional<Currency> currency);
+
+        _FinalStage currency(Currency currency);
+
         _FinalStage discount(Optional<BillingDiscountResponseData> discount);
 
         _FinalStage discount(BillingDiscountResponseData discount);
@@ -234,6 +287,10 @@ public final class BillingAppliedDiscountResponseData {
         _FinalStage endedAt(Optional<OffsetDateTime> endedAt);
 
         _FinalStage endedAt(OffsetDateTime endedAt);
+
+        _FinalStage lineKey(Optional<String> lineKey);
+
+        _FinalStage lineKey(String lineKey);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -263,9 +320,15 @@ public final class BillingAppliedDiscountResponseData {
 
         private String subscriptionId;
 
+        private Optional<String> lineKey = Optional.empty();
+
         private Optional<OffsetDateTime> endedAt = Optional.empty();
 
         private Optional<BillingDiscountResponseData> discount = Optional.empty();
+
+        private Optional<Currency> currency = Optional.empty();
+
+        private Optional<Long> amountOffPerPeriod = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -273,12 +336,15 @@ public final class BillingAppliedDiscountResponseData {
 
         @java.lang.Override
         public Builder from(BillingAppliedDiscountResponseData other) {
+            amountOffPerPeriod(other.getAmountOffPerPeriod());
             appliesTo(other.getAppliesTo());
             companyId(other.getCompanyId());
             createdAt(other.getCreatedAt());
+            currency(other.getCurrency());
             discount(other.getDiscount());
             endedAt(other.getEndedAt());
             id(other.getId());
+            lineKey(other.getLineKey());
             periodsUsed(other.getPeriodsUsed());
             startsAt(other.getStartsAt());
             status(other.getStatus());
@@ -350,6 +416,19 @@ public final class BillingAppliedDiscountResponseData {
             return this;
         }
 
+        @java.lang.Override
+        public _FinalStage lineKey(String lineKey) {
+            this.lineKey = Optional.ofNullable(lineKey);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "line_key", nulls = Nulls.SKIP)
+        public _FinalStage lineKey(Optional<String> lineKey) {
+            this.lineKey = lineKey;
+            return this;
+        }
+
         /**
          * <p>When the discount was ended. Null while it runs or waits to begin.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
@@ -383,15 +462,58 @@ public final class BillingAppliedDiscountResponseData {
             return this;
         }
 
+        /**
+         * <p>What amount_off_per_period is in: the subscription's currency when the discount starts.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage currency(Currency currency) {
+            this.currency = Optional.ofNullable(currency);
+            return this;
+        }
+
+        /**
+         * <p>What amount_off_per_period is in: the subscription's currency when the discount starts.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "currency", nulls = Nulls.SKIP)
+        public _FinalStage currency(Optional<Currency> currency) {
+            this.currency = currency;
+            return this;
+        }
+
+        /**
+         * <p>For a discount still to run, what it takes off a full period of the subscription's recurring lines, in minor units of currency. Usage billed in arrears is left out.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage amountOffPerPeriod(Long amountOffPerPeriod) {
+            this.amountOffPerPeriod = Optional.ofNullable(amountOffPerPeriod);
+            return this;
+        }
+
+        /**
+         * <p>For a discount still to run, what it takes off a full period of the subscription's recurring lines, in minor units of currency. Usage billed in arrears is left out.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "amount_off_per_period", nulls = Nulls.SKIP)
+        public _FinalStage amountOffPerPeriod(Optional<Long> amountOffPerPeriod) {
+            this.amountOffPerPeriod = amountOffPerPeriod;
+            return this;
+        }
+
         @java.lang.Override
         public BillingAppliedDiscountResponseData build() {
             return new BillingAppliedDiscountResponseData(
+                    amountOffPerPeriod,
                     appliesTo,
                     companyId,
                     createdAt,
+                    currency,
                     discount,
                     endedAt,
                     id,
+                    lineKey,
                     periodsUsed,
                     startsAt,
                     status,
@@ -401,12 +523,15 @@ public final class BillingAppliedDiscountResponseData {
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("applies_to")
+            if (key.equalsIgnoreCase("amount_off_per_period")
+                    || key.equalsIgnoreCase("applies_to")
                     || key.equalsIgnoreCase("company_id")
                     || key.equalsIgnoreCase("created_at")
+                    || key.equalsIgnoreCase("currency")
                     || key.equalsIgnoreCase("discount")
                     || key.equalsIgnoreCase("ended_at")
                     || key.equalsIgnoreCase("id")
+                    || key.equalsIgnoreCase("line_key")
                     || key.equalsIgnoreCase("periods_used")
                     || key.equalsIgnoreCase("starts_at")
                     || key.equalsIgnoreCase("status")

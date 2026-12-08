@@ -35,6 +35,8 @@ public final class UpsertDiscountRequestBody {
 
     private final DiscountKind kind;
 
+    private final Optional<String> lineKey;
+
     private final String name;
 
     private final Optional<Double> percentOff;
@@ -49,6 +51,7 @@ public final class UpsertDiscountRequestBody {
             DiscountDuration duration,
             Optional<Long> durationPeriods,
             DiscountKind kind,
+            Optional<String> lineKey,
             String name,
             Optional<Double> percentOff,
             Map<String, Object> additionalProperties) {
@@ -59,6 +62,7 @@ public final class UpsertDiscountRequestBody {
         this.duration = duration;
         this.durationPeriods = durationPeriods;
         this.kind = kind;
+        this.lineKey = lineKey;
         this.name = name;
         this.percentOff = percentOff;
         this.additionalProperties = additionalProperties;
@@ -73,7 +77,7 @@ public final class UpsertDiscountRequestBody {
     }
 
     /**
-     * @return What the discount reduces: the plan base price, or the whole subscription after any discount on a line.
+     * @return What the discount reduces: the plan base price, one line, or the whole subscription after any discount on a line.
      */
     @JsonProperty("applies_to")
     public DiscountTarget getAppliesTo() {
@@ -114,6 +118,14 @@ public final class UpsertDiscountRequestBody {
         return kind;
     }
 
+    /**
+     * @return For a discount on one line, the line: feature:&lt;feature_id&gt; for the plan's line for that feature, such as seats, addon:&lt;add_on_id&gt; for an add-on's price, one-time charges included, credit:&lt;credit_id&gt;:grant_billed for the plan's grant of a credit billed per credit, or credit:&lt;credit_id&gt;:arrears for that credit's usage billed in arrears past its grant. It follows the subscription through plan changes.
+     */
+    @JsonProperty("line_key")
+    public Optional<String> getLineKey() {
+        return lineKey;
+    }
+
     @JsonProperty("name")
     public String getName() {
         return name;
@@ -146,6 +158,7 @@ public final class UpsertDiscountRequestBody {
                 && duration.equals(other.duration)
                 && durationPeriods.equals(other.durationPeriods)
                 && kind.equals(other.kind)
+                && lineKey.equals(other.lineKey)
                 && name.equals(other.name)
                 && percentOff.equals(other.percentOff);
     }
@@ -160,6 +173,7 @@ public final class UpsertDiscountRequestBody {
                 this.duration,
                 this.durationPeriods,
                 this.kind,
+                this.lineKey,
                 this.name,
                 this.percentOff);
     }
@@ -175,7 +189,7 @@ public final class UpsertDiscountRequestBody {
 
     public interface AppliesToStage {
         /**
-         * <p>What the discount reduces: the plan base price, or the whole subscription after any discount on a line.</p>
+         * <p>What the discount reduces: the plan base price, one line, or the whole subscription after any discount on a line.</p>
          */
         DurationStage appliesTo(@NotNull DiscountTarget appliesTo);
 
@@ -230,6 +244,13 @@ public final class UpsertDiscountRequestBody {
         _FinalStage durationPeriods(Long durationPeriods);
 
         /**
+         * <p>For a discount on one line, the line: feature:&lt;feature_id&gt; for the plan's line for that feature, such as seats, addon:&lt;add_on_id&gt; for an add-on's price, one-time charges included, credit:&lt;credit_id&gt;:grant_billed for the plan's grant of a credit billed per credit, or credit:&lt;credit_id&gt;:arrears for that credit's usage billed in arrears past its grant. It follows the subscription through plan changes.</p>
+         */
+        _FinalStage lineKey(Optional<String> lineKey);
+
+        _FinalStage lineKey(String lineKey);
+
+        /**
          * <p>For a percentage discount, the percentage off, above 0 and up to 100.</p>
          */
         _FinalStage percentOff(Optional<Double> percentOff);
@@ -248,6 +269,8 @@ public final class UpsertDiscountRequestBody {
         private String name;
 
         private Optional<Double> percentOff = Optional.empty();
+
+        private Optional<String> lineKey = Optional.empty();
 
         private Optional<Long> durationPeriods = Optional.empty();
 
@@ -270,13 +293,14 @@ public final class UpsertDiscountRequestBody {
             duration(other.getDuration());
             durationPeriods(other.getDurationPeriods());
             kind(other.getKind());
+            lineKey(other.getLineKey());
             name(other.getName());
             percentOff(other.getPercentOff());
             return this;
         }
 
         /**
-         * <p>What the discount reduces: the plan base price, or the whole subscription after any discount on a line.</p>
+         * <p>What the discount reduces: the plan base price, one line, or the whole subscription after any discount on a line.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -324,6 +348,26 @@ public final class UpsertDiscountRequestBody {
         @JsonSetter(value = "percent_off", nulls = Nulls.SKIP)
         public _FinalStage percentOff(Optional<Double> percentOff) {
             this.percentOff = percentOff;
+            return this;
+        }
+
+        /**
+         * <p>For a discount on one line, the line: feature:&lt;feature_id&gt; for the plan's line for that feature, such as seats, addon:&lt;add_on_id&gt; for an add-on's price, one-time charges included, credit:&lt;credit_id&gt;:grant_billed for the plan's grant of a credit billed per credit, or credit:&lt;credit_id&gt;:arrears for that credit's usage billed in arrears past its grant. It follows the subscription through plan changes.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage lineKey(String lineKey) {
+            this.lineKey = Optional.ofNullable(lineKey);
+            return this;
+        }
+
+        /**
+         * <p>For a discount on one line, the line: feature:&lt;feature_id&gt; for the plan's line for that feature, such as seats, addon:&lt;add_on_id&gt; for an add-on's price, one-time charges included, credit:&lt;credit_id&gt;:grant_billed for the plan's grant of a credit billed per credit, or credit:&lt;credit_id&gt;:arrears for that credit's usage billed in arrears past its grant. It follows the subscription through plan changes.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "line_key", nulls = Nulls.SKIP)
+        public _FinalStage lineKey(Optional<String> lineKey) {
+            this.lineKey = lineKey;
             return this;
         }
 
@@ -417,6 +461,7 @@ public final class UpsertDiscountRequestBody {
                     duration,
                     durationPeriods,
                     kind,
+                    lineKey,
                     name,
                     percentOff,
                     additionalProperties);
@@ -431,6 +476,7 @@ public final class UpsertDiscountRequestBody {
                     || key.equalsIgnoreCase("duration")
                     || key.equalsIgnoreCase("duration_periods")
                     || key.equalsIgnoreCase("kind")
+                    || key.equalsIgnoreCase("line_key")
                     || key.equalsIgnoreCase("name")
                     || key.equalsIgnoreCase("percent_off")) {
                 return;

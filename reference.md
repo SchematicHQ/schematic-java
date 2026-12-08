@@ -1626,6 +1626,46 @@ client.billing().createDiscount(
 </dl>
 </details>
 
+<details><summary><code>client.billing.getDiscount(discountId) -> GetDiscountResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.billing().getDiscount("discount_id");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**discountId:** `String` — discount_id
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.billing.updateDiscount(discountId, request) -> UpdateDiscountResponse</code></summary>
 <dl>
 <dd>
@@ -1697,6 +1737,46 @@ client.billing().updateDiscount(
 
 ```java
 client.billing().archiveDiscount("discount_id");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**discountId:** `String` — discount_id
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.billing.getDiscountUsage(discountId) -> GetDiscountUsageResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.billing().getDiscountUsage("discount_id");
 ```
 </dd>
 </dl>
@@ -4008,7 +4088,7 @@ client.billing().updateBillingSettings(
 <dl>
 <dd>
 
-**defaultProviderType:** `Optional<BillingProviderType>` 
+**defaultProviderType:** `Optional<BillingProviderType>` — The provider that bills new plans and contracts when nothing else names one. Stripe needs a Stripe connection that bills, and Schematic needs Schematic Billing on. Send null to use the connected provider.
     
 </dd>
 </dl>
@@ -4017,6 +4097,14 @@ client.billing().updateBillingSettings(
 <dd>
 
 **invoiceReplyToEmail:** `Optional<String>` — Where a payer's reply to an invoice email goes. Schematic sends no invoice email until it is set. Send null to clear it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**schematicBillingEnabled:** `Optional<Boolean>` — Whether Schematic can bill new plans in this environment. Turning it off stops new Schematic-billed plans. Companies Schematic already bills stay on Schematic.
     
 </dd>
 </dl>
@@ -4116,6 +4204,14 @@ client.billing().upsertBillingSubscription(
 <dd>
 
 **cancelAtPeriodEnd:** `Boolean` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cancellationReason:** `Optional<String>` — Why the provider canceled the subscription, such as payment_failed.
     
 </dd>
 </dl>
@@ -4459,6 +4555,46 @@ client.billing().endAppliedDiscount("company_id", "applied_discount_id");
 
 ```java
 client.billing().moveToDefaultPlan("company_id");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**companyId:** `String` — company_id
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.billing.moveStripeToDefaultPlan(companyId) -> MoveStripeToDefaultPlanResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.billing().moveStripeToDefaultPlan("company_id");
 ```
 </dd>
 </dl>
@@ -6507,6 +6643,161 @@ client.credits().countCreditBundles(
 <dd>
 
 **offset:** `Optional<Long>` — Page offset (default 0)
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.credits.listCompanyCreditOverdrafts() -> ListCompanyCreditOverdraftsResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.credits().listCompanyCreditOverdrafts(
+    ListCompanyCreditOverdraftsRequest
+        .builder()
+        .companyId("company_id")
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**companyId:** `String` — The company whose overdraft limits to list.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.credits.saveCompanyCreditOverdraft(request) -> SaveCompanyCreditOverdraftResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.credits().saveCompanyCreditOverdraft(
+    SaveCompanyCreditOverdraftRequestBody
+        .builder()
+        .companyId("company_id")
+        .creditId("credit_id")
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**companyId:** `String` — The company the limit applies to.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**creditId:** `String` — The credit the limit applies to.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**overdraftLimit:** `Optional<Double>` — The most the company's balance may go below zero, in credits. Caps the plan's default and any limit the company sets itself; it never raises them.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.credits.deleteCompanyCreditOverdraft(companyId, creditId)</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.credits().deleteCompanyCreditOverdraft("company_id", "credit_id");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**companyId:** `String` — company_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**creditId:** `String` — credit_id
     
 </dd>
 </dl>
@@ -10290,8 +10581,11 @@ client.companies().listCompanies(
             Arrays.asList(SubscriptionType.FREE)
         )
         .cancelAtPeriodEnd(true)
+        .companyType("company_type")
+        .excludeChildren(true)
         .hasScheduledDowngrade(true)
         .monetizedSubscriptions(true)
+        .parentId("parent_id")
         .planId("plan_id")
         .planVersionId("plan_version_id")
         .planVersionUnpublished(true)
@@ -10329,7 +10623,23 @@ client.companies().listCompanies(
 <dl>
 <dd>
 
+**companyType:** `Optional<String>` — Filter companies by their type label
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **creditTypeIds:** `Optional<String>` — Filter companies by one or more credit type IDs (each ID starts with bcrd_)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**excludeChildren:** `Optional<Boolean>` — If true, leave out companies that have a parent. Ignored when parent_id or ids is set.
     
 </dd>
 </dl>
@@ -10354,6 +10664,14 @@ client.companies().listCompanies(
 <dd>
 
 **monetizedSubscriptions:** `Optional<Boolean>` — Filter companies that have monetized subscriptions
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**parentId:** `Optional<String>` — Filter to the children of this company (starts with comp_)
     
 </dd>
 </dl>
@@ -10788,6 +11106,107 @@ client.companies().getCompanyInferenceUsage(
 </dl>
 </details>
 
+<details><summary><code>client.companies.setCompanyParent(companyId, request) -> SetCompanyParentResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.companies().setCompanyParent(
+    "company_id",
+    SetCompanyParentRequestBody
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**companyId:** `String` — company_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**parentCompanyId:** `Optional<String>` — The ID of the parent company (starts with comp_). Send this or parent_keys.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**parentKeys:** `Optional<Map<String, String>>` — Keys that identify the parent company. Send this or parent_company_id.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.companies.clearCompanyParent(companyId) -> ClearCompanyParentResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.companies().clearCompanyParent("company_id");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**companyId:** `String` — company_id
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.companies.countCompanies() -> CountCompaniesResponse</code></summary>
 <dl>
 <dd>
@@ -10823,8 +11242,11 @@ client.companies().countCompanies(
             Arrays.asList(SubscriptionType.FREE)
         )
         .cancelAtPeriodEnd(true)
+        .companyType("company_type")
+        .excludeChildren(true)
         .hasScheduledDowngrade(true)
         .monetizedSubscriptions(true)
+        .parentId("parent_id")
         .planId("plan_id")
         .planVersionId("plan_version_id")
         .planVersionUnpublished(true)
@@ -10862,7 +11284,23 @@ client.companies().countCompanies(
 <dl>
 <dd>
 
+**companyType:** `Optional<String>` — Filter companies by their type label
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **creditTypeIds:** `Optional<String>` — Filter companies by one or more credit type IDs (each ID starts with bcrd_)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**excludeChildren:** `Optional<Boolean>` — If true, leave out companies that have a parent. Ignored when parent_id or ids is set.
     
 </dd>
 </dl>
@@ -10887,6 +11325,14 @@ client.companies().countCompanies(
 <dd>
 
 **monetizedSubscriptions:** `Optional<Boolean>` — Filter companies that have monetized subscriptions
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**parentId:** `Optional<String>` — Filter to the children of this company (starts with comp_)
     
 </dd>
 </dl>
@@ -16493,7 +16939,8 @@ client.entitlements().listCompanyUserUsage(
     ListCompanyUserUsageRequest
         .builder()
         .companyId("company_id")
-        .metric(UserUsageMetric.CREDITS)
+        .metric(UserUsageMetric.COST)
+        .currency(Currency.AED)
         .endTime(OffsetDateTime.parse("2024-01-15T09:30:00Z"))
         .featureId("feature_id")
         .limit(1000000L)
@@ -16516,6 +16963,14 @@ client.entitlements().listCompanyUserUsage(
 <dd>
 
 **companyId:** `String` — Company to break usage down for
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**currency:** `Optional<Currency>` — Currency to report cost in when metric is cost; defaults to the currency most of the company's priced model calls are in
     
 </dd>
 </dl>
@@ -16592,7 +17047,8 @@ client.entitlements().countCompanyUserUsage(
     CountCompanyUserUsageRequest
         .builder()
         .companyId("company_id")
-        .metric(UserUsageMetric.CREDITS)
+        .metric(UserUsageMetric.COST)
+        .currency(Currency.AED)
         .endTime(OffsetDateTime.parse("2024-01-15T09:30:00Z"))
         .featureId("feature_id")
         .limit(1000000L)
@@ -16615,6 +17071,14 @@ client.entitlements().countCompanyUserUsage(
 <dd>
 
 **companyId:** `String` — Company to break usage down for
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**currency:** `Optional<Currency>` — Currency to report cost in when metric is cost; defaults to the currency most of the company's priced model calls are in
     
 </dd>
 </dl>
@@ -18268,6 +18732,63 @@ client.plans().getPlanVersionDiff(
 </dl>
 </details>
 
+<details><summary><code>client.plans.previewNativePublish(planVersionId, request) -> PreviewNativePublishResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.plans().previewNativePublish(
+    "plan_version_id",
+    PublishPlanVersionRequestBody
+        .builder()
+        .migrationStrategy(PlanVersionMigrationStrategy.END_OF_BILLING_PERIOD)
+        .excludedCompanyIds(
+            Arrays.asList("excluded_company_ids")
+        )
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**planVersionId:** `String` — plan_version_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `PublishPlanVersionRequestBody` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.plans.publishPlanVersion(planVersionId, request) -> PublishPlanVersionResponse</code></summary>
 <dl>
 <dd>
@@ -19547,6 +20068,14 @@ client.dataexports().createDataExport(
 <dd>
 
 **metadata:** `Optional<DataExportMetadata>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**notificationEmailRecipientEmailAddresses:** `Optional<List<String>>` — Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API
     
 </dd>
 </dl>
@@ -22601,6 +23130,50 @@ client.integrationsapi().loadSampleDataSet();
 </dl>
 </details>
 
+<details><summary><code>client.integrationsapi.setStripePaymentsOnly(request) -> SetStripePaymentsOnlyResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.integrationsapi().setStripePaymentsOnly(
+    SetStripePaymentsOnlyRequestBody
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**paymentsOnly:** `Optional<Boolean>` — True to have Stripe only collect payments on the invoices Schematic issues. False to have Stripe bill as well.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.integrationsapi.getStripeSandboxClaimLink() -> GetStripeSandboxClaimLinkResponse</code></summary>
 <dl>
 <dd>
@@ -22935,6 +23508,154 @@ client.integrationsapi().uninstallIntegration("integration_id");
 ```java
 client.integrationsapi().getZuoraCalloutSigningSecret();
 ```
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.integrationsapi.listZuoraCreditBundleMappings() -> ListZuoraCreditBundleMappingsResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.integrationsapi().listZuoraCreditBundleMappings(
+    ListZuoraCreditBundleMappingsRequest
+        .builder()
+        .limit(1000000L)
+        .offset(1000000L)
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**limit:** `Optional<Long>` — Page limit (default 100)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**offset:** `Optional<Long>` — Page offset (default 0)
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.integrationsapi.upsertZuoraCreditBundleMapping(request) -> UpsertZuoraCreditBundleMappingResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.integrationsapi().upsertZuoraCreditBundleMapping(
+    UpsertZuoraCreditBundleMappingRequestBody
+        .builder()
+        .creditBundleId("credit_bundle_id")
+        .ratePlanId("rate_plan_id")
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**creditBundleId:** `String` — The credit bundle a payment for the rate plan grants
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ratePlanId:** `String` — ID of the Zuora product rate plan the credit pack is sold as
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.integrationsapi.deleteZuoraCreditBundleMapping(mappingId) -> DeleteZuoraCreditBundleMappingResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.integrationsapi().deleteZuoraCreditBundleMapping("mapping_id");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**mappingId:** `String` — mapping_id
+    
 </dd>
 </dl>
 </dd>

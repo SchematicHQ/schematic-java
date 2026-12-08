@@ -8,9 +8,13 @@ import com.schematic.api.core.RequestOptions;
 import com.schematic.api.resources.integrationsapi.requests.ClaimStripeSandboxKeysRequestBody;
 import com.schematic.api.resources.integrationsapi.requests.InstallStripeSandboxRequestBody;
 import com.schematic.api.resources.integrationsapi.requests.ListIntegrationsRequest;
+import com.schematic.api.resources.integrationsapi.requests.ListZuoraCreditBundleMappingsRequest;
+import com.schematic.api.resources.integrationsapi.requests.SetStripePaymentsOnlyRequestBody;
 import com.schematic.api.resources.integrationsapi.requests.StartDataImportRequestBody;
+import com.schematic.api.resources.integrationsapi.requests.UpsertZuoraCreditBundleMappingRequestBody;
 import com.schematic.api.resources.integrationsapi.types.AssumeStripeInstalledResponse;
 import com.schematic.api.resources.integrationsapi.types.ClaimStripeSandboxKeysResponse;
+import com.schematic.api.resources.integrationsapi.types.DeleteZuoraCreditBundleMappingResponse;
 import com.schematic.api.resources.integrationsapi.types.GetIntegrationWebhookUrlResponse;
 import com.schematic.api.resources.integrationsapi.types.GetStripeSandboxClaimLinkResponse;
 import com.schematic.api.resources.integrationsapi.types.GetStripeSandboxKeysResponse;
@@ -22,10 +26,13 @@ import com.schematic.api.resources.integrationsapi.types.InstallStripeClaimableS
 import com.schematic.api.resources.integrationsapi.types.InstallStripeResponse;
 import com.schematic.api.resources.integrationsapi.types.ListIntegrationsResponse;
 import com.schematic.api.resources.integrationsapi.types.ListStripeSandboxCountriesResponse;
+import com.schematic.api.resources.integrationsapi.types.ListZuoraCreditBundleMappingsResponse;
 import com.schematic.api.resources.integrationsapi.types.LoadSampleDataSetResponse;
 import com.schematic.api.resources.integrationsapi.types.RunIntegrationResponse;
+import com.schematic.api.resources.integrationsapi.types.SetStripePaymentsOnlyResponse;
 import com.schematic.api.resources.integrationsapi.types.StartDataImportResponse;
 import com.schematic.api.resources.integrationsapi.types.UninstallIntegrationResponse;
+import com.schematic.api.resources.integrationsapi.types.UpsertZuoraCreditBundleMappingResponse;
 import com.schematic.api.types.InstallIntegrationRequestBody;
 
 public class IntegrationsapiClient {
@@ -100,6 +107,23 @@ public class IntegrationsapiClient {
 
     public LoadSampleDataSetResponse loadSampleDataSet(RequestOptions requestOptions) {
         return this.rawClient.loadSampleDataSet(requestOptions).body();
+    }
+
+    public SetStripePaymentsOnlyResponse setStripePaymentsOnly() {
+        return this.rawClient.setStripePaymentsOnly().body();
+    }
+
+    public SetStripePaymentsOnlyResponse setStripePaymentsOnly(RequestOptions requestOptions) {
+        return this.rawClient.setStripePaymentsOnly(requestOptions).body();
+    }
+
+    public SetStripePaymentsOnlyResponse setStripePaymentsOnly(SetStripePaymentsOnlyRequestBody request) {
+        return this.rawClient.setStripePaymentsOnly(request).body();
+    }
+
+    public SetStripePaymentsOnlyResponse setStripePaymentsOnly(
+            SetStripePaymentsOnlyRequestBody request, RequestOptions requestOptions) {
+        return this.rawClient.setStripePaymentsOnly(request, requestOptions).body();
     }
 
     public GetStripeSandboxClaimLinkResponse getStripeSandboxClaimLink() {
@@ -180,6 +204,49 @@ public class IntegrationsapiClient {
 
     public GetZuoraCalloutSigningSecretResponse getZuoraCalloutSigningSecret(RequestOptions requestOptions) {
         return this.rawClient.getZuoraCalloutSigningSecret(requestOptions).body();
+    }
+
+    public ListZuoraCreditBundleMappingsResponse listZuoraCreditBundleMappings() {
+        return this.rawClient.listZuoraCreditBundleMappings().body();
+    }
+
+    public ListZuoraCreditBundleMappingsResponse listZuoraCreditBundleMappings(RequestOptions requestOptions) {
+        return this.rawClient.listZuoraCreditBundleMappings(requestOptions).body();
+    }
+
+    public ListZuoraCreditBundleMappingsResponse listZuoraCreditBundleMappings(
+            ListZuoraCreditBundleMappingsRequest request) {
+        return this.rawClient.listZuoraCreditBundleMappings(request).body();
+    }
+
+    public ListZuoraCreditBundleMappingsResponse listZuoraCreditBundleMappings(
+            ListZuoraCreditBundleMappingsRequest request, RequestOptions requestOptions) {
+        return this.rawClient
+                .listZuoraCreditBundleMappings(request, requestOptions)
+                .body();
+    }
+
+    public UpsertZuoraCreditBundleMappingResponse upsertZuoraCreditBundleMapping(
+            UpsertZuoraCreditBundleMappingRequestBody request) {
+        return this.rawClient.upsertZuoraCreditBundleMapping(request).body();
+    }
+
+    public UpsertZuoraCreditBundleMappingResponse upsertZuoraCreditBundleMapping(
+            UpsertZuoraCreditBundleMappingRequestBody request, RequestOptions requestOptions) {
+        return this.rawClient
+                .upsertZuoraCreditBundleMapping(request, requestOptions)
+                .body();
+    }
+
+    public DeleteZuoraCreditBundleMappingResponse deleteZuoraCreditBundleMapping(String mappingId) {
+        return this.rawClient.deleteZuoraCreditBundleMapping(mappingId).body();
+    }
+
+    public DeleteZuoraCreditBundleMappingResponse deleteZuoraCreditBundleMapping(
+            String mappingId, RequestOptions requestOptions) {
+        return this.rawClient
+                .deleteZuoraCreditBundleMapping(mappingId, requestOptions)
+                .body();
     }
 
     public GetZuoraConnectionHealthResponse getZuoraConnectionHealth() {

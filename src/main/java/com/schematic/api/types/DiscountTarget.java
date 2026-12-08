@@ -11,6 +11,8 @@ public final class DiscountTarget {
 
     public static final DiscountTarget SUBSCRIPTION = new DiscountTarget(Value.SUBSCRIPTION, "subscription");
 
+    public static final DiscountTarget LINE = new DiscountTarget(Value.LINE, "line");
+
     private final Value value;
 
     private final String string;
@@ -47,6 +49,8 @@ public final class DiscountTarget {
                 return visitor.visitBase();
             case SUBSCRIPTION:
                 return visitor.visitSubscription();
+            case LINE:
+                return visitor.visitLine();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -60,6 +64,8 @@ public final class DiscountTarget {
                 return BASE;
             case "subscription":
                 return SUBSCRIPTION;
+            case "line":
+                return LINE;
             default:
                 return new DiscountTarget(Value.UNKNOWN, value);
         }
@@ -68,6 +74,8 @@ public final class DiscountTarget {
     public enum Value {
         BASE,
 
+        LINE,
+
         SUBSCRIPTION,
 
         UNKNOWN
@@ -75,6 +83,8 @@ public final class DiscountTarget {
 
     public interface Visitor<T> {
         T visitBase();
+
+        T visitLine();
 
         T visitSubscription();
 

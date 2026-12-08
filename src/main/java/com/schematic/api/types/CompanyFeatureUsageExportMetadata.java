@@ -37,8 +37,6 @@ public final class CompanyFeatureUsageExportMetadata {
 
     private final Optional<Boolean> monetizedSubscriptions;
 
-    private final Optional<List<String>> notificationEmailRecipientEmailAddresses;
-
     private final Optional<String> planId;
 
     private final Optional<List<String>> planIds;
@@ -80,7 +78,6 @@ public final class CompanyFeatureUsageExportMetadata {
             Optional<List<String>> featureIds,
             Optional<Boolean> hasScheduledDowngrade,
             Optional<Boolean> monetizedSubscriptions,
-            Optional<List<String>> notificationEmailRecipientEmailAddresses,
             Optional<String> planId,
             Optional<List<String>> planIds,
             Optional<String> planVersionId,
@@ -105,7 +102,6 @@ public final class CompanyFeatureUsageExportMetadata {
         this.featureIds = featureIds;
         this.hasScheduledDowngrade = hasScheduledDowngrade;
         this.monetizedSubscriptions = monetizedSubscriptions;
-        this.notificationEmailRecipientEmailAddresses = notificationEmailRecipientEmailAddresses;
         this.planId = planId;
         this.planIds = planIds;
         this.planVersionId = planVersionId;
@@ -186,14 +182,6 @@ public final class CompanyFeatureUsageExportMetadata {
     @JsonProperty("monetized_subscriptions")
     public Optional<Boolean> getMonetizedSubscriptions() {
         return monetizedSubscriptions;
-    }
-
-    /**
-     * @return Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API
-     */
-    @JsonProperty("notification_email_recipient_email_addresses")
-    public Optional<List<String>> getNotificationEmailRecipientEmailAddresses() {
-        return notificationEmailRecipientEmailAddresses;
     }
 
     /**
@@ -336,7 +324,6 @@ public final class CompanyFeatureUsageExportMetadata {
                 && featureIds.equals(other.featureIds)
                 && hasScheduledDowngrade.equals(other.hasScheduledDowngrade)
                 && monetizedSubscriptions.equals(other.monetizedSubscriptions)
-                && notificationEmailRecipientEmailAddresses.equals(other.notificationEmailRecipientEmailAddresses)
                 && planId.equals(other.planId)
                 && planIds.equals(other.planIds)
                 && planVersionId.equals(other.planVersionId)
@@ -365,7 +352,6 @@ public final class CompanyFeatureUsageExportMetadata {
                 this.featureIds,
                 this.hasScheduledDowngrade,
                 this.monetizedSubscriptions,
-                this.notificationEmailRecipientEmailAddresses,
                 this.planId,
                 this.planIds,
                 this.planVersionId,
@@ -410,8 +396,6 @@ public final class CompanyFeatureUsageExportMetadata {
 
         private Optional<Boolean> monetizedSubscriptions = Optional.empty();
 
-        private Optional<List<String>> notificationEmailRecipientEmailAddresses = Optional.empty();
-
         private Optional<String> planId = Optional.empty();
 
         private Optional<List<String>> planIds = Optional.empty();
@@ -455,7 +439,6 @@ public final class CompanyFeatureUsageExportMetadata {
             featureIds(other.getFeatureIds());
             hasScheduledDowngrade(other.getHasScheduledDowngrade());
             monetizedSubscriptions(other.getMonetizedSubscriptions());
-            notificationEmailRecipientEmailAddresses(other.getNotificationEmailRecipientEmailAddresses());
             planId(other.getPlanId());
             planIds(other.getPlanIds());
             planVersionId(other.getPlanVersionId());
@@ -583,22 +566,6 @@ public final class CompanyFeatureUsageExportMetadata {
 
         public Builder monetizedSubscriptions(Boolean monetizedSubscriptions) {
             this.monetizedSubscriptions = Optional.ofNullable(monetizedSubscriptions);
-            return this;
-        }
-
-        /**
-         * <p>Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API</p>
-         */
-        @JsonSetter(value = "notification_email_recipient_email_addresses", nulls = Nulls.SKIP)
-        public Builder notificationEmailRecipientEmailAddresses(
-                Optional<List<String>> notificationEmailRecipientEmailAddresses) {
-            this.notificationEmailRecipientEmailAddresses = notificationEmailRecipientEmailAddresses;
-            return this;
-        }
-
-        public Builder notificationEmailRecipientEmailAddresses(List<String> notificationEmailRecipientEmailAddresses) {
-            this.notificationEmailRecipientEmailAddresses =
-                    Optional.ofNullable(notificationEmailRecipientEmailAddresses);
             return this;
         }
 
@@ -824,7 +791,6 @@ public final class CompanyFeatureUsageExportMetadata {
                     featureIds,
                     hasScheduledDowngrade,
                     monetizedSubscriptions,
-                    notificationEmailRecipientEmailAddresses,
                     planId,
                     planIds,
                     planVersionId,
@@ -853,7 +819,6 @@ public final class CompanyFeatureUsageExportMetadata {
                     || key.equalsIgnoreCase("feature_ids")
                     || key.equalsIgnoreCase("has_scheduled_downgrade")
                     || key.equalsIgnoreCase("monetized_subscriptions")
-                    || key.equalsIgnoreCase("notification_email_recipient_email_addresses")
                     || key.equalsIgnoreCase("plan_id")
                     || key.equalsIgnoreCase("plan_ids")
                     || key.equalsIgnoreCase("plan_version_id")

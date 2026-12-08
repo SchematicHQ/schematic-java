@@ -50,6 +50,10 @@ public final class PlanCreditGrantView {
 
     private final Optional<Double> billingCreditOverdraftLimit;
 
+    private final Optional<Double> billingCreditOverdraftMaxLimit;
+
+    private final boolean billingCreditOverdraftUserControlled;
+
     private final boolean billingCreditPostpaidEnabled;
 
     private final Optional<Long> billingCreditPostpaidRatePerUnit;
@@ -127,6 +131,8 @@ public final class PlanCreditGrantView {
             Optional<Long> billingCreditAutoTopupThresholdPercent,
             boolean billingCreditCanBuyBundles,
             Optional<Double> billingCreditOverdraftLimit,
+            Optional<Double> billingCreditOverdraftMaxLimit,
+            boolean billingCreditOverdraftUserControlled,
             boolean billingCreditPostpaidEnabled,
             Optional<Long> billingCreditPostpaidRatePerUnit,
             Optional<String> billingCreditPostpaidRatePerUnitDecimal,
@@ -172,6 +178,8 @@ public final class PlanCreditGrantView {
         this.billingCreditAutoTopupThresholdPercent = billingCreditAutoTopupThresholdPercent;
         this.billingCreditCanBuyBundles = billingCreditCanBuyBundles;
         this.billingCreditOverdraftLimit = billingCreditOverdraftLimit;
+        this.billingCreditOverdraftMaxLimit = billingCreditOverdraftMaxLimit;
+        this.billingCreditOverdraftUserControlled = billingCreditOverdraftUserControlled;
         this.billingCreditPostpaidEnabled = billingCreditPostpaidEnabled;
         this.billingCreditPostpaidRatePerUnit = billingCreditPostpaidRatePerUnit;
         this.billingCreditPostpaidRatePerUnitDecimal = billingCreditPostpaidRatePerUnitDecimal;
@@ -273,6 +281,16 @@ public final class PlanCreditGrantView {
     @JsonProperty("billing_credit_overdraft_limit")
     public Optional<Double> getBillingCreditOverdraftLimit() {
         return billingCreditOverdraftLimit;
+    }
+
+    @JsonProperty("billing_credit_overdraft_max_limit")
+    public Optional<Double> getBillingCreditOverdraftMaxLimit() {
+        return billingCreditOverdraftMaxLimit;
+    }
+
+    @JsonProperty("billing_credit_overdraft_user_controlled")
+    public boolean getBillingCreditOverdraftUserControlled() {
+        return billingCreditOverdraftUserControlled;
     }
 
     @JsonProperty("billing_credit_postpaid_enabled")
@@ -466,6 +484,8 @@ public final class PlanCreditGrantView {
                 && billingCreditAutoTopupThresholdPercent.equals(other.billingCreditAutoTopupThresholdPercent)
                 && billingCreditCanBuyBundles == other.billingCreditCanBuyBundles
                 && billingCreditOverdraftLimit.equals(other.billingCreditOverdraftLimit)
+                && billingCreditOverdraftMaxLimit.equals(other.billingCreditOverdraftMaxLimit)
+                && billingCreditOverdraftUserControlled == other.billingCreditOverdraftUserControlled
                 && billingCreditPostpaidEnabled == other.billingCreditPostpaidEnabled
                 && billingCreditPostpaidRatePerUnit.equals(other.billingCreditPostpaidRatePerUnit)
                 && billingCreditPostpaidRatePerUnitDecimal.equals(other.billingCreditPostpaidRatePerUnitDecimal)
@@ -515,6 +535,8 @@ public final class PlanCreditGrantView {
                 this.billingCreditAutoTopupThresholdPercent,
                 this.billingCreditCanBuyBundles,
                 this.billingCreditOverdraftLimit,
+                this.billingCreditOverdraftMaxLimit,
+                this.billingCreditOverdraftUserControlled,
                 this.billingCreditPostpaidEnabled,
                 this.billingCreditPostpaidRatePerUnit,
                 this.billingCreditPostpaidRatePerUnitDecimal,
@@ -567,7 +589,12 @@ public final class PlanCreditGrantView {
     }
 
     public interface BillingCreditCanBuyBundlesStage {
-        BillingCreditPostpaidEnabledStage billingCreditCanBuyBundles(boolean billingCreditCanBuyBundles);
+        BillingCreditOverdraftUserControlledStage billingCreditCanBuyBundles(boolean billingCreditCanBuyBundles);
+    }
+
+    public interface BillingCreditOverdraftUserControlledStage {
+        BillingCreditPostpaidEnabledStage billingCreditOverdraftUserControlled(
+                boolean billingCreditOverdraftUserControlled);
     }
 
     public interface BillingCreditPostpaidEnabledStage {
@@ -687,6 +714,10 @@ public final class PlanCreditGrantView {
 
         _FinalStage billingCreditOverdraftLimit(Double billingCreditOverdraftLimit);
 
+        _FinalStage billingCreditOverdraftMaxLimit(Optional<Double> billingCreditOverdraftMaxLimit);
+
+        _FinalStage billingCreditOverdraftMaxLimit(Double billingCreditOverdraftMaxLimit);
+
         _FinalStage billingCreditPostpaidRatePerUnit(Optional<Long> billingCreditPostpaidRatePerUnit);
 
         _FinalStage billingCreditPostpaidRatePerUnit(Long billingCreditPostpaidRatePerUnit);
@@ -766,6 +797,7 @@ public final class PlanCreditGrantView {
             implements BillingCreditAutoTopupEnabledStage,
                     BillingCreditAutoTopupSelfServiceStage,
                     BillingCreditCanBuyBundlesStage,
+                    BillingCreditOverdraftUserControlledStage,
                     BillingCreditPostpaidEnabledStage,
                     BillingModeStage,
                     CompanyCreditAmountStage,
@@ -786,6 +818,8 @@ public final class PlanCreditGrantView {
         private boolean billingCreditAutoTopupSelfService;
 
         private boolean billingCreditCanBuyBundles;
+
+        private boolean billingCreditOverdraftUserControlled;
 
         private boolean billingCreditPostpaidEnabled;
 
@@ -847,6 +881,8 @@ public final class PlanCreditGrantView {
 
         private Optional<Long> billingCreditPostpaidRatePerUnit = Optional.empty();
 
+        private Optional<Double> billingCreditOverdraftMaxLimit = Optional.empty();
+
         private Optional<Double> billingCreditOverdraftLimit = Optional.empty();
 
         private Optional<Long> billingCreditAutoTopupThresholdPercent = Optional.empty();
@@ -889,6 +925,8 @@ public final class PlanCreditGrantView {
             billingCreditAutoTopupThresholdPercent(other.getBillingCreditAutoTopupThresholdPercent());
             billingCreditCanBuyBundles(other.getBillingCreditCanBuyBundles());
             billingCreditOverdraftLimit(other.getBillingCreditOverdraftLimit());
+            billingCreditOverdraftMaxLimit(other.getBillingCreditOverdraftMaxLimit());
+            billingCreditOverdraftUserControlled(other.getBillingCreditOverdraftUserControlled());
             billingCreditPostpaidEnabled(other.getBillingCreditPostpaidEnabled());
             billingCreditPostpaidRatePerUnit(other.getBillingCreditPostpaidRatePerUnit());
             billingCreditPostpaidRatePerUnitDecimal(other.getBillingCreditPostpaidRatePerUnitDecimal());
@@ -940,8 +978,17 @@ public final class PlanCreditGrantView {
 
         @java.lang.Override
         @JsonSetter("billing_credit_can_buy_bundles")
-        public BillingCreditPostpaidEnabledStage billingCreditCanBuyBundles(boolean billingCreditCanBuyBundles) {
+        public BillingCreditOverdraftUserControlledStage billingCreditCanBuyBundles(
+                boolean billingCreditCanBuyBundles) {
             this.billingCreditCanBuyBundles = billingCreditCanBuyBundles;
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter("billing_credit_overdraft_user_controlled")
+        public BillingCreditPostpaidEnabledStage billingCreditOverdraftUserControlled(
+                boolean billingCreditOverdraftUserControlled) {
+            this.billingCreditOverdraftUserControlled = billingCreditOverdraftUserControlled;
             return this;
         }
 
@@ -1282,6 +1329,19 @@ public final class PlanCreditGrantView {
         }
 
         @java.lang.Override
+        public _FinalStage billingCreditOverdraftMaxLimit(Double billingCreditOverdraftMaxLimit) {
+            this.billingCreditOverdraftMaxLimit = Optional.ofNullable(billingCreditOverdraftMaxLimit);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "billing_credit_overdraft_max_limit", nulls = Nulls.SKIP)
+        public _FinalStage billingCreditOverdraftMaxLimit(Optional<Double> billingCreditOverdraftMaxLimit) {
+            this.billingCreditOverdraftMaxLimit = billingCreditOverdraftMaxLimit;
+            return this;
+        }
+
+        @java.lang.Override
         public _FinalStage billingCreditOverdraftLimit(Double billingCreditOverdraftLimit) {
             this.billingCreditOverdraftLimit = Optional.ofNullable(billingCreditOverdraftLimit);
             return this;
@@ -1447,6 +1507,8 @@ public final class PlanCreditGrantView {
                     billingCreditAutoTopupThresholdPercent,
                     billingCreditCanBuyBundles,
                     billingCreditOverdraftLimit,
+                    billingCreditOverdraftMaxLimit,
+                    billingCreditOverdraftUserControlled,
                     billingCreditPostpaidEnabled,
                     billingCreditPostpaidRatePerUnit,
                     billingCreditPostpaidRatePerUnitDecimal,
@@ -1496,6 +1558,8 @@ public final class PlanCreditGrantView {
                     || key.equalsIgnoreCase("billing_credit_auto_topup_threshold_percent")
                     || key.equalsIgnoreCase("billing_credit_can_buy_bundles")
                     || key.equalsIgnoreCase("billing_credit_overdraft_limit")
+                    || key.equalsIgnoreCase("billing_credit_overdraft_max_limit")
+                    || key.equalsIgnoreCase("billing_credit_overdraft_user_controlled")
                     || key.equalsIgnoreCase("billing_credit_postpaid_enabled")
                     || key.equalsIgnoreCase("billing_credit_postpaid_rate_per_unit")
                     || key.equalsIgnoreCase("billing_credit_postpaid_rate_per_unit_decimal")

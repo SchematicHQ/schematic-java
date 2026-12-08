@@ -24,6 +24,8 @@ import org.jetbrains.annotations.NotNull;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = CompanyUserUsageResponseData.Builder.class)
 public final class CompanyUserUsageResponseData {
+    private final Optional<Currency> currency;
+
     private final OffsetDateTime endTime;
 
     private final List<CompanyUserUsageRowResponseData> rows;
@@ -39,6 +41,7 @@ public final class CompanyUserUsageResponseData {
     private final Map<String, Object> additionalProperties;
 
     private CompanyUserUsageResponseData(
+            Optional<Currency> currency,
             OffsetDateTime endTime,
             List<CompanyUserUsageRowResponseData> rows,
             OffsetDateTime startTime,
@@ -46,6 +49,7 @@ public final class CompanyUserUsageResponseData {
             double total,
             Optional<CompanyUserUsageRowResponseData> unattributed,
             Map<String, Object> additionalProperties) {
+        this.currency = currency;
         this.endTime = endTime;
         this.rows = rows;
         this.startTime = startTime;
@@ -53,6 +57,14 @@ public final class CompanyUserUsageResponseData {
         this.total = total;
         this.unattributed = unattributed;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return The currency every value is in when metric is cost; null for the other metrics, and when the company has no priced model calls in the window
+     */
+    @JsonProperty("currency")
+    public Optional<Currency> getCurrency() {
+        return currency;
     }
 
     /**
@@ -115,7 +127,8 @@ public final class CompanyUserUsageResponseData {
     }
 
     private boolean equalTo(CompanyUserUsageResponseData other) {
-        return endTime.equals(other.endTime)
+        return currency.equals(other.currency)
+                && endTime.equals(other.endTime)
                 && rows.equals(other.rows)
                 && startTime.equals(other.startTime)
                 && topUserShare == other.topUserShare
@@ -125,7 +138,14 @@ public final class CompanyUserUsageResponseData {
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.endTime, this.rows, this.startTime, this.topUserShare, this.total, this.unattributed);
+        return Objects.hash(
+                this.currency,
+                this.endTime,
+                this.rows,
+                this.startTime,
+                this.topUserShare,
+                this.total,
+                this.unattributed);
     }
 
     @java.lang.Override
@@ -175,6 +195,13 @@ public final class CompanyUserUsageResponseData {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
+         * <p>The currency every value is in when metric is cost; null for the other metrics, and when the company has no priced model calls in the window</p>
+         */
+        _FinalStage currency(Optional<Currency> currency);
+
+        _FinalStage currency(Currency currency);
+
+        /**
          * <p>This page of per-user consumption within the window, heaviest first</p>
          */
         _FinalStage rows(List<CompanyUserUsageRowResponseData> rows);
@@ -206,12 +233,15 @@ public final class CompanyUserUsageResponseData {
 
         private List<CompanyUserUsageRowResponseData> rows = new ArrayList<>();
 
+        private Optional<Currency> currency = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
         @java.lang.Override
         public Builder from(CompanyUserUsageResponseData other) {
+            currency(other.getCurrency());
             endTime(other.getEndTime());
             rows(other.getRows());
             startTime(other.getStartTime());
@@ -320,15 +350,36 @@ public final class CompanyUserUsageResponseData {
             return this;
         }
 
+        /**
+         * <p>The currency every value is in when metric is cost; null for the other metrics, and when the company has no priced model calls in the window</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage currency(Currency currency) {
+            this.currency = Optional.ofNullable(currency);
+            return this;
+        }
+
+        /**
+         * <p>The currency every value is in when metric is cost; null for the other metrics, and when the company has no priced model calls in the window</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "currency", nulls = Nulls.SKIP)
+        public _FinalStage currency(Optional<Currency> currency) {
+            this.currency = currency;
+            return this;
+        }
+
         @java.lang.Override
         public CompanyUserUsageResponseData build() {
             return new CompanyUserUsageResponseData(
-                    endTime, rows, startTime, topUserShare, total, unattributed, additionalProperties);
+                    currency, endTime, rows, startTime, topUserShare, total, unattributed, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("end_time")
+            if (key.equalsIgnoreCase("currency")
+                    || key.equalsIgnoreCase("end_time")
                     || key.equalsIgnoreCase("rows")
                     || key.equalsIgnoreCase("start_time")
                     || key.equalsIgnoreCase("top_user_share")

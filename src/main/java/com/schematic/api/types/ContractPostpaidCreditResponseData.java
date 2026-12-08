@@ -83,7 +83,7 @@ public final class ContractPostpaidCreditResponseData {
     }
 
     /**
-     * @return The plan grant's cap on credits drawn past zero. Null for no cap.
+     * @return The most this credit may run past zero for the company: the plan grant's limit, the company's own limit within the plan's maximum, or a lower cap set for the company. Null for no limit.
      */
     @JsonProperty("grant_cap")
     public Optional<Double> getGrantCap() {
@@ -181,7 +181,7 @@ public final class ContractPostpaidCreditResponseData {
         _FinalStage currency(Currency currency);
 
         /**
-         * <p>The plan grant's cap on credits drawn past zero. Null for no cap.</p>
+         * <p>The most this credit may run past zero for the company: the plan grant's limit, the company's own limit within the plan's maximum, or a lower cap set for the company. Null for no limit.</p>
          */
         _FinalStage grantCap(Optional<Double> grantCap);
 
@@ -304,7 +304,7 @@ public final class ContractPostpaidCreditResponseData {
         }
 
         /**
-         * <p>The plan grant's cap on credits drawn past zero. Null for no cap.</p>
+         * <p>The most this credit may run past zero for the company: the plan grant's limit, the company's own limit within the plan's maximum, or a lower cap set for the company. Null for no limit.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -314,7 +314,7 @@ public final class ContractPostpaidCreditResponseData {
         }
 
         /**
-         * <p>The plan grant's cap on credits drawn past zero. Null for no cap.</p>
+         * <p>The most this credit may run past zero for the company: the plan grant's limit, the company's own limit within the plan's maximum, or a lower cap set for the company. Null for no limit.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "grant_cap", nulls = Nulls.SKIP)

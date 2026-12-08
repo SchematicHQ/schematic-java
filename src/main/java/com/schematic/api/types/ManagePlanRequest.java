@@ -60,6 +60,8 @@ public final class ManagePlanRequest {
 
     private final Optional<Long> daysUntilDue;
 
+    private final Optional<List<SetDiscount>> discounts;
+
     private final Optional<Boolean> paidOutsideStripe;
 
     private final List<UpdatePayInAdvanceRequestBody> payInAdvanceEntitlements;
@@ -97,6 +99,7 @@ public final class ManagePlanRequest {
             Optional<Currency> currency,
             List<CheckoutFieldValue> customFieldValues,
             Optional<Long> daysUntilDue,
+            Optional<List<SetDiscount>> discounts,
             Optional<Boolean> paidOutsideStripe,
             List<UpdatePayInAdvanceRequestBody> payInAdvanceEntitlements,
             Optional<String> paymentMethodExternalId,
@@ -124,6 +127,7 @@ public final class ManagePlanRequest {
         this.currency = currency;
         this.customFieldValues = customFieldValues;
         this.daysUntilDue = daysUntilDue;
+        this.discounts = discounts;
         this.paidOutsideStripe = paidOutsideStripe;
         this.payInAdvanceEntitlements = payInAdvanceEntitlements;
         this.paymentMethodExternalId = paymentMethodExternalId;
@@ -256,6 +260,14 @@ public final class ManagePlanRequest {
     }
 
     /**
+     * @return For a company Schematic bills, the whole set of discounts the subscription carries from the next period: discounts left out end then and new ones start then. Leave empty to keep its discounts as they are.
+     */
+    @JsonProperty("discounts")
+    public Optional<List<SetDiscount>> getDiscounts() {
+        return discounts;
+    }
+
+    /**
      * @return If true, the first invoice is recorded in Stripe as paid outside Stripe and the company gets the plan straight away. Requires collection_method to be send_invoice, and the invoice is not emailed. Defaults to false.
      */
     @JsonProperty("paid_outside_stripe")
@@ -337,6 +349,7 @@ public final class ManagePlanRequest {
                 && currency.equals(other.currency)
                 && customFieldValues.equals(other.customFieldValues)
                 && daysUntilDue.equals(other.daysUntilDue)
+                && discounts.equals(other.discounts)
                 && paidOutsideStripe.equals(other.paidOutsideStripe)
                 && payInAdvanceEntitlements.equals(other.payInAdvanceEntitlements)
                 && paymentMethodExternalId.equals(other.paymentMethodExternalId)
@@ -368,6 +381,7 @@ public final class ManagePlanRequest {
                 this.currency,
                 this.customFieldValues,
                 this.daysUntilDue,
+                this.discounts,
                 this.paidOutsideStripe,
                 this.payInAdvanceEntitlements,
                 this.paymentMethodExternalId,
@@ -505,6 +519,13 @@ public final class ManagePlanRequest {
         _FinalStage daysUntilDue(Long daysUntilDue);
 
         /**
+         * <p>For a company Schematic bills, the whole set of discounts the subscription carries from the next period: discounts left out end then and new ones start then. Leave empty to keep its discounts as they are.</p>
+         */
+        _FinalStage discounts(Optional<List<SetDiscount>> discounts);
+
+        _FinalStage discounts(List<SetDiscount> discounts);
+
+        /**
          * <p>If true, the first invoice is recorded in Stripe as paid outside Stripe and the company gets the plan straight away. Requires collection_method to be send_invoice, and the invoice is not emailed. Defaults to false.</p>
          */
         _FinalStage paidOutsideStripe(Optional<Boolean> paidOutsideStripe);
@@ -571,6 +592,8 @@ public final class ManagePlanRequest {
 
         private Optional<Boolean> paidOutsideStripe = Optional.empty();
 
+        private Optional<List<SetDiscount>> discounts = Optional.empty();
+
         private Optional<Long> daysUntilDue = Optional.empty();
 
         private List<CheckoutFieldValue> customFieldValues = new ArrayList<>();
@@ -629,6 +652,7 @@ public final class ManagePlanRequest {
             currency(other.getCurrency());
             customFieldValues(other.getCustomFieldValues());
             daysUntilDue(other.getDaysUntilDue());
+            discounts(other.getDiscounts());
             paidOutsideStripe(other.getPaidOutsideStripe());
             payInAdvanceEntitlements(other.getPayInAdvanceEntitlements());
             paymentMethodExternalId(other.getPaymentMethodExternalId());
@@ -788,6 +812,26 @@ public final class ManagePlanRequest {
         @JsonSetter(value = "paid_outside_stripe", nulls = Nulls.SKIP)
         public _FinalStage paidOutsideStripe(Optional<Boolean> paidOutsideStripe) {
             this.paidOutsideStripe = paidOutsideStripe;
+            return this;
+        }
+
+        /**
+         * <p>For a company Schematic bills, the whole set of discounts the subscription carries from the next period: discounts left out end then and new ones start then. Leave empty to keep its discounts as they are.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage discounts(List<SetDiscount> discounts) {
+            this.discounts = Optional.ofNullable(discounts);
+            return this;
+        }
+
+        /**
+         * <p>For a company Schematic bills, the whole set of discounts the subscription carries from the next period: discounts left out end then and new ones start then. Leave empty to keep its discounts as they are.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "discounts", nulls = Nulls.SKIP)
+        public _FinalStage discounts(Optional<List<SetDiscount>> discounts) {
+            this.discounts = discounts;
             return this;
         }
 
@@ -1136,6 +1180,7 @@ public final class ManagePlanRequest {
                     currency,
                     customFieldValues,
                     daysUntilDue,
+                    discounts,
                     paidOutsideStripe,
                     payInAdvanceEntitlements,
                     paymentMethodExternalId,
@@ -1167,6 +1212,7 @@ public final class ManagePlanRequest {
                     || key.equalsIgnoreCase("currency")
                     || key.equalsIgnoreCase("custom_field_values")
                     || key.equalsIgnoreCase("days_until_due")
+                    || key.equalsIgnoreCase("discounts")
                     || key.equalsIgnoreCase("paid_outside_stripe")
                     || key.equalsIgnoreCase("pay_in_advance_entitlements")
                     || key.equalsIgnoreCase("payment_method_external_id")

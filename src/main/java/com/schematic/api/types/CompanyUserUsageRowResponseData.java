@@ -49,7 +49,7 @@ public final class CompanyUserUsageRowResponseData {
     }
 
     /**
-     * @return When the user last used the feature within the window; null for the credits metric, which aggregates balances rather than timestamped events
+     * @return When the user last used the feature within the window; null for the credits and cost metrics, which aggregate rather than read timestamped events
      */
     @JsonProperty("last_seen")
     public Optional<OffsetDateTime> getLastSeen() {
@@ -145,7 +145,7 @@ public final class CompanyUserUsageRowResponseData {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
-         * <p>When the user last used the feature within the window; null for the credits metric, which aggregates balances rather than timestamped events</p>
+         * <p>When the user last used the feature within the window; null for the credits and cost metrics, which aggregate rather than read timestamped events</p>
          */
         _FinalStage lastSeen(Optional<OffsetDateTime> lastSeen);
 
@@ -255,7 +255,7 @@ public final class CompanyUserUsageRowResponseData {
         }
 
         /**
-         * <p>When the user last used the feature within the window; null for the credits metric, which aggregates balances rather than timestamped events</p>
+         * <p>When the user last used the feature within the window; null for the credits and cost metrics, which aggregate rather than read timestamped events</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -265,7 +265,7 @@ public final class CompanyUserUsageRowResponseData {
         }
 
         /**
-         * <p>When the user last used the feature within the window; null for the credits metric, which aggregates balances rather than timestamped events</p>
+         * <p>When the user last used the feature within the window; null for the credits and cost metrics, which aggregate rather than read timestamped events</p>
          */
         @java.lang.Override
         @JsonSetter(value = "last_seen", nulls = Nulls.SKIP)

@@ -29,8 +29,6 @@ public final class UserExportMetadata {
 
     private final Optional<List<String>> ids;
 
-    private final Optional<List<String>> notificationEmailRecipientEmailAddresses;
-
     private final Optional<String> planId;
 
     private final Optional<String> q;
@@ -42,7 +40,6 @@ public final class UserExportMetadata {
             Optional<List<String>> entityKeyDefinitionIds,
             Optional<List<String>> entityTraitDefinitionIds,
             Optional<List<String>> ids,
-            Optional<List<String>> notificationEmailRecipientEmailAddresses,
             Optional<String> planId,
             Optional<String> q,
             Map<String, Object> additionalProperties) {
@@ -50,7 +47,6 @@ public final class UserExportMetadata {
         this.entityKeyDefinitionIds = entityKeyDefinitionIds;
         this.entityTraitDefinitionIds = entityTraitDefinitionIds;
         this.ids = ids;
-        this.notificationEmailRecipientEmailAddresses = notificationEmailRecipientEmailAddresses;
         this.planId = planId;
         this.q = q;
         this.additionalProperties = additionalProperties;
@@ -89,14 +85,6 @@ public final class UserExportMetadata {
     }
 
     /**
-     * @return Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API
-     */
-    @JsonProperty("notification_email_recipient_email_addresses")
-    public Optional<List<String>> getNotificationEmailRecipientEmailAddresses() {
-        return notificationEmailRecipientEmailAddresses;
-    }
-
-    /**
      * @return Restrict the export to users in a company on this plan or add-on ID (starting with 'plan_')
      */
     @JsonProperty("plan_id")
@@ -128,7 +116,6 @@ public final class UserExportMetadata {
                 && entityKeyDefinitionIds.equals(other.entityKeyDefinitionIds)
                 && entityTraitDefinitionIds.equals(other.entityTraitDefinitionIds)
                 && ids.equals(other.ids)
-                && notificationEmailRecipientEmailAddresses.equals(other.notificationEmailRecipientEmailAddresses)
                 && planId.equals(other.planId)
                 && q.equals(other.q);
     }
@@ -140,7 +127,6 @@ public final class UserExportMetadata {
                 this.entityKeyDefinitionIds,
                 this.entityTraitDefinitionIds,
                 this.ids,
-                this.notificationEmailRecipientEmailAddresses,
                 this.planId,
                 this.q);
     }
@@ -164,8 +150,6 @@ public final class UserExportMetadata {
 
         private Optional<List<String>> ids = Optional.empty();
 
-        private Optional<List<String>> notificationEmailRecipientEmailAddresses = Optional.empty();
-
         private Optional<String> planId = Optional.empty();
 
         private Optional<String> q = Optional.empty();
@@ -179,7 +163,6 @@ public final class UserExportMetadata {
             entityKeyDefinitionIds(other.getEntityKeyDefinitionIds());
             entityTraitDefinitionIds(other.getEntityTraitDefinitionIds());
             ids(other.getIds());
-            notificationEmailRecipientEmailAddresses(other.getNotificationEmailRecipientEmailAddresses());
             planId(other.getPlanId());
             q(other.getQ());
             return this;
@@ -242,22 +225,6 @@ public final class UserExportMetadata {
         }
 
         /**
-         * <p>Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API</p>
-         */
-        @JsonSetter(value = "notification_email_recipient_email_addresses", nulls = Nulls.SKIP)
-        public Builder notificationEmailRecipientEmailAddresses(
-                Optional<List<String>> notificationEmailRecipientEmailAddresses) {
-            this.notificationEmailRecipientEmailAddresses = notificationEmailRecipientEmailAddresses;
-            return this;
-        }
-
-        public Builder notificationEmailRecipientEmailAddresses(List<String> notificationEmailRecipientEmailAddresses) {
-            this.notificationEmailRecipientEmailAddresses =
-                    Optional.ofNullable(notificationEmailRecipientEmailAddresses);
-            return this;
-        }
-
-        /**
          * <p>Restrict the export to users in a company on this plan or add-on ID (starting with 'plan_')</p>
          */
         @JsonSetter(value = "plan_id", nulls = Nulls.SKIP)
@@ -287,14 +254,7 @@ public final class UserExportMetadata {
 
         public UserExportMetadata build() {
             return new UserExportMetadata(
-                    companyId,
-                    entityKeyDefinitionIds,
-                    entityTraitDefinitionIds,
-                    ids,
-                    notificationEmailRecipientEmailAddresses,
-                    planId,
-                    q,
-                    additionalProperties);
+                    companyId, entityKeyDefinitionIds, entityTraitDefinitionIds, ids, planId, q, additionalProperties);
         }
 
         @JsonAnySetter
@@ -303,7 +263,6 @@ public final class UserExportMetadata {
                     || key.equalsIgnoreCase("entity_key_definition_ids")
                     || key.equalsIgnoreCase("entity_trait_definition_ids")
                     || key.equalsIgnoreCase("ids")
-                    || key.equalsIgnoreCase("notification_email_recipient_email_addresses")
                     || key.equalsIgnoreCase("plan_id")
                     || key.equalsIgnoreCase("q")) {
                 return;

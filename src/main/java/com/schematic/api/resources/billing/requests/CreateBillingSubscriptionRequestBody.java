@@ -39,6 +39,8 @@ public final class CreateBillingSubscriptionRequestBody {
 
     private final boolean cancelAtPeriodEnd;
 
+    private final Optional<String> cancellationReason;
+
     private final Optional<String> companyId;
 
     private final Currency currency;
@@ -88,6 +90,7 @@ public final class CreateBillingSubscriptionRequestBody {
             Optional<OffsetDateTime> billingCycleAnchor,
             Optional<Long> cancelAt,
             boolean cancelAtPeriodEnd,
+            Optional<String> cancellationReason,
             Optional<String> companyId,
             Currency currency,
             String customerExternalId,
@@ -114,6 +117,7 @@ public final class CreateBillingSubscriptionRequestBody {
         this.billingCycleAnchor = billingCycleAnchor;
         this.cancelAt = cancelAt;
         this.cancelAtPeriodEnd = cancelAtPeriodEnd;
+        this.cancellationReason = cancellationReason;
         this.companyId = companyId;
         this.currency = currency;
         this.customerExternalId = customerExternalId;
@@ -156,6 +160,14 @@ public final class CreateBillingSubscriptionRequestBody {
     @JsonProperty("cancel_at_period_end")
     public boolean getCancelAtPeriodEnd() {
         return cancelAtPeriodEnd;
+    }
+
+    /**
+     * @return Why the provider canceled the subscription, such as payment_failed.
+     */
+    @JsonProperty("cancellation_reason")
+    public Optional<String> getCancellationReason() {
+        return cancellationReason;
     }
 
     @JsonProperty("company_id")
@@ -283,6 +295,7 @@ public final class CreateBillingSubscriptionRequestBody {
                 && billingCycleAnchor.equals(other.billingCycleAnchor)
                 && cancelAt.equals(other.cancelAt)
                 && cancelAtPeriodEnd == other.cancelAtPeriodEnd
+                && cancellationReason.equals(other.cancellationReason)
                 && companyId.equals(other.companyId)
                 && currency.equals(other.currency)
                 && customerExternalId.equals(other.customerExternalId)
@@ -313,6 +326,7 @@ public final class CreateBillingSubscriptionRequestBody {
                 this.billingCycleAnchor,
                 this.cancelAt,
                 this.cancelAtPeriodEnd,
+                this.cancellationReason,
                 this.companyId,
                 this.currency,
                 this.customerExternalId,
@@ -389,6 +403,13 @@ public final class CreateBillingSubscriptionRequestBody {
         _FinalStage cancelAt(Optional<Long> cancelAt);
 
         _FinalStage cancelAt(Long cancelAt);
+
+        /**
+         * <p>Why the provider canceled the subscription, such as payment_failed.</p>
+         */
+        _FinalStage cancellationReason(Optional<String> cancellationReason);
+
+        _FinalStage cancellationReason(String cancellationReason);
 
         _FinalStage companyId(Optional<String> companyId);
 
@@ -515,6 +536,8 @@ public final class CreateBillingSubscriptionRequestBody {
 
         private Optional<String> companyId = Optional.empty();
 
+        private Optional<String> cancellationReason = Optional.empty();
+
         private Optional<Long> cancelAt = Optional.empty();
 
         private Optional<OffsetDateTime> billingCycleAnchor = Optional.empty();
@@ -531,6 +554,7 @@ public final class CreateBillingSubscriptionRequestBody {
             billingCycleAnchor(other.getBillingCycleAnchor());
             cancelAt(other.getCancelAt());
             cancelAtPeriodEnd(other.getCancelAtPeriodEnd());
+            cancellationReason(other.getCancellationReason());
             companyId(other.getCompanyId());
             currency(other.getCurrency());
             customerExternalId(other.getCustomerExternalId());
@@ -835,6 +859,26 @@ public final class CreateBillingSubscriptionRequestBody {
             return this;
         }
 
+        /**
+         * <p>Why the provider canceled the subscription, such as payment_failed.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage cancellationReason(String cancellationReason) {
+            this.cancellationReason = Optional.ofNullable(cancellationReason);
+            return this;
+        }
+
+        /**
+         * <p>Why the provider canceled the subscription, such as payment_failed.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "cancellation_reason", nulls = Nulls.SKIP)
+        public _FinalStage cancellationReason(Optional<String> cancellationReason) {
+            this.cancellationReason = cancellationReason;
+            return this;
+        }
+
         @java.lang.Override
         public _FinalStage cancelAt(Long cancelAt) {
             this.cancelAt = Optional.ofNullable(cancelAt);
@@ -881,6 +925,7 @@ public final class CreateBillingSubscriptionRequestBody {
                     billingCycleAnchor,
                     cancelAt,
                     cancelAtPeriodEnd,
+                    cancellationReason,
                     companyId,
                     currency,
                     customerExternalId,
@@ -911,6 +956,7 @@ public final class CreateBillingSubscriptionRequestBody {
                     || key.equalsIgnoreCase("billing_cycle_anchor")
                     || key.equalsIgnoreCase("cancel_at")
                     || key.equalsIgnoreCase("cancel_at_period_end")
+                    || key.equalsIgnoreCase("cancellation_reason")
                     || key.equalsIgnoreCase("company_id")
                     || key.equalsIgnoreCase("currency")
                     || key.equalsIgnoreCase("customer_external_id")

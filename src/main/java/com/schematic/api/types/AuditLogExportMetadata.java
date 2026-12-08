@@ -14,7 +14,6 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.schematic.api.core.ObjectMappers;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -26,8 +25,6 @@ public final class AuditLogExportMetadata {
 
     private final Optional<OffsetDateTime> endTime;
 
-    private final Optional<List<String>> notificationEmailRecipientEmailAddresses;
-
     private final Optional<String> q;
 
     private final Optional<OffsetDateTime> startTime;
@@ -37,13 +34,11 @@ public final class AuditLogExportMetadata {
     private AuditLogExportMetadata(
             Optional<String> actorType,
             Optional<OffsetDateTime> endTime,
-            Optional<List<String>> notificationEmailRecipientEmailAddresses,
             Optional<String> q,
             Optional<OffsetDateTime> startTime,
             Map<String, Object> additionalProperties) {
         this.actorType = actorType;
         this.endTime = endTime;
-        this.notificationEmailRecipientEmailAddresses = notificationEmailRecipientEmailAddresses;
         this.q = q;
         this.startTime = startTime;
         this.additionalProperties = additionalProperties;
@@ -63,14 +58,6 @@ public final class AuditLogExportMetadata {
     @JsonProperty("end_time")
     public Optional<OffsetDateTime> getEndTime() {
         return endTime;
-    }
-
-    /**
-     * @return Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API
-     */
-    @JsonProperty("notification_email_recipient_email_addresses")
-    public Optional<List<String>> getNotificationEmailRecipientEmailAddresses() {
-        return notificationEmailRecipientEmailAddresses;
     }
 
     /**
@@ -103,15 +90,13 @@ public final class AuditLogExportMetadata {
     private boolean equalTo(AuditLogExportMetadata other) {
         return actorType.equals(other.actorType)
                 && endTime.equals(other.endTime)
-                && notificationEmailRecipientEmailAddresses.equals(other.notificationEmailRecipientEmailAddresses)
                 && q.equals(other.q)
                 && startTime.equals(other.startTime);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(
-                this.actorType, this.endTime, this.notificationEmailRecipientEmailAddresses, this.q, this.startTime);
+        return Objects.hash(this.actorType, this.endTime, this.q, this.startTime);
     }
 
     @java.lang.Override
@@ -129,8 +114,6 @@ public final class AuditLogExportMetadata {
 
         private Optional<OffsetDateTime> endTime = Optional.empty();
 
-        private Optional<List<String>> notificationEmailRecipientEmailAddresses = Optional.empty();
-
         private Optional<String> q = Optional.empty();
 
         private Optional<OffsetDateTime> startTime = Optional.empty();
@@ -142,7 +125,6 @@ public final class AuditLogExportMetadata {
         public Builder from(AuditLogExportMetadata other) {
             actorType(other.getActorType());
             endTime(other.getEndTime());
-            notificationEmailRecipientEmailAddresses(other.getNotificationEmailRecipientEmailAddresses());
             q(other.getQ());
             startTime(other.getStartTime());
             return this;
@@ -177,22 +159,6 @@ public final class AuditLogExportMetadata {
         }
 
         /**
-         * <p>Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API</p>
-         */
-        @JsonSetter(value = "notification_email_recipient_email_addresses", nulls = Nulls.SKIP)
-        public Builder notificationEmailRecipientEmailAddresses(
-                Optional<List<String>> notificationEmailRecipientEmailAddresses) {
-            this.notificationEmailRecipientEmailAddresses = notificationEmailRecipientEmailAddresses;
-            return this;
-        }
-
-        public Builder notificationEmailRecipientEmailAddresses(List<String> notificationEmailRecipientEmailAddresses) {
-            this.notificationEmailRecipientEmailAddresses =
-                    Optional.ofNullable(notificationEmailRecipientEmailAddresses);
-            return this;
-        }
-
-        /**
          * <p>Free-text search over audit log entries</p>
          */
         @JsonSetter(value = "q", nulls = Nulls.SKIP)
@@ -221,15 +187,13 @@ public final class AuditLogExportMetadata {
         }
 
         public AuditLogExportMetadata build() {
-            return new AuditLogExportMetadata(
-                    actorType, endTime, notificationEmailRecipientEmailAddresses, q, startTime, additionalProperties);
+            return new AuditLogExportMetadata(actorType, endTime, q, startTime, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("actor_type")
                     || key.equalsIgnoreCase("end_time")
-                    || key.equalsIgnoreCase("notification_email_recipient_email_addresses")
                     || key.equalsIgnoreCase("q")
                     || key.equalsIgnoreCase("start_time")) {
                 return;

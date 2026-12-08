@@ -30,9 +30,11 @@ import com.schematic.api.resources.companies.requests.ListPlanTraitsRequest;
 import com.schematic.api.resources.companies.requests.ListUsersRequest;
 import com.schematic.api.resources.companies.requests.LookupCompanyRequest;
 import com.schematic.api.resources.companies.requests.LookupUserRequest;
+import com.schematic.api.resources.companies.requests.SetCompanyParentRequestBody;
 import com.schematic.api.resources.companies.requests.UpdateBillingEntitySettingsRequestBody;
 import com.schematic.api.resources.companies.requests.UpdateEntityTraitDefinitionRequestBody;
 import com.schematic.api.resources.companies.requests.UpdatePlanTraitBulkRequestBody;
+import com.schematic.api.resources.companies.types.ClearCompanyParentResponse;
 import com.schematic.api.resources.companies.types.CountCompaniesResponse;
 import com.schematic.api.resources.companies.types.CountEntityKeyDefinitionsResponse;
 import com.schematic.api.resources.companies.types.CountEntityKeysResponse;
@@ -73,6 +75,7 @@ import com.schematic.api.resources.companies.types.ListPlanTraitsResponse;
 import com.schematic.api.resources.companies.types.ListUsersResponse;
 import com.schematic.api.resources.companies.types.LookupCompanyResponse;
 import com.schematic.api.resources.companies.types.LookupUserResponse;
+import com.schematic.api.resources.companies.types.SetCompanyParentResponse;
 import com.schematic.api.resources.companies.types.UpdateBillingEntitySettingsResponse;
 import com.schematic.api.resources.companies.types.UpdateEntityTraitDefinitionResponse;
 import com.schematic.api.resources.companies.types.UpdatePlanTraitsBulkResponse;
@@ -191,6 +194,33 @@ public class CompaniesClient {
         return this.rawClient
                 .getCompanyInferenceUsage(companyId, request, requestOptions)
                 .body();
+    }
+
+    public SetCompanyParentResponse setCompanyParent(String companyId) {
+        return this.rawClient.setCompanyParent(companyId).body();
+    }
+
+    public SetCompanyParentResponse setCompanyParent(String companyId, RequestOptions requestOptions) {
+        return this.rawClient.setCompanyParent(companyId, requestOptions).body();
+    }
+
+    public SetCompanyParentResponse setCompanyParent(String companyId, SetCompanyParentRequestBody request) {
+        return this.rawClient.setCompanyParent(companyId, request).body();
+    }
+
+    public SetCompanyParentResponse setCompanyParent(
+            String companyId, SetCompanyParentRequestBody request, RequestOptions requestOptions) {
+        return this.rawClient
+                .setCompanyParent(companyId, request, requestOptions)
+                .body();
+    }
+
+    public ClearCompanyParentResponse clearCompanyParent(String companyId) {
+        return this.rawClient.clearCompanyParent(companyId).body();
+    }
+
+    public ClearCompanyParentResponse clearCompanyParent(String companyId, RequestOptions requestOptions) {
+        return this.rawClient.clearCompanyParent(companyId, requestOptions).body();
     }
 
     public CountCompaniesResponse countCompanies() {

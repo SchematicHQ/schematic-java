@@ -33,6 +33,7 @@ import com.schematic.api.resources.plans.types.ListCustomPlanBillingsResponse;
 import com.schematic.api.resources.plans.types.ListPlanIssuesResponse;
 import com.schematic.api.resources.plans.types.ListPlansResponse;
 import com.schematic.api.resources.plans.types.MarkCustomPlanBillingPaidResponse;
+import com.schematic.api.resources.plans.types.PreviewNativePublishResponse;
 import com.schematic.api.resources.plans.types.PreviewPublishPlanVersionResponse;
 import com.schematic.api.resources.plans.types.PublishPlanVersionResponse;
 import com.schematic.api.resources.plans.types.RetryCustomPlanBillingResponse;
@@ -658,6 +659,32 @@ public class AsyncPlansClient {
         CompletableFuture<BaseSchematicHttpResponse<GetPlanVersionDiffResponse>> rawFuture =
                 this.rawClient.getPlanVersionDiff(planVersionId, request, requestOptions);
         CompletableFuture<GetPlanVersionDiffResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<PreviewNativePublishResponse> previewNativePublish(
+            String planVersionId, PublishPlanVersionRequestBody request) {
+        CompletableFuture<BaseSchematicHttpResponse<PreviewNativePublishResponse>> rawFuture =
+                this.rawClient.previewNativePublish(planVersionId, request);
+        CompletableFuture<PreviewNativePublishResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<PreviewNativePublishResponse> previewNativePublish(
+            String planVersionId, PublishPlanVersionRequestBody request, RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<PreviewNativePublishResponse>> rawFuture =
+                this.rawClient.previewNativePublish(planVersionId, request, requestOptions);
+        CompletableFuture<PreviewNativePublishResponse> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);

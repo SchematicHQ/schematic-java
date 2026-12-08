@@ -14,7 +14,6 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.schematic.api.core.ObjectMappers;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -32,8 +31,6 @@ public final class CreditLedgerExportMetadata {
 
     private final Optional<String> featureId;
 
-    private final Optional<List<String>> notificationEmailRecipientEmailAddresses;
-
     private final Optional<String> sourceEventId;
 
     private final Optional<OffsetDateTime> startTime;
@@ -46,7 +43,6 @@ public final class CreditLedgerExportMetadata {
             Optional<OffsetDateTime> endTime,
             Optional<CreditLedgerExportMetadataEventType> eventType,
             Optional<String> featureId,
-            Optional<List<String>> notificationEmailRecipientEmailAddresses,
             Optional<String> sourceEventId,
             Optional<OffsetDateTime> startTime,
             Map<String, Object> additionalProperties) {
@@ -55,7 +51,6 @@ public final class CreditLedgerExportMetadata {
         this.endTime = endTime;
         this.eventType = eventType;
         this.featureId = featureId;
-        this.notificationEmailRecipientEmailAddresses = notificationEmailRecipientEmailAddresses;
         this.sourceEventId = sourceEventId;
         this.startTime = startTime;
         this.additionalProperties = additionalProperties;
@@ -102,14 +97,6 @@ public final class CreditLedgerExportMetadata {
     }
 
     /**
-     * @return Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API
-     */
-    @JsonProperty("notification_email_recipient_email_addresses")
-    public Optional<List<String>> getNotificationEmailRecipientEmailAddresses() {
-        return notificationEmailRecipientEmailAddresses;
-    }
-
-    /**
      * @return Restrict the export to ledger entries drawn by this track or inference event, using the event ID that POST /events returned for it
      */
     @JsonProperty("source_event_id")
@@ -142,7 +129,6 @@ public final class CreditLedgerExportMetadata {
                 && endTime.equals(other.endTime)
                 && eventType.equals(other.eventType)
                 && featureId.equals(other.featureId)
-                && notificationEmailRecipientEmailAddresses.equals(other.notificationEmailRecipientEmailAddresses)
                 && sourceEventId.equals(other.sourceEventId)
                 && startTime.equals(other.startTime);
     }
@@ -155,7 +141,6 @@ public final class CreditLedgerExportMetadata {
                 this.endTime,
                 this.eventType,
                 this.featureId,
-                this.notificationEmailRecipientEmailAddresses,
                 this.sourceEventId,
                 this.startTime);
     }
@@ -181,8 +166,6 @@ public final class CreditLedgerExportMetadata {
 
         private Optional<String> featureId = Optional.empty();
 
-        private Optional<List<String>> notificationEmailRecipientEmailAddresses = Optional.empty();
-
         private Optional<String> sourceEventId = Optional.empty();
 
         private Optional<OffsetDateTime> startTime = Optional.empty();
@@ -197,7 +180,6 @@ public final class CreditLedgerExportMetadata {
             endTime(other.getEndTime());
             eventType(other.getEventType());
             featureId(other.getFeatureId());
-            notificationEmailRecipientEmailAddresses(other.getNotificationEmailRecipientEmailAddresses());
             sourceEventId(other.getSourceEventId());
             startTime(other.getStartTime());
             return this;
@@ -274,22 +256,6 @@ public final class CreditLedgerExportMetadata {
         }
 
         /**
-         * <p>Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API</p>
-         */
-        @JsonSetter(value = "notification_email_recipient_email_addresses", nulls = Nulls.SKIP)
-        public Builder notificationEmailRecipientEmailAddresses(
-                Optional<List<String>> notificationEmailRecipientEmailAddresses) {
-            this.notificationEmailRecipientEmailAddresses = notificationEmailRecipientEmailAddresses;
-            return this;
-        }
-
-        public Builder notificationEmailRecipientEmailAddresses(List<String> notificationEmailRecipientEmailAddresses) {
-            this.notificationEmailRecipientEmailAddresses =
-                    Optional.ofNullable(notificationEmailRecipientEmailAddresses);
-            return this;
-        }
-
-        /**
          * <p>Restrict the export to ledger entries drawn by this track or inference event, using the event ID that POST /events returned for it</p>
          */
         @JsonSetter(value = "source_event_id", nulls = Nulls.SKIP)
@@ -324,7 +290,6 @@ public final class CreditLedgerExportMetadata {
                     endTime,
                     eventType,
                     featureId,
-                    notificationEmailRecipientEmailAddresses,
                     sourceEventId,
                     startTime,
                     additionalProperties);
@@ -337,7 +302,6 @@ public final class CreditLedgerExportMetadata {
                     || key.equalsIgnoreCase("end_time")
                     || key.equalsIgnoreCase("event_type")
                     || key.equalsIgnoreCase("feature_id")
-                    || key.equalsIgnoreCase("notification_email_recipient_email_addresses")
                     || key.equalsIgnoreCase("source_event_id")
                     || key.equalsIgnoreCase("start_time")) {
                 return;

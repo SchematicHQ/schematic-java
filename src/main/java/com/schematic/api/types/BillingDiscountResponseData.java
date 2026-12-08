@@ -13,7 +13,9 @@ import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.schematic.api.core.ObjectMappers;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -23,6 +25,8 @@ import org.jetbrains.annotations.NotNull;
 @JsonDeserialize(builder = BillingDiscountResponseData.Builder.class)
 public final class BillingDiscountResponseData {
     private final Optional<Long> amountOff;
+
+    private final Optional<Long> appliedCount;
 
     private final DiscountTarget appliesTo;
 
@@ -34,6 +38,8 @@ public final class BillingDiscountResponseData {
 
     private final Optional<String> description;
 
+    private final List<BillingDiscountAmountResponseData> discountedToDate;
+
     private final DiscountDuration duration;
 
     private final Optional<Long> durationPeriods;
@@ -41,6 +47,8 @@ public final class BillingDiscountResponseData {
     private final String id;
 
     private final DiscountKind kind;
+
+    private final Optional<String> lineKey;
 
     private final String name;
 
@@ -52,29 +60,35 @@ public final class BillingDiscountResponseData {
 
     private BillingDiscountResponseData(
             Optional<Long> amountOff,
+            Optional<Long> appliedCount,
             DiscountTarget appliesTo,
             Optional<OffsetDateTime> archivedAt,
             OffsetDateTime createdAt,
             Optional<Currency> currency,
             Optional<String> description,
+            List<BillingDiscountAmountResponseData> discountedToDate,
             DiscountDuration duration,
             Optional<Long> durationPeriods,
             String id,
             DiscountKind kind,
+            Optional<String> lineKey,
             String name,
             Optional<Double> percentOff,
             OffsetDateTime updatedAt,
             Map<String, Object> additionalProperties) {
         this.amountOff = amountOff;
+        this.appliedCount = appliedCount;
         this.appliesTo = appliesTo;
         this.archivedAt = archivedAt;
         this.createdAt = createdAt;
         this.currency = currency;
         this.description = description;
+        this.discountedToDate = discountedToDate;
         this.duration = duration;
         this.durationPeriods = durationPeriods;
         this.id = id;
         this.kind = kind;
+        this.lineKey = lineKey;
         this.name = name;
         this.percentOff = percentOff;
         this.updatedAt = updatedAt;
@@ -90,7 +104,15 @@ public final class BillingDiscountResponseData {
     }
 
     /**
-     * @return What the discount reduces: the plan base price, or the whole subscription after any discount on a line.
+     * @return How many subscriptions the discount was applied to, ended ones included. Set when listing or reading discounts.
+     */
+    @JsonProperty("applied_count")
+    public Optional<Long> getAppliedCount() {
+        return appliedCount;
+    }
+
+    /**
+     * @return What the discount reduces: the plan base price, one line, or the whole subscription after any discount on a line.
      */
     @JsonProperty("applies_to")
     public DiscountTarget getAppliesTo() {
@@ -123,6 +145,14 @@ public final class BillingDiscountResponseData {
         return description;
     }
 
+    /**
+     * @return What the discount has taken off invoices, one total per currency, in minor units. Filled when listing or reading discounts.
+     */
+    @JsonProperty("discounted_to_date")
+    public List<BillingDiscountAmountResponseData> getDiscountedToDate() {
+        return discountedToDate;
+    }
+
     @JsonProperty("duration")
     public DiscountDuration getDuration() {
         return duration;
@@ -144,6 +174,14 @@ public final class BillingDiscountResponseData {
     @JsonProperty("kind")
     public DiscountKind getKind() {
         return kind;
+    }
+
+    /**
+     * @return For a discount on one line, the line: feature:&lt;feature_id&gt;, addon:&lt;add_on_id&gt;, credit:&lt;credit_id&gt;:grant_billed or credit:&lt;credit_id&gt;:arrears.
+     */
+    @JsonProperty("line_key")
+    public Optional<String> getLineKey() {
+        return lineKey;
     }
 
     @JsonProperty("name")
@@ -177,15 +215,18 @@ public final class BillingDiscountResponseData {
 
     private boolean equalTo(BillingDiscountResponseData other) {
         return amountOff.equals(other.amountOff)
+                && appliedCount.equals(other.appliedCount)
                 && appliesTo.equals(other.appliesTo)
                 && archivedAt.equals(other.archivedAt)
                 && createdAt.equals(other.createdAt)
                 && currency.equals(other.currency)
                 && description.equals(other.description)
+                && discountedToDate.equals(other.discountedToDate)
                 && duration.equals(other.duration)
                 && durationPeriods.equals(other.durationPeriods)
                 && id.equals(other.id)
                 && kind.equals(other.kind)
+                && lineKey.equals(other.lineKey)
                 && name.equals(other.name)
                 && percentOff.equals(other.percentOff)
                 && updatedAt.equals(other.updatedAt);
@@ -195,15 +236,18 @@ public final class BillingDiscountResponseData {
     public int hashCode() {
         return Objects.hash(
                 this.amountOff,
+                this.appliedCount,
                 this.appliesTo,
                 this.archivedAt,
                 this.createdAt,
                 this.currency,
                 this.description,
+                this.discountedToDate,
                 this.duration,
                 this.durationPeriods,
                 this.id,
                 this.kind,
+                this.lineKey,
                 this.name,
                 this.percentOff,
                 this.updatedAt);
@@ -220,7 +264,7 @@ public final class BillingDiscountResponseData {
 
     public interface AppliesToStage {
         /**
-         * <p>What the discount reduces: the plan base price, or the whole subscription after any discount on a line.</p>
+         * <p>What the discount reduces: the plan base price, one line, or the whole subscription after any discount on a line.</p>
          */
         CreatedAtStage appliesTo(@NotNull DiscountTarget appliesTo);
 
@@ -266,6 +310,13 @@ public final class BillingDiscountResponseData {
         _FinalStage amountOff(Long amountOff);
 
         /**
+         * <p>How many subscriptions the discount was applied to, ended ones included. Set when listing or reading discounts.</p>
+         */
+        _FinalStage appliedCount(Optional<Long> appliedCount);
+
+        _FinalStage appliedCount(Long appliedCount);
+
+        /**
          * <p>When the discount stopped being offered. Subscriptions that carry it keep it.</p>
          */
         _FinalStage archivedAt(Optional<OffsetDateTime> archivedAt);
@@ -284,11 +335,27 @@ public final class BillingDiscountResponseData {
         _FinalStage description(String description);
 
         /**
+         * <p>What the discount has taken off invoices, one total per currency, in minor units. Filled when listing or reading discounts.</p>
+         */
+        _FinalStage discountedToDate(List<BillingDiscountAmountResponseData> discountedToDate);
+
+        _FinalStage addDiscountedToDate(BillingDiscountAmountResponseData discountedToDate);
+
+        _FinalStage addAllDiscountedToDate(List<BillingDiscountAmountResponseData> discountedToDate);
+
+        /**
          * <p>For a discount that repeats, how many billing periods it lasts.</p>
          */
         _FinalStage durationPeriods(Optional<Long> durationPeriods);
 
         _FinalStage durationPeriods(Long durationPeriods);
+
+        /**
+         * <p>For a discount on one line, the line: feature:&lt;feature_id&gt;, addon:&lt;add_on_id&gt;, credit:&lt;credit_id&gt;:grant_billed or credit:&lt;credit_id&gt;:arrears.</p>
+         */
+        _FinalStage lineKey(Optional<String> lineKey);
+
+        _FinalStage lineKey(String lineKey);
 
         /**
          * <p>For a percentage discount, the percentage off.</p>
@@ -324,13 +391,19 @@ public final class BillingDiscountResponseData {
 
         private Optional<Double> percentOff = Optional.empty();
 
+        private Optional<String> lineKey = Optional.empty();
+
         private Optional<Long> durationPeriods = Optional.empty();
+
+        private List<BillingDiscountAmountResponseData> discountedToDate = new ArrayList<>();
 
         private Optional<String> description = Optional.empty();
 
         private Optional<Currency> currency = Optional.empty();
 
         private Optional<OffsetDateTime> archivedAt = Optional.empty();
+
+        private Optional<Long> appliedCount = Optional.empty();
 
         private Optional<Long> amountOff = Optional.empty();
 
@@ -341,15 +414,18 @@ public final class BillingDiscountResponseData {
         @java.lang.Override
         public Builder from(BillingDiscountResponseData other) {
             amountOff(other.getAmountOff());
+            appliedCount(other.getAppliedCount());
             appliesTo(other.getAppliesTo());
             archivedAt(other.getArchivedAt());
             createdAt(other.getCreatedAt());
             currency(other.getCurrency());
             description(other.getDescription());
+            discountedToDate(other.getDiscountedToDate());
             duration(other.getDuration());
             durationPeriods(other.getDurationPeriods());
             id(other.getId());
             kind(other.getKind());
+            lineKey(other.getLineKey());
             name(other.getName());
             percentOff(other.getPercentOff());
             updatedAt(other.getUpdatedAt());
@@ -357,7 +433,7 @@ public final class BillingDiscountResponseData {
         }
 
         /**
-         * <p>What the discount reduces: the plan base price, or the whole subscription after any discount on a line.</p>
+         * <p>What the discount reduces: the plan base price, one line, or the whole subscription after any discount on a line.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -430,6 +506,26 @@ public final class BillingDiscountResponseData {
         }
 
         /**
+         * <p>For a discount on one line, the line: feature:&lt;feature_id&gt;, addon:&lt;add_on_id&gt;, credit:&lt;credit_id&gt;:grant_billed or credit:&lt;credit_id&gt;:arrears.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage lineKey(String lineKey) {
+            this.lineKey = Optional.ofNullable(lineKey);
+            return this;
+        }
+
+        /**
+         * <p>For a discount on one line, the line: feature:&lt;feature_id&gt;, addon:&lt;add_on_id&gt;, credit:&lt;credit_id&gt;:grant_billed or credit:&lt;credit_id&gt;:arrears.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "line_key", nulls = Nulls.SKIP)
+        public _FinalStage lineKey(Optional<String> lineKey) {
+            this.lineKey = lineKey;
+            return this;
+        }
+
+        /**
          * <p>For a discount that repeats, how many billing periods it lasts.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -446,6 +542,41 @@ public final class BillingDiscountResponseData {
         @JsonSetter(value = "duration_periods", nulls = Nulls.SKIP)
         public _FinalStage durationPeriods(Optional<Long> durationPeriods) {
             this.durationPeriods = durationPeriods;
+            return this;
+        }
+
+        /**
+         * <p>What the discount has taken off invoices, one total per currency, in minor units. Filled when listing or reading discounts.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addAllDiscountedToDate(List<BillingDiscountAmountResponseData> discountedToDate) {
+            if (discountedToDate != null) {
+                this.discountedToDate.addAll(discountedToDate);
+            }
+            return this;
+        }
+
+        /**
+         * <p>What the discount has taken off invoices, one total per currency, in minor units. Filled when listing or reading discounts.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addDiscountedToDate(BillingDiscountAmountResponseData discountedToDate) {
+            this.discountedToDate.add(discountedToDate);
+            return this;
+        }
+
+        /**
+         * <p>What the discount has taken off invoices, one total per currency, in minor units. Filled when listing or reading discounts.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "discounted_to_date", nulls = Nulls.SKIP)
+        public _FinalStage discountedToDate(List<BillingDiscountAmountResponseData> discountedToDate) {
+            this.discountedToDate.clear();
+            if (discountedToDate != null) {
+                this.discountedToDate.addAll(discountedToDate);
+            }
             return this;
         }
 
@@ -503,6 +634,26 @@ public final class BillingDiscountResponseData {
         }
 
         /**
+         * <p>How many subscriptions the discount was applied to, ended ones included. Set when listing or reading discounts.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage appliedCount(Long appliedCount) {
+            this.appliedCount = Optional.ofNullable(appliedCount);
+            return this;
+        }
+
+        /**
+         * <p>How many subscriptions the discount was applied to, ended ones included. Set when listing or reading discounts.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "applied_count", nulls = Nulls.SKIP)
+        public _FinalStage appliedCount(Optional<Long> appliedCount) {
+            this.appliedCount = appliedCount;
+            return this;
+        }
+
+        /**
          * <p>For a fixed discount, the amount off in minor units of currency.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -526,15 +677,18 @@ public final class BillingDiscountResponseData {
         public BillingDiscountResponseData build() {
             return new BillingDiscountResponseData(
                     amountOff,
+                    appliedCount,
                     appliesTo,
                     archivedAt,
                     createdAt,
                     currency,
                     description,
+                    discountedToDate,
                     duration,
                     durationPeriods,
                     id,
                     kind,
+                    lineKey,
                     name,
                     percentOff,
                     updatedAt,
@@ -544,15 +698,18 @@ public final class BillingDiscountResponseData {
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("amount_off")
+                    || key.equalsIgnoreCase("applied_count")
                     || key.equalsIgnoreCase("applies_to")
                     || key.equalsIgnoreCase("archived_at")
                     || key.equalsIgnoreCase("created_at")
                     || key.equalsIgnoreCase("currency")
                     || key.equalsIgnoreCase("description")
+                    || key.equalsIgnoreCase("discounted_to_date")
                     || key.equalsIgnoreCase("duration")
                     || key.equalsIgnoreCase("duration_periods")
                     || key.equalsIgnoreCase("id")
                     || key.equalsIgnoreCase("kind")
+                    || key.equalsIgnoreCase("line_key")
                     || key.equalsIgnoreCase("name")
                     || key.equalsIgnoreCase("percent_off")
                     || key.equalsIgnoreCase("updated_at")) {

@@ -39,6 +39,10 @@ public final class CompanyDetailResponseData {
 
     private final List<BillingSubscriptionView> billingSubscriptions;
 
+    private final long childrenCount;
+
+    private final Optional<String> companyType;
+
     private final OffsetDateTime createdAt;
 
     private final List<CustomPlanBillingResponseData> customPlanBillings;
@@ -63,6 +67,8 @@ public final class CompanyDetailResponseData {
 
     private final String name;
 
+    private final Optional<CompanyParentResponseData> parent;
+
     private final List<PaymentMethodResponseData> paymentMethods;
 
     private final Optional<PendingMigrationResponseData> pendingMigration;
@@ -74,6 +80,8 @@ public final class CompanyDetailResponseData {
     private final List<Rule> rules;
 
     private final Optional<ScheduledDowngradeResponseData> scheduledDowngrade;
+
+    private final Optional<List<SubscriptionConflictResponseData>> subscriptionConflicts;
 
     private final Optional<Map<String, JsonNode>> traits;
 
@@ -91,6 +99,8 @@ public final class CompanyDetailResponseData {
             Optional<List<CompanyBillingProfileResponseData>> billingProfiles,
             Optional<BillingSubscriptionView> billingSubscription,
             List<BillingSubscriptionView> billingSubscriptions,
+            long childrenCount,
+            Optional<String> companyType,
             OffsetDateTime createdAt,
             List<CustomPlanBillingResponseData> customPlanBillings,
             Optional<PaymentMethodResponseData> defaultPaymentMethod,
@@ -103,12 +113,14 @@ public final class CompanyDetailResponseData {
             Optional<String> logoUrl,
             List<CompanyEventPeriodMetricsResponseData> metrics,
             String name,
+            Optional<CompanyParentResponseData> parent,
             List<PaymentMethodResponseData> paymentMethods,
             Optional<PendingMigrationResponseData> pendingMigration,
             Optional<CompanyPlanWithBillingSubView> plan,
             List<GenericPreviewObject> plans,
             List<Rule> rules,
             Optional<ScheduledDowngradeResponseData> scheduledDowngrade,
+            Optional<List<SubscriptionConflictResponseData>> subscriptionConflicts,
             Optional<Map<String, JsonNode>> traits,
             OffsetDateTime updatedAt,
             long userCount,
@@ -120,6 +132,8 @@ public final class CompanyDetailResponseData {
         this.billingProfiles = billingProfiles;
         this.billingSubscription = billingSubscription;
         this.billingSubscriptions = billingSubscriptions;
+        this.childrenCount = childrenCount;
+        this.companyType = companyType;
         this.createdAt = createdAt;
         this.customPlanBillings = customPlanBillings;
         this.defaultPaymentMethod = defaultPaymentMethod;
@@ -132,12 +146,14 @@ public final class CompanyDetailResponseData {
         this.logoUrl = logoUrl;
         this.metrics = metrics;
         this.name = name;
+        this.parent = parent;
         this.paymentMethods = paymentMethods;
         this.pendingMigration = pendingMigration;
         this.plan = plan;
         this.plans = plans;
         this.rules = rules;
         this.scheduledDowngrade = scheduledDowngrade;
+        this.subscriptionConflicts = subscriptionConflicts;
         this.traits = traits;
         this.updatedAt = updatedAt;
         this.userCount = userCount;
@@ -177,6 +193,22 @@ public final class CompanyDetailResponseData {
     @JsonProperty("billing_subscriptions")
     public List<BillingSubscriptionView> getBillingSubscriptions() {
         return billingSubscriptions;
+    }
+
+    /**
+     * @return How many companies have this company as their parent.
+     */
+    @JsonProperty("children_count")
+    public long getChildrenCount() {
+        return childrenCount;
+    }
+
+    /**
+     * @return A label for the kind of company this is, such as account or store.
+     */
+    @JsonProperty("company_type")
+    public Optional<String> getCompanyType() {
+        return companyType;
     }
 
     @JsonProperty("created_at")
@@ -239,6 +271,14 @@ public final class CompanyDetailResponseData {
         return name;
     }
 
+    /**
+     * @return The company this company belongs to. Null when it has no parent.
+     */
+    @JsonProperty("parent")
+    public Optional<CompanyParentResponseData> getParent() {
+        return parent;
+    }
+
     @JsonProperty("payment_methods")
     public List<PaymentMethodResponseData> getPaymentMethods() {
         return paymentMethods;
@@ -267,6 +307,14 @@ public final class CompanyDetailResponseData {
     @JsonProperty("scheduled_downgrade")
     public Optional<ScheduledDowngradeResponseData> getScheduledDowngrade() {
         return scheduledDowngrade;
+    }
+
+    /**
+     * @return What the company's subscriptions disagree on, such as two base plans. Absent when they agree.
+     */
+    @JsonProperty("subscription_conflicts")
+    public Optional<List<SubscriptionConflictResponseData>> getSubscriptionConflicts() {
+        return subscriptionConflicts;
     }
 
     /**
@@ -306,6 +354,8 @@ public final class CompanyDetailResponseData {
                 && billingProfiles.equals(other.billingProfiles)
                 && billingSubscription.equals(other.billingSubscription)
                 && billingSubscriptions.equals(other.billingSubscriptions)
+                && childrenCount == other.childrenCount
+                && companyType.equals(other.companyType)
                 && createdAt.equals(other.createdAt)
                 && customPlanBillings.equals(other.customPlanBillings)
                 && defaultPaymentMethod.equals(other.defaultPaymentMethod)
@@ -318,12 +368,14 @@ public final class CompanyDetailResponseData {
                 && logoUrl.equals(other.logoUrl)
                 && metrics.equals(other.metrics)
                 && name.equals(other.name)
+                && parent.equals(other.parent)
                 && paymentMethods.equals(other.paymentMethods)
                 && pendingMigration.equals(other.pendingMigration)
                 && plan.equals(other.plan)
                 && plans.equals(other.plans)
                 && rules.equals(other.rules)
                 && scheduledDowngrade.equals(other.scheduledDowngrade)
+                && subscriptionConflicts.equals(other.subscriptionConflicts)
                 && traits.equals(other.traits)
                 && updatedAt.equals(other.updatedAt)
                 && userCount == other.userCount;
@@ -339,6 +391,8 @@ public final class CompanyDetailResponseData {
                 this.billingProfiles,
                 this.billingSubscription,
                 this.billingSubscriptions,
+                this.childrenCount,
+                this.companyType,
                 this.createdAt,
                 this.customPlanBillings,
                 this.defaultPaymentMethod,
@@ -351,12 +405,14 @@ public final class CompanyDetailResponseData {
                 this.logoUrl,
                 this.metrics,
                 this.name,
+                this.parent,
                 this.paymentMethods,
                 this.pendingMigration,
                 this.plan,
                 this.plans,
                 this.rules,
                 this.scheduledDowngrade,
+                this.subscriptionConflicts,
                 this.traits,
                 this.updatedAt,
                 this.userCount);
@@ -367,14 +423,21 @@ public final class CompanyDetailResponseData {
         return ObjectMappers.stringify(this);
     }
 
-    public static CreatedAtStage builder() {
+    public static ChildrenCountStage builder() {
         return new Builder();
+    }
+
+    public interface ChildrenCountStage {
+        /**
+         * <p>How many companies have this company as their parent.</p>
+         */
+        CreatedAtStage childrenCount(long childrenCount);
+
+        Builder from(CompanyDetailResponseData other);
     }
 
     public interface CreatedAtStage {
         EnvironmentIdStage createdAt(@NotNull OffsetDateTime createdAt);
-
-        Builder from(CompanyDetailResponseData other);
     }
 
     public interface EnvironmentIdStage {
@@ -436,6 +499,13 @@ public final class CompanyDetailResponseData {
 
         _FinalStage addAllBillingSubscriptions(List<BillingSubscriptionView> billingSubscriptions);
 
+        /**
+         * <p>A label for the kind of company this is, such as account or store.</p>
+         */
+        _FinalStage companyType(Optional<String> companyType);
+
+        _FinalStage companyType(String companyType);
+
         _FinalStage customPlanBillings(List<CustomPlanBillingResponseData> customPlanBillings);
 
         _FinalStage addCustomPlanBillings(CustomPlanBillingResponseData customPlanBillings);
@@ -478,6 +548,13 @@ public final class CompanyDetailResponseData {
 
         _FinalStage addAllMetrics(List<CompanyEventPeriodMetricsResponseData> metrics);
 
+        /**
+         * <p>The company this company belongs to. Null when it has no parent.</p>
+         */
+        _FinalStage parent(Optional<CompanyParentResponseData> parent);
+
+        _FinalStage parent(CompanyParentResponseData parent);
+
         _FinalStage paymentMethods(List<PaymentMethodResponseData> paymentMethods);
 
         _FinalStage addPaymentMethods(PaymentMethodResponseData paymentMethods);
@@ -509,6 +586,13 @@ public final class CompanyDetailResponseData {
         _FinalStage scheduledDowngrade(ScheduledDowngradeResponseData scheduledDowngrade);
 
         /**
+         * <p>What the company's subscriptions disagree on, such as two base plans. Absent when they agree.</p>
+         */
+        _FinalStage subscriptionConflicts(Optional<List<SubscriptionConflictResponseData>> subscriptionConflicts);
+
+        _FinalStage subscriptionConflicts(List<SubscriptionConflictResponseData> subscriptionConflicts);
+
+        /**
          * <p>A map of trait names to trait values</p>
          */
         _FinalStage traits(Optional<Map<String, JsonNode>> traits);
@@ -518,13 +602,16 @@ public final class CompanyDetailResponseData {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder
-            implements CreatedAtStage,
+            implements ChildrenCountStage,
+                    CreatedAtStage,
                     EnvironmentIdStage,
                     IdStage,
                     NameStage,
                     UpdatedAtStage,
                     UserCountStage,
                     _FinalStage {
+        private long childrenCount;
+
         private OffsetDateTime createdAt;
 
         private String environmentId;
@@ -539,6 +626,8 @@ public final class CompanyDetailResponseData {
 
         private Optional<Map<String, JsonNode>> traits = Optional.empty();
 
+        private Optional<List<SubscriptionConflictResponseData>> subscriptionConflicts = Optional.empty();
+
         private Optional<ScheduledDowngradeResponseData> scheduledDowngrade = Optional.empty();
 
         private List<Rule> rules = new ArrayList<>();
@@ -550,6 +639,8 @@ public final class CompanyDetailResponseData {
         private Optional<PendingMigrationResponseData> pendingMigration = Optional.empty();
 
         private List<PaymentMethodResponseData> paymentMethods = new ArrayList<>();
+
+        private Optional<CompanyParentResponseData> parent = Optional.empty();
 
         private List<CompanyEventPeriodMetricsResponseData> metrics = new ArrayList<>();
 
@@ -566,6 +657,8 @@ public final class CompanyDetailResponseData {
         private Optional<PaymentMethodResponseData> defaultPaymentMethod = Optional.empty();
 
         private List<CustomPlanBillingResponseData> customPlanBillings = new ArrayList<>();
+
+        private Optional<String> companyType = Optional.empty();
 
         private List<BillingSubscriptionView> billingSubscriptions = new ArrayList<>();
 
@@ -594,6 +687,8 @@ public final class CompanyDetailResponseData {
             billingProfiles(other.getBillingProfiles());
             billingSubscription(other.getBillingSubscription());
             billingSubscriptions(other.getBillingSubscriptions());
+            childrenCount(other.getChildrenCount());
+            companyType(other.getCompanyType());
             createdAt(other.getCreatedAt());
             customPlanBillings(other.getCustomPlanBillings());
             defaultPaymentMethod(other.getDefaultPaymentMethod());
@@ -606,15 +701,28 @@ public final class CompanyDetailResponseData {
             logoUrl(other.getLogoUrl());
             metrics(other.getMetrics());
             name(other.getName());
+            parent(other.getParent());
             paymentMethods(other.getPaymentMethods());
             pendingMigration(other.getPendingMigration());
             plan(other.getPlan());
             plans(other.getPlans());
             rules(other.getRules());
             scheduledDowngrade(other.getScheduledDowngrade());
+            subscriptionConflicts(other.getSubscriptionConflicts());
             traits(other.getTraits());
             updatedAt(other.getUpdatedAt());
             userCount(other.getUserCount());
+            return this;
+        }
+
+        /**
+         * <p>How many companies have this company as their parent.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("children_count")
+        public CreatedAtStage childrenCount(long childrenCount) {
+            this.childrenCount = childrenCount;
             return this;
         }
 
@@ -677,6 +785,27 @@ public final class CompanyDetailResponseData {
         @JsonSetter(value = "traits", nulls = Nulls.SKIP)
         public _FinalStage traits(Optional<Map<String, JsonNode>> traits) {
             this.traits = traits;
+            return this;
+        }
+
+        /**
+         * <p>What the company's subscriptions disagree on, such as two base plans. Absent when they agree.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage subscriptionConflicts(List<SubscriptionConflictResponseData> subscriptionConflicts) {
+            this.subscriptionConflicts = Optional.ofNullable(subscriptionConflicts);
+            return this;
+        }
+
+        /**
+         * <p>What the company's subscriptions disagree on, such as two base plans. Absent when they agree.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "subscription_conflicts", nulls = Nulls.SKIP)
+        public _FinalStage subscriptionConflicts(
+                Optional<List<SubscriptionConflictResponseData>> subscriptionConflicts) {
+            this.subscriptionConflicts = subscriptionConflicts;
             return this;
         }
 
@@ -788,6 +917,26 @@ public final class CompanyDetailResponseData {
             if (paymentMethods != null) {
                 this.paymentMethods.addAll(paymentMethods);
             }
+            return this;
+        }
+
+        /**
+         * <p>The company this company belongs to. Null when it has no parent.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage parent(CompanyParentResponseData parent) {
+            this.parent = Optional.ofNullable(parent);
+            return this;
+        }
+
+        /**
+         * <p>The company this company belongs to. Null when it has no parent.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "parent", nulls = Nulls.SKIP)
+        public _FinalStage parent(Optional<CompanyParentResponseData> parent) {
+            this.parent = parent;
             return this;
         }
 
@@ -950,6 +1099,26 @@ public final class CompanyDetailResponseData {
             return this;
         }
 
+        /**
+         * <p>A label for the kind of company this is, such as account or store.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage companyType(String companyType) {
+            this.companyType = Optional.ofNullable(companyType);
+            return this;
+        }
+
+        /**
+         * <p>A label for the kind of company this is, such as account or store.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "company_type", nulls = Nulls.SKIP)
+        public _FinalStage companyType(Optional<String> companyType) {
+            this.companyType = companyType;
+            return this;
+        }
+
         @java.lang.Override
         public _FinalStage addAllBillingSubscriptions(List<BillingSubscriptionView> billingSubscriptions) {
             if (billingSubscriptions != null) {
@@ -1073,6 +1242,8 @@ public final class CompanyDetailResponseData {
                     billingProfiles,
                     billingSubscription,
                     billingSubscriptions,
+                    childrenCount,
+                    companyType,
                     createdAt,
                     customPlanBillings,
                     defaultPaymentMethod,
@@ -1085,12 +1256,14 @@ public final class CompanyDetailResponseData {
                     logoUrl,
                     metrics,
                     name,
+                    parent,
                     paymentMethods,
                     pendingMigration,
                     plan,
                     plans,
                     rules,
                     scheduledDowngrade,
+                    subscriptionConflicts,
                     traits,
                     updatedAt,
                     userCount,
@@ -1106,6 +1279,8 @@ public final class CompanyDetailResponseData {
                     || key.equalsIgnoreCase("billing_profiles")
                     || key.equalsIgnoreCase("billing_subscription")
                     || key.equalsIgnoreCase("billing_subscriptions")
+                    || key.equalsIgnoreCase("children_count")
+                    || key.equalsIgnoreCase("company_type")
                     || key.equalsIgnoreCase("created_at")
                     || key.equalsIgnoreCase("custom_plan_billings")
                     || key.equalsIgnoreCase("default_payment_method")
@@ -1118,12 +1293,14 @@ public final class CompanyDetailResponseData {
                     || key.equalsIgnoreCase("logo_url")
                     || key.equalsIgnoreCase("metrics")
                     || key.equalsIgnoreCase("name")
+                    || key.equalsIgnoreCase("parent")
                     || key.equalsIgnoreCase("payment_methods")
                     || key.equalsIgnoreCase("pending_migration")
                     || key.equalsIgnoreCase("plan")
                     || key.equalsIgnoreCase("plans")
                     || key.equalsIgnoreCase("rules")
                     || key.equalsIgnoreCase("scheduled_downgrade")
+                    || key.equalsIgnoreCase("subscription_conflicts")
                     || key.equalsIgnoreCase("traits")
                     || key.equalsIgnoreCase("updated_at")
                     || key.equalsIgnoreCase("user_count")) {

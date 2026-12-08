@@ -43,7 +43,7 @@ public final class RenewalDestinationRequestBody {
     }
 
     /**
-     * @return A published standard base plan in the plan group, priced in the custom plan's currency.
+     * @return A published standard base plan, priced in the custom plan's currency.
      */
     @JsonProperty("plan_id")
     public String getPlanId() {
@@ -81,7 +81,7 @@ public final class RenewalDestinationRequestBody {
 
     public interface PlanIdStage {
         /**
-         * <p>A published standard base plan in the plan group, priced in the custom plan's currency.</p>
+         * <p>A published standard base plan, priced in the custom plan's currency.</p>
          */
         _FinalStage planId(@NotNull String planId);
 
@@ -121,7 +121,7 @@ public final class RenewalDestinationRequestBody {
         }
 
         /**
-         * <p>A published standard base plan in the plan group, priced in the custom plan's currency.</p>
+         * <p>A published standard base plan, priced in the custom plan's currency.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

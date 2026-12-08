@@ -31,6 +31,8 @@ public final class WhoAmIResponseData {
 
     private final Optional<String> apiKeyId;
 
+    private final Optional<WhoAmIClientResponseData> client;
+
     private final Optional<String> environmentId;
 
     private final List<EnvironmentResponseData> environments;
@@ -50,6 +52,7 @@ public final class WhoAmIResponseData {
             String accountName,
             ActorType actorType,
             Optional<String> apiKeyId,
+            Optional<WhoAmIClientResponseData> client,
             Optional<String> environmentId,
             List<EnvironmentResponseData> environments,
             boolean onboardingComplete,
@@ -61,6 +64,7 @@ public final class WhoAmIResponseData {
         this.accountName = accountName;
         this.actorType = actorType;
         this.apiKeyId = apiKeyId;
+        this.client = client;
         this.environmentId = environmentId;
         this.environments = environments;
         this.onboardingComplete = onboardingComplete;
@@ -88,6 +92,11 @@ public final class WhoAmIResponseData {
     @JsonProperty("api_key_id")
     public Optional<String> getApiKeyId() {
         return apiKeyId;
+    }
+
+    @JsonProperty("client")
+    public Optional<WhoAmIClientResponseData> getClient() {
+        return client;
     }
 
     @JsonProperty("environment_id")
@@ -136,6 +145,7 @@ public final class WhoAmIResponseData {
                 && accountName.equals(other.accountName)
                 && actorType.equals(other.actorType)
                 && apiKeyId.equals(other.apiKeyId)
+                && client.equals(other.client)
                 && environmentId.equals(other.environmentId)
                 && environments.equals(other.environments)
                 && onboardingComplete == other.onboardingComplete
@@ -151,6 +161,7 @@ public final class WhoAmIResponseData {
                 this.accountName,
                 this.actorType,
                 this.apiKeyId,
+                this.client,
                 this.environmentId,
                 this.environments,
                 this.onboardingComplete,
@@ -197,6 +208,10 @@ public final class WhoAmIResponseData {
 
         _FinalStage apiKeyId(String apiKeyId);
 
+        _FinalStage client(Optional<WhoAmIClientResponseData> client);
+
+        _FinalStage client(WhoAmIClientResponseData client);
+
         _FinalStage environmentId(Optional<String> environmentId);
 
         _FinalStage environmentId(String environmentId);
@@ -241,6 +256,8 @@ public final class WhoAmIResponseData {
 
         private Optional<String> environmentId = Optional.empty();
 
+        private Optional<WhoAmIClientResponseData> client = Optional.empty();
+
         private Optional<String> apiKeyId = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -253,6 +270,7 @@ public final class WhoAmIResponseData {
             accountName(other.getAccountName());
             actorType(other.getActorType());
             apiKeyId(other.getApiKeyId());
+            client(other.getClient());
             environmentId(other.getEnvironmentId());
             environments(other.getEnvironments());
             onboardingComplete(other.getOnboardingComplete());
@@ -367,6 +385,19 @@ public final class WhoAmIResponseData {
         }
 
         @java.lang.Override
+        public _FinalStage client(WhoAmIClientResponseData client) {
+            this.client = Optional.ofNullable(client);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "client", nulls = Nulls.SKIP)
+        public _FinalStage client(Optional<WhoAmIClientResponseData> client) {
+            this.client = client;
+            return this;
+        }
+
+        @java.lang.Override
         public _FinalStage apiKeyId(String apiKeyId) {
             this.apiKeyId = Optional.ofNullable(apiKeyId);
             return this;
@@ -386,6 +417,7 @@ public final class WhoAmIResponseData {
                     accountName,
                     actorType,
                     apiKeyId,
+                    client,
                     environmentId,
                     environments,
                     onboardingComplete,
@@ -401,6 +433,7 @@ public final class WhoAmIResponseData {
                     || key.equalsIgnoreCase("account_name")
                     || key.equalsIgnoreCase("actor_type")
                     || key.equalsIgnoreCase("api_key_id")
+                    || key.equalsIgnoreCase("client")
                     || key.equalsIgnoreCase("environment_id")
                     || key.equalsIgnoreCase("environments")
                     || key.equalsIgnoreCase("onboarding_complete")

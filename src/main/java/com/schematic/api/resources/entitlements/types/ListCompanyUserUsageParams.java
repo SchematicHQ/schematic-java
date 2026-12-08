@@ -12,6 +12,7 @@ import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.schematic.api.core.ObjectMappers;
+import com.schematic.api.types.Currency;
 import com.schematic.api.types.UserUsageMetric;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
@@ -23,6 +24,8 @@ import java.util.Optional;
 @JsonDeserialize(builder = ListCompanyUserUsageParams.Builder.class)
 public final class ListCompanyUserUsageParams {
     private final Optional<String> companyId;
+
+    private final Optional<Currency> currency;
 
     private final Optional<OffsetDateTime> endTime;
 
@@ -40,6 +43,7 @@ public final class ListCompanyUserUsageParams {
 
     private ListCompanyUserUsageParams(
             Optional<String> companyId,
+            Optional<Currency> currency,
             Optional<OffsetDateTime> endTime,
             Optional<String> featureId,
             Optional<Long> limit,
@@ -48,6 +52,7 @@ public final class ListCompanyUserUsageParams {
             Optional<OffsetDateTime> startTime,
             Map<String, Object> additionalProperties) {
         this.companyId = companyId;
+        this.currency = currency;
         this.endTime = endTime;
         this.featureId = featureId;
         this.limit = limit;
@@ -63,6 +68,14 @@ public final class ListCompanyUserUsageParams {
     @JsonProperty("company_id")
     public Optional<String> getCompanyId() {
         return companyId;
+    }
+
+    /**
+     * @return Currency to report cost in when metric is cost; defaults to the currency most of the company's priced model calls are in
+     */
+    @JsonProperty("currency")
+    public Optional<Currency> getCurrency() {
+        return currency;
     }
 
     /**
@@ -126,6 +139,7 @@ public final class ListCompanyUserUsageParams {
 
     private boolean equalTo(ListCompanyUserUsageParams other) {
         return companyId.equals(other.companyId)
+                && currency.equals(other.currency)
                 && endTime.equals(other.endTime)
                 && featureId.equals(other.featureId)
                 && limit.equals(other.limit)
@@ -137,7 +151,14 @@ public final class ListCompanyUserUsageParams {
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
-                this.companyId, this.endTime, this.featureId, this.limit, this.metric, this.offset, this.startTime);
+                this.companyId,
+                this.currency,
+                this.endTime,
+                this.featureId,
+                this.limit,
+                this.metric,
+                this.offset,
+                this.startTime);
     }
 
     @java.lang.Override
@@ -152,6 +173,8 @@ public final class ListCompanyUserUsageParams {
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder {
         private Optional<String> companyId = Optional.empty();
+
+        private Optional<Currency> currency = Optional.empty();
 
         private Optional<OffsetDateTime> endTime = Optional.empty();
 
@@ -171,6 +194,7 @@ public final class ListCompanyUserUsageParams {
 
         public Builder from(ListCompanyUserUsageParams other) {
             companyId(other.getCompanyId());
+            currency(other.getCurrency());
             endTime(other.getEndTime());
             featureId(other.getFeatureId());
             limit(other.getLimit());
@@ -191,6 +215,20 @@ public final class ListCompanyUserUsageParams {
 
         public Builder companyId(String companyId) {
             this.companyId = Optional.ofNullable(companyId);
+            return this;
+        }
+
+        /**
+         * <p>Currency to report cost in when metric is cost; defaults to the currency most of the company's priced model calls are in</p>
+         */
+        @JsonSetter(value = "currency", nulls = Nulls.SKIP)
+        public Builder currency(Optional<Currency> currency) {
+            this.currency = currency;
+            return this;
+        }
+
+        public Builder currency(Currency currency) {
+            this.currency = Optional.ofNullable(currency);
             return this;
         }
 
@@ -280,12 +318,13 @@ public final class ListCompanyUserUsageParams {
 
         public ListCompanyUserUsageParams build() {
             return new ListCompanyUserUsageParams(
-                    companyId, endTime, featureId, limit, metric, offset, startTime, additionalProperties);
+                    companyId, currency, endTime, featureId, limit, metric, offset, startTime, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("company_id")
+                    || key.equalsIgnoreCase("currency")
                     || key.equalsIgnoreCase("end_time")
                     || key.equalsIgnoreCase("feature_id")
                     || key.equalsIgnoreCase("limit")
