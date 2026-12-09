@@ -426,6 +426,34 @@ String signature = ContextSignature.sign(
 
 The browser SDK reuses a signature until shortly before it expires, then asks for a new one. `sign` throws a `ContextSignatureException` when the secret is missing, the lifetime is out of range, or a key's value is null.
 
+## Temporary Access Tokens
+
+The drop-in components and React hooks read a company's billing state with a short-lived, company-scoped temporary access token. Your backend issues it with your secret key and returns only the token to the browser. Resolve the company from the signed-in session, never from the request, or anyone could get a token for another company.
+
+```java
+import com.schematic.api.Schematic;
+import com.schematic.api.resources.accesstokens.requests.IssueTemporaryAccessTokenRequestBody;
+import com.schematic.api.resources.accesstokens.types.IssueTemporaryAccessTokenResponse;
+import java.time.OffsetDateTime;
+import java.util.Map;
+
+Schematic schematic = Schematic.builder()
+    .apiKey(System.getenv("SCHEMATIC_SECRET_KEY"))
+    .build();
+
+IssueTemporaryAccessTokenResponse response = schematic.accesstokens().issueTemporaryAccessToken(
+    IssueTemporaryAccessTokenRequestBody.builder()
+        .resourceType("company")
+        .lookup(Map.of("id", session.getCompanyId()))
+        .userLookup(Map.of("id", session.getUserId()))
+        .build());
+
+String token = response.getData().getToken();
+OffsetDateTime expiresAt = response.getData().getExpiredAt();
+```
+
+`company` is the only resource type. `lookup` takes one of the company keys configured in Schematic. `userLookup` is optional and names the signed-in user, who must belong to that company, so the audit log attributes writes made with the token to them. Send `token` and `expiresAt` to the browser for the provider's `session.token` callback; the [components quickstart](https://docs.schematichq.com/components/quickstart) shows the browser side.
+
 ## Configuration Options
 
 There are a number of configuration options that can be specified using the builder when instantiating the Schematic client.
