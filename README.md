@@ -49,9 +49,7 @@ A number of these examples use `keys` to identify companies and users. Learn mor
 Create or update users and companies using identify events.
 
 ```java
-import com.fasterxml.jackson.databind.JsonNode;
 import com.schematic.api.Schematic;
-import com.schematic.api.core.ObjectMappers;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -67,10 +65,10 @@ EventBodyIdentifyCompany company = EventBodyIdentifyCompany.builder()
     .name("Acme Widgets, Inc.")
     .build();
 
-Map<String, JsonNode> traits = new HashMap<>();
-traits.put("city", ObjectMappers.JSON_MAPPER.valueToTree("Atlanta"));
-traits.put("high_score", ObjectMappers.JSON_MAPPER.valueToTree(25));
-traits.put("is_active", ObjectMappers.JSON_MAPPER.valueToTree(true));
+Map<String, Object> traits = new HashMap<>();
+traits.put("city", "Atlanta");
+traits.put("high_score", 25);
+traits.put("is_active", true);
 
 schematic.identify(keys, company, "Wile E. Coyote", traits);
 ```
@@ -114,9 +112,7 @@ schematic.track("some-action", company, user, traits, 10);
 Although it is faster to create companies and users via identify events, if you need to handle a response, you can use the companies API to upsert companies. Because you use your own identifiers to identify companies, rather than a Schematic company ID, creating and updating companies are both done via the same upsert operation:
 
 ```java
-import com.fasterxml.jackson.databind.JsonNode;
 import com.schematic.api.Schematic;
-import com.schematic.api.core.ObjectMappers;
 import com.schematic.api.types.UpsertCompanyRequestBody;
 import java.util.HashMap;
 import java.util.Map;
@@ -128,10 +124,10 @@ Schematic schematic = Schematic.builder()
 Map<String, String> keys = new HashMap<>();
 keys.put("id", "your-company-id");
 
-Map<String, JsonNode> traits = new HashMap<>();
-traits.put("city", ObjectMappers.JSON_MAPPER.valueToTree("Atlanta"));
-traits.put("high_score", ObjectMappers.JSON_MAPPER.valueToTree(25));
-traits.put("is_active", ObjectMappers.JSON_MAPPER.valueToTree(true));
+Map<String, Object> traits = new HashMap<>();
+traits.put("city", "Atlanta");
+traits.put("high_score", 25);
+traits.put("is_active", true);
 
 UpsertCompanyRequestBody request = UpsertCompanyRequestBody.builder()
     .keys(keys)
