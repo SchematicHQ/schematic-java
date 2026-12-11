@@ -12,6 +12,7 @@ import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.schematic.api.core.ObjectMappers;
+import com.schematic.api.types.BillingProviderType;
 import com.schematic.api.types.CatalogConfigOrderedBundle;
 import com.schematic.api.types.CatalogConfigOrderedPlan;
 import com.schematic.api.types.CatalogCustomCreditAmount;
@@ -24,6 +25,8 @@ import java.util.Optional;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = UpdateCatalogConfigurationRequestBody.Builder.class)
 public final class UpdateCatalogConfigurationRequestBody {
+    private final Optional<BillingProviderType> billingProvider;
+
     private final Optional<List<CatalogCustomCreditAmount>> customCreditAmounts;
 
     private final Optional<String> customPlanCtaText;
@@ -49,6 +52,7 @@ public final class UpdateCatalogConfigurationRequestBody {
     private final Map<String, Object> additionalProperties;
 
     private UpdateCatalogConfigurationRequestBody(
+            Optional<BillingProviderType> billingProvider,
             Optional<List<CatalogCustomCreditAmount>> customCreditAmounts,
             Optional<String> customPlanCtaText,
             Optional<String> customPlanCtaUrl,
@@ -61,6 +65,7 @@ public final class UpdateCatalogConfigurationRequestBody {
             Optional<String> pricingModel,
             Optional<String> pricingUrl,
             Map<String, Object> additionalProperties) {
+        this.billingProvider = billingProvider;
         this.customCreditAmounts = customCreditAmounts;
         this.customPlanCtaText = customPlanCtaText;
         this.customPlanCtaUrl = customPlanCtaUrl;
@@ -73,6 +78,14 @@ public final class UpdateCatalogConfigurationRequestBody {
         this.pricingModel = pricingModel;
         this.pricingUrl = pricingUrl;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return Who bills this catalog's plans in the request environment: stripe or schematic. The catalog then offers only the plans, add-ons and credit bundles that provider bills, and plans that bill nothing. Send null to offer them all.
+     */
+    @JsonProperty("billing_provider")
+    public Optional<BillingProviderType> getBillingProvider() {
+        return billingProvider;
     }
 
     /**
@@ -146,7 +159,8 @@ public final class UpdateCatalogConfigurationRequestBody {
     }
 
     private boolean equalTo(UpdateCatalogConfigurationRequestBody other) {
-        return customCreditAmounts.equals(other.customCreditAmounts)
+        return billingProvider.equals(other.billingProvider)
+                && customCreditAmounts.equals(other.customCreditAmounts)
                 && customPlanCtaText.equals(other.customPlanCtaText)
                 && customPlanCtaUrl.equals(other.customPlanCtaUrl)
                 && customPlanId.equals(other.customPlanId)
@@ -162,6 +176,7 @@ public final class UpdateCatalogConfigurationRequestBody {
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
+                this.billingProvider,
                 this.customCreditAmounts,
                 this.customPlanCtaText,
                 this.customPlanCtaUrl,
@@ -186,6 +201,8 @@ public final class UpdateCatalogConfigurationRequestBody {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder {
+        private Optional<BillingProviderType> billingProvider = Optional.empty();
+
         private Optional<List<CatalogCustomCreditAmount>> customCreditAmounts = Optional.empty();
 
         private Optional<String> customPlanCtaText = Optional.empty();
@@ -213,6 +230,7 @@ public final class UpdateCatalogConfigurationRequestBody {
         private Builder() {}
 
         public Builder from(UpdateCatalogConfigurationRequestBody other) {
+            billingProvider(other.getBillingProvider());
             customCreditAmounts(other.getCustomCreditAmounts());
             customPlanCtaText(other.getCustomPlanCtaText());
             customPlanCtaUrl(other.getCustomPlanCtaUrl());
@@ -224,6 +242,20 @@ public final class UpdateCatalogConfigurationRequestBody {
             orderedPlans(other.getOrderedPlans());
             pricingModel(other.getPricingModel());
             pricingUrl(other.getPricingUrl());
+            return this;
+        }
+
+        /**
+         * <p>Who bills this catalog's plans in the request environment: stripe or schematic. The catalog then offers only the plans, add-ons and credit bundles that provider bills, and plans that bill nothing. Send null to offer them all.</p>
+         */
+        @JsonSetter(value = "billing_provider", nulls = Nulls.SKIP)
+        public Builder billingProvider(Optional<BillingProviderType> billingProvider) {
+            this.billingProvider = billingProvider;
+            return this;
+        }
+
+        public Builder billingProvider(BillingProviderType billingProvider) {
+            this.billingProvider = Optional.ofNullable(billingProvider);
             return this;
         }
 
@@ -353,6 +385,7 @@ public final class UpdateCatalogConfigurationRequestBody {
 
         public UpdateCatalogConfigurationRequestBody build() {
             return new UpdateCatalogConfigurationRequestBody(
+                    billingProvider,
                     customCreditAmounts,
                     customPlanCtaText,
                     customPlanCtaUrl,
@@ -369,7 +402,8 @@ public final class UpdateCatalogConfigurationRequestBody {
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("custom_credit_amounts")
+            if (key.equalsIgnoreCase("billing_provider")
+                    || key.equalsIgnoreCase("custom_credit_amounts")
                     || key.equalsIgnoreCase("custom_plan_cta_text")
                     || key.equalsIgnoreCase("custom_plan_cta_url")
                     || key.equalsIgnoreCase("custom_plan_id")

@@ -37,6 +37,8 @@ public final class CreditCompanyGrantView {
 
     private final OffsetDateTime createdAt;
 
+    private final Optional<String> creditBundleName;
+
     private final String creditDescription;
 
     private final Optional<String> creditIcon;
@@ -121,6 +123,7 @@ public final class CreditCompanyGrantView {
             Optional<String> companyLicenseId,
             String companyName,
             OffsetDateTime createdAt,
+            Optional<String> creditBundleName,
             String creditDescription,
             Optional<String> creditIcon,
             String creditName,
@@ -166,6 +169,7 @@ public final class CreditCompanyGrantView {
         this.companyLicenseId = companyLicenseId;
         this.companyName = companyName;
         this.createdAt = createdAt;
+        this.creditBundleName = creditBundleName;
         this.creditDescription = creditDescription;
         this.creditIcon = creditIcon;
         this.creditName = creditName;
@@ -239,6 +243,11 @@ public final class CreditCompanyGrantView {
     @JsonProperty("created_at")
     public OffsetDateTime getCreatedAt() {
         return createdAt;
+    }
+
+    @JsonProperty("credit_bundle_name")
+    public Optional<String> getCreditBundleName() {
+        return creditBundleName;
     }
 
     @JsonProperty("credit_description")
@@ -445,6 +454,7 @@ public final class CreditCompanyGrantView {
                 && companyLicenseId.equals(other.companyLicenseId)
                 && companyName.equals(other.companyName)
                 && createdAt.equals(other.createdAt)
+                && creditBundleName.equals(other.creditBundleName)
                 && creditDescription.equals(other.creditDescription)
                 && creditIcon.equals(other.creditIcon)
                 && creditName.equals(other.creditName)
@@ -494,6 +504,7 @@ public final class CreditCompanyGrantView {
                 this.companyLicenseId,
                 this.companyName,
                 this.createdAt,
+                this.creditBundleName,
                 this.creditDescription,
                 this.creditIcon,
                 this.creditName,
@@ -618,6 +629,10 @@ public final class CreditCompanyGrantView {
         _FinalStage companyLicenseId(Optional<String> companyLicenseId);
 
         _FinalStage companyLicenseId(String companyLicenseId);
+
+        _FinalStage creditBundleName(Optional<String> creditBundleName);
+
+        _FinalStage creditBundleName(String creditBundleName);
 
         _FinalStage creditIcon(Optional<String> creditIcon);
 
@@ -827,6 +842,8 @@ public final class CreditCompanyGrantView {
 
         private Optional<String> creditIcon = Optional.empty();
 
+        private Optional<String> creditBundleName = Optional.empty();
+
         private Optional<String> companyLicenseId = Optional.empty();
 
         private Optional<String> billingCreditBundleId = Optional.empty();
@@ -846,6 +863,7 @@ public final class CreditCompanyGrantView {
             companyLicenseId(other.getCompanyLicenseId());
             companyName(other.getCompanyName());
             createdAt(other.getCreatedAt());
+            creditBundleName(other.getCreditBundleName());
             creditDescription(other.getCreditDescription());
             creditIcon(other.getCreditIcon());
             creditName(other.getCreditName());
@@ -1336,6 +1354,19 @@ public final class CreditCompanyGrantView {
         }
 
         @java.lang.Override
+        public _FinalStage creditBundleName(String creditBundleName) {
+            this.creditBundleName = Optional.ofNullable(creditBundleName);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "credit_bundle_name", nulls = Nulls.SKIP)
+        public _FinalStage creditBundleName(Optional<String> creditBundleName) {
+            this.creditBundleName = creditBundleName;
+            return this;
+        }
+
+        @java.lang.Override
         public _FinalStage companyLicenseId(String companyLicenseId) {
             this.companyLicenseId = Optional.ofNullable(companyLicenseId);
             return this;
@@ -1384,6 +1415,7 @@ public final class CreditCompanyGrantView {
                     companyLicenseId,
                     companyName,
                     createdAt,
+                    creditBundleName,
                     creditDescription,
                     creditIcon,
                     creditName,
@@ -1433,6 +1465,7 @@ public final class CreditCompanyGrantView {
                     || key.equalsIgnoreCase("company_license_id")
                     || key.equalsIgnoreCase("company_name")
                     || key.equalsIgnoreCase("created_at")
+                    || key.equalsIgnoreCase("credit_bundle_name")
                     || key.equalsIgnoreCase("credit_description")
                     || key.equalsIgnoreCase("credit_icon")
                     || key.equalsIgnoreCase("credit_name")

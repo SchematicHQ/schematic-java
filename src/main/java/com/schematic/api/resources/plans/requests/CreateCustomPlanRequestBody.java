@@ -12,6 +12,7 @@ import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.schematic.api.core.ObjectMappers;
+import com.schematic.api.types.BillingProviderType;
 import com.schematic.api.types.PlanIcon;
 import java.util.HashMap;
 import java.util.Map;
@@ -22,6 +23,8 @@ import org.jetbrains.annotations.NotNull;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = CreateCustomPlanRequestBody.Builder.class)
 public final class CreateCustomPlanRequestBody {
+    private final Optional<BillingProviderType> billingProvider;
+
     private final String companyId;
 
     private final Optional<String> copiedFromPlanId;
@@ -37,6 +40,7 @@ public final class CreateCustomPlanRequestBody {
     private final Map<String, Object> additionalProperties;
 
     private CreateCustomPlanRequestBody(
+            Optional<BillingProviderType> billingProvider,
             String companyId,
             Optional<String> copiedFromPlanId,
             Optional<String> copiedPriceId,
@@ -44,6 +48,7 @@ public final class CreateCustomPlanRequestBody {
             Optional<PlanIcon> icon,
             String name,
             Map<String, Object> additionalProperties) {
+        this.billingProvider = billingProvider;
         this.companyId = companyId;
         this.copiedFromPlanId = copiedFromPlanId;
         this.copiedPriceId = copiedPriceId;
@@ -51,6 +56,14 @@ public final class CreateCustomPlanRequestBody {
         this.icon = icon;
         this.name = name;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return Who bills the plan: stripe or schematic. Schematic needs Schematic Billing on, and Stripe needs a Stripe connection that bills. Omit it to bill through the environment's default provider.
+     */
+    @JsonProperty("billing_provider")
+    public Optional<BillingProviderType> getBillingProvider() {
+        return billingProvider;
     }
 
     @JsonProperty("company_id")
@@ -95,7 +108,8 @@ public final class CreateCustomPlanRequestBody {
     }
 
     private boolean equalTo(CreateCustomPlanRequestBody other) {
-        return companyId.equals(other.companyId)
+        return billingProvider.equals(other.billingProvider)
+                && companyId.equals(other.companyId)
                 && copiedFromPlanId.equals(other.copiedFromPlanId)
                 && copiedPriceId.equals(other.copiedPriceId)
                 && description.equals(other.description)
@@ -106,7 +120,13 @@ public final class CreateCustomPlanRequestBody {
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
-                this.companyId, this.copiedFromPlanId, this.copiedPriceId, this.description, this.icon, this.name);
+                this.billingProvider,
+                this.companyId,
+                this.copiedFromPlanId,
+                this.copiedPriceId,
+                this.description,
+                this.icon,
+                this.name);
     }
 
     @java.lang.Override
@@ -134,6 +154,13 @@ public final class CreateCustomPlanRequestBody {
         _FinalStage additionalProperty(String key, Object value);
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+        /**
+         * <p>Who bills the plan: stripe or schematic. Schematic needs Schematic Billing on, and Stripe needs a Stripe connection that bills. Omit it to bill through the environment's default provider.</p>
+         */
+        _FinalStage billingProvider(Optional<BillingProviderType> billingProvider);
+
+        _FinalStage billingProvider(BillingProviderType billingProvider);
 
         _FinalStage copiedFromPlanId(Optional<String> copiedFromPlanId);
 
@@ -166,12 +193,15 @@ public final class CreateCustomPlanRequestBody {
 
         private Optional<String> copiedFromPlanId = Optional.empty();
 
+        private Optional<BillingProviderType> billingProvider = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
         @java.lang.Override
         public Builder from(CreateCustomPlanRequestBody other) {
+            billingProvider(other.getBillingProvider());
             companyId(other.getCompanyId());
             copiedFromPlanId(other.getCopiedFromPlanId());
             copiedPriceId(other.getCopiedPriceId());
@@ -247,15 +277,43 @@ public final class CreateCustomPlanRequestBody {
             return this;
         }
 
+        /**
+         * <p>Who bills the plan: stripe or schematic. Schematic needs Schematic Billing on, and Stripe needs a Stripe connection that bills. Omit it to bill through the environment's default provider.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage billingProvider(BillingProviderType billingProvider) {
+            this.billingProvider = Optional.ofNullable(billingProvider);
+            return this;
+        }
+
+        /**
+         * <p>Who bills the plan: stripe or schematic. Schematic needs Schematic Billing on, and Stripe needs a Stripe connection that bills. Omit it to bill through the environment's default provider.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "billing_provider", nulls = Nulls.SKIP)
+        public _FinalStage billingProvider(Optional<BillingProviderType> billingProvider) {
+            this.billingProvider = billingProvider;
+            return this;
+        }
+
         @java.lang.Override
         public CreateCustomPlanRequestBody build() {
             return new CreateCustomPlanRequestBody(
-                    companyId, copiedFromPlanId, copiedPriceId, description, icon, name, additionalProperties);
+                    billingProvider,
+                    companyId,
+                    copiedFromPlanId,
+                    copiedPriceId,
+                    description,
+                    icon,
+                    name,
+                    additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("company_id")
+            if (key.equalsIgnoreCase("billing_provider")
+                    || key.equalsIgnoreCase("company_id")
                     || key.equalsIgnoreCase("copied_from_plan_id")
                     || key.equalsIgnoreCase("copied_price_id")
                     || key.equalsIgnoreCase("description")

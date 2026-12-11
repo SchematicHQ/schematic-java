@@ -32,6 +32,8 @@ public final class PlanDetailResponseData {
 
     private final Optional<BillingProductDetailResponseData> billingProduct;
 
+    private final Optional<BillingProviderType> billingProvider;
+
     private final BillingStrategy billingStrategy;
 
     private final Optional<List<PlanCatalogMembershipResponseData>> catalogs;
@@ -101,6 +103,7 @@ public final class PlanDetailResponseData {
             Optional<String> audienceType,
             Optional<BillingLinkedResourceResponseData> billingLinkedResource,
             Optional<BillingProductDetailResponseData> billingProduct,
+            Optional<BillingProviderType> billingProvider,
             BillingStrategy billingStrategy,
             Optional<List<PlanCatalogMembershipResponseData>> catalogs,
             ChargeType chargeType,
@@ -137,6 +140,7 @@ public final class PlanDetailResponseData {
         this.audienceType = audienceType;
         this.billingLinkedResource = billingLinkedResource;
         this.billingProduct = billingProduct;
+        this.billingProvider = billingProvider;
         this.billingStrategy = billingStrategy;
         this.catalogs = catalogs;
         this.chargeType = chargeType;
@@ -189,6 +193,14 @@ public final class PlanDetailResponseData {
     @JsonProperty("billing_product")
     public Optional<BillingProductDetailResponseData> getBillingProduct() {
         return billingProduct;
+    }
+
+    /**
+     * @return Who bills the plan in this environment: the provider chosen for it here, or else the provider of its prices. Null when the plan has neither in this environment, so its first prices go to the environment's default provider.
+     */
+    @JsonProperty("billing_provider")
+    public Optional<BillingProviderType> getBillingProvider() {
+        return billingProvider;
     }
 
     @JsonProperty("billing_strategy")
@@ -365,6 +377,7 @@ public final class PlanDetailResponseData {
                 && audienceType.equals(other.audienceType)
                 && billingLinkedResource.equals(other.billingLinkedResource)
                 && billingProduct.equals(other.billingProduct)
+                && billingProvider.equals(other.billingProvider)
                 && billingStrategy.equals(other.billingStrategy)
                 && catalogs.equals(other.catalogs)
                 && chargeType.equals(other.chargeType)
@@ -405,6 +418,7 @@ public final class PlanDetailResponseData {
                 this.audienceType,
                 this.billingLinkedResource,
                 this.billingProduct,
+                this.billingProvider,
                 this.billingStrategy,
                 this.catalogs,
                 this.chargeType,
@@ -523,6 +537,13 @@ public final class PlanDetailResponseData {
         _FinalStage billingProduct(Optional<BillingProductDetailResponseData> billingProduct);
 
         _FinalStage billingProduct(BillingProductDetailResponseData billingProduct);
+
+        /**
+         * <p>Who bills the plan in this environment: the provider chosen for it here, or else the provider of its prices. Null when the plan has neither in this environment, so its first prices go to the environment's default provider.</p>
+         */
+        _FinalStage billingProvider(Optional<BillingProviderType> billingProvider);
+
+        _FinalStage billingProvider(BillingProviderType billingProvider);
 
         _FinalStage catalogs(Optional<List<PlanCatalogMembershipResponseData>> catalogs);
 
@@ -686,6 +707,8 @@ public final class PlanDetailResponseData {
 
         private Optional<List<PlanCatalogMembershipResponseData>> catalogs = Optional.empty();
 
+        private Optional<BillingProviderType> billingProvider = Optional.empty();
+
         private Optional<BillingProductDetailResponseData> billingProduct = Optional.empty();
 
         private Optional<BillingLinkedResourceResponseData> billingLinkedResource = Optional.empty();
@@ -704,6 +727,7 @@ public final class PlanDetailResponseData {
             audienceType(other.getAudienceType());
             billingLinkedResource(other.getBillingLinkedResource());
             billingProduct(other.getBillingProduct());
+            billingProvider(other.getBillingProvider());
             billingStrategy(other.getBillingStrategy());
             catalogs(other.getCatalogs());
             chargeType(other.getChargeType());
@@ -1115,6 +1139,26 @@ public final class PlanDetailResponseData {
             return this;
         }
 
+        /**
+         * <p>Who bills the plan in this environment: the provider chosen for it here, or else the provider of its prices. Null when the plan has neither in this environment, so its first prices go to the environment's default provider.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage billingProvider(BillingProviderType billingProvider) {
+            this.billingProvider = Optional.ofNullable(billingProvider);
+            return this;
+        }
+
+        /**
+         * <p>Who bills the plan in this environment: the provider chosen for it here, or else the provider of its prices. Null when the plan has neither in this environment, so its first prices go to the environment's default provider.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "billing_provider", nulls = Nulls.SKIP)
+        public _FinalStage billingProvider(Optional<BillingProviderType> billingProvider) {
+            this.billingProvider = billingProvider;
+            return this;
+        }
+
         @java.lang.Override
         public _FinalStage billingProduct(BillingProductDetailResponseData billingProduct) {
             this.billingProduct = Optional.ofNullable(billingProduct);
@@ -1174,6 +1218,7 @@ public final class PlanDetailResponseData {
                     audienceType,
                     billingLinkedResource,
                     billingProduct,
+                    billingProvider,
                     billingStrategy,
                     catalogs,
                     chargeType,
@@ -1214,6 +1259,7 @@ public final class PlanDetailResponseData {
                     || key.equalsIgnoreCase("audience_type")
                     || key.equalsIgnoreCase("billing_linked_resource")
                     || key.equalsIgnoreCase("billing_product")
+                    || key.equalsIgnoreCase("billing_provider")
                     || key.equalsIgnoreCase("billing_strategy")
                     || key.equalsIgnoreCase("catalogs")
                     || key.equalsIgnoreCase("charge_type")

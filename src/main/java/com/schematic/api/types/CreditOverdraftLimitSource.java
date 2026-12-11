@@ -9,6 +9,9 @@ import com.fasterxml.jackson.annotation.JsonValue;
 public final class CreditOverdraftLimitSource {
     public static final CreditOverdraftLimitSource ADMIN = new CreditOverdraftLimitSource(Value.ADMIN, "admin");
 
+    public static final CreditOverdraftLimitSource CONTRACT =
+            new CreditOverdraftLimitSource(Value.CONTRACT, "contract");
+
     public static final CreditOverdraftLimitSource PLAN = new CreditOverdraftLimitSource(Value.PLAN, "plan");
 
     public static final CreditOverdraftLimitSource COMPANY = new CreditOverdraftLimitSource(Value.COMPANY, "company");
@@ -48,6 +51,8 @@ public final class CreditOverdraftLimitSource {
         switch (value) {
             case ADMIN:
                 return visitor.visitAdmin();
+            case CONTRACT:
+                return visitor.visitContract();
             case PLAN:
                 return visitor.visitPlan();
             case COMPANY:
@@ -63,6 +68,8 @@ public final class CreditOverdraftLimitSource {
         switch (value) {
             case "admin":
                 return ADMIN;
+            case "contract":
+                return CONTRACT;
             case "plan":
                 return PLAN;
             case "company":
@@ -77,6 +84,8 @@ public final class CreditOverdraftLimitSource {
 
         COMPANY,
 
+        CONTRACT,
+
         PLAN,
 
         UNKNOWN
@@ -86,6 +95,8 @@ public final class CreditOverdraftLimitSource {
         T visitAdmin();
 
         T visitCompany();
+
+        T visitContract();
 
         T visitPlan();
 

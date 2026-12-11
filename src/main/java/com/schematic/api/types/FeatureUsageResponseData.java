@@ -65,6 +65,8 @@ public final class FeatureUsageResponseData {
 
     private final Optional<Boolean> hasValidAllocation;
 
+    private final Optional<String> inheritedFromCompanyId;
+
     private final Optional<Boolean> isUnlimited;
 
     private final Optional<OffsetDateTime> metricResetAt;
@@ -117,6 +119,7 @@ public final class FeatureUsageResponseData {
             EntitlementType entitlementType,
             Optional<FeatureInPlanResponseData> feature,
             Optional<Boolean> hasValidAllocation,
+            Optional<String> inheritedFromCompanyId,
             Optional<Boolean> isUnlimited,
             Optional<OffsetDateTime> metricResetAt,
             Optional<MetricPeriodMonthReset> monthReset,
@@ -153,6 +156,7 @@ public final class FeatureUsageResponseData {
         this.entitlementType = entitlementType;
         this.feature = feature;
         this.hasValidAllocation = hasValidAllocation;
+        this.inheritedFromCompanyId = inheritedFromCompanyId;
         this.isUnlimited = isUnlimited;
         this.metricResetAt = metricResetAt;
         this.monthReset = monthReset;
@@ -312,6 +316,14 @@ public final class FeatureUsageResponseData {
     }
 
     /**
+     * @return The parent company the entitlement comes from, when the company holds none of its own for the feature. Null otherwise.
+     */
+    @JsonProperty("inherited_from_company_id")
+    public Optional<String> getInheritedFromCompanyId() {
+        return inheritedFromCompanyId;
+    }
+
+    /**
      * @return Whether this is an unlimited allocation
      */
     @JsonProperty("is_unlimited")
@@ -438,6 +450,7 @@ public final class FeatureUsageResponseData {
                 && entitlementType.equals(other.entitlementType)
                 && feature.equals(other.feature)
                 && hasValidAllocation.equals(other.hasValidAllocation)
+                && inheritedFromCompanyId.equals(other.inheritedFromCompanyId)
                 && isUnlimited.equals(other.isUnlimited)
                 && metricResetAt.equals(other.metricResetAt)
                 && monthReset.equals(other.monthReset)
@@ -478,6 +491,7 @@ public final class FeatureUsageResponseData {
                 this.entitlementType,
                 this.feature,
                 this.hasValidAllocation,
+                this.inheritedFromCompanyId,
                 this.isUnlimited,
                 this.metricResetAt,
                 this.monthReset,
@@ -633,6 +647,13 @@ public final class FeatureUsageResponseData {
         _FinalStage hasValidAllocation(Boolean hasValidAllocation);
 
         /**
+         * <p>The parent company the entitlement comes from, when the company holds none of its own for the feature. Null otherwise.</p>
+         */
+        _FinalStage inheritedFromCompanyId(Optional<String> inheritedFromCompanyId);
+
+        _FinalStage inheritedFromCompanyId(String inheritedFromCompanyId);
+
+        /**
          * <p>Whether this is an unlimited allocation</p>
          */
         _FinalStage isUnlimited(Optional<Boolean> isUnlimited);
@@ -752,6 +773,8 @@ public final class FeatureUsageResponseData {
 
         private Optional<Boolean> isUnlimited = Optional.empty();
 
+        private Optional<String> inheritedFromCompanyId = Optional.empty();
+
         private Optional<Boolean> hasValidAllocation = Optional.empty();
 
         private Optional<FeatureInPlanResponseData> feature = Optional.empty();
@@ -813,6 +836,7 @@ public final class FeatureUsageResponseData {
             entitlementType(other.getEntitlementType());
             feature(other.getFeature());
             hasValidAllocation(other.getHasValidAllocation());
+            inheritedFromCompanyId(other.getInheritedFromCompanyId());
             isUnlimited(other.getIsUnlimited());
             metricResetAt(other.getMetricResetAt());
             monthReset(other.getMonthReset());
@@ -1101,6 +1125,26 @@ public final class FeatureUsageResponseData {
         @JsonSetter(value = "is_unlimited", nulls = Nulls.SKIP)
         public _FinalStage isUnlimited(Optional<Boolean> isUnlimited) {
             this.isUnlimited = isUnlimited;
+            return this;
+        }
+
+        /**
+         * <p>The parent company the entitlement comes from, when the company holds none of its own for the feature. Null otherwise.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage inheritedFromCompanyId(String inheritedFromCompanyId) {
+            this.inheritedFromCompanyId = Optional.ofNullable(inheritedFromCompanyId);
+            return this;
+        }
+
+        /**
+         * <p>The parent company the entitlement comes from, when the company holds none of its own for the feature. Null otherwise.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "inherited_from_company_id", nulls = Nulls.SKIP)
+        public _FinalStage inheritedFromCompanyId(Optional<String> inheritedFromCompanyId) {
+            this.inheritedFromCompanyId = inheritedFromCompanyId;
             return this;
         }
 
@@ -1419,6 +1463,7 @@ public final class FeatureUsageResponseData {
                     entitlementType,
                     feature,
                     hasValidAllocation,
+                    inheritedFromCompanyId,
                     isUnlimited,
                     metricResetAt,
                     monthReset,
@@ -1459,6 +1504,7 @@ public final class FeatureUsageResponseData {
                     || key.equalsIgnoreCase("entitlement_type")
                     || key.equalsIgnoreCase("feature")
                     || key.equalsIgnoreCase("has_valid_allocation")
+                    || key.equalsIgnoreCase("inherited_from_company_id")
                     || key.equalsIgnoreCase("is_unlimited")
                     || key.equalsIgnoreCase("metric_reset_at")
                     || key.equalsIgnoreCase("month_reset")

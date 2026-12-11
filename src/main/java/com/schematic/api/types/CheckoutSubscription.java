@@ -47,6 +47,8 @@ public final class CheckoutSubscription {
 
     private final Optional<OffsetDateTime> expiredAt;
 
+    private final Optional<OffsetDateTime> heldUntil;
+
     private final String id;
 
     private final String interval;
@@ -62,6 +64,8 @@ public final class CheckoutSubscription {
     private final Optional<Long> pauseResumesAt;
 
     private final Optional<OffsetDateTime> pausedAt;
+
+    private final Optional<PaymentFailureResponseData> paymentFailure;
 
     private final long periodEnd;
 
@@ -94,6 +98,7 @@ public final class CheckoutSubscription {
             String customerExternalId,
             Optional<String> defaultPaymentMethodId,
             Optional<OffsetDateTime> expiredAt,
+            Optional<OffsetDateTime> heldUntil,
             String id,
             String interval,
             Optional<String> invoiceId,
@@ -102,6 +107,7 @@ public final class CheckoutSubscription {
             Optional<BillingSubscriptionPauseBehavior> pauseBehavior,
             Optional<Long> pauseResumesAt,
             Optional<OffsetDateTime> pausedAt,
+            Optional<PaymentFailureResponseData> paymentFailure,
             long periodEnd,
             long periodStart,
             BillingProviderType providerType,
@@ -123,6 +129,7 @@ public final class CheckoutSubscription {
         this.customerExternalId = customerExternalId;
         this.defaultPaymentMethodId = defaultPaymentMethodId;
         this.expiredAt = expiredAt;
+        this.heldUntil = heldUntil;
         this.id = id;
         this.interval = interval;
         this.invoiceId = invoiceId;
@@ -131,6 +138,7 @@ public final class CheckoutSubscription {
         this.pauseBehavior = pauseBehavior;
         this.pauseResumesAt = pauseResumesAt;
         this.pausedAt = pausedAt;
+        this.paymentFailure = paymentFailure;
         this.periodEnd = periodEnd;
         this.periodStart = periodStart;
         this.providerType = providerType;
@@ -202,6 +210,14 @@ public final class CheckoutSubscription {
         return expiredAt;
     }
 
+    /**
+     * @return Set while the billing provider holds the change until its payment succeeds. The hold lapses at this time, and nothing has changed yet.
+     */
+    @JsonProperty("held_until")
+    public Optional<OffsetDateTime> getHeldUntil() {
+        return heldUntil;
+    }
+
     @JsonProperty("id")
     public String getId() {
         return id;
@@ -240,6 +256,11 @@ public final class CheckoutSubscription {
     @JsonProperty("paused_at")
     public Optional<OffsetDateTime> getPausedAt() {
         return pausedAt;
+    }
+
+    @JsonProperty("payment_failure")
+    public Optional<PaymentFailureResponseData> getPaymentFailure() {
+        return paymentFailure;
     }
 
     @JsonProperty("period_end")
@@ -306,6 +327,7 @@ public final class CheckoutSubscription {
                 && customerExternalId.equals(other.customerExternalId)
                 && defaultPaymentMethodId.equals(other.defaultPaymentMethodId)
                 && expiredAt.equals(other.expiredAt)
+                && heldUntil.equals(other.heldUntil)
                 && id.equals(other.id)
                 && interval.equals(other.interval)
                 && invoiceId.equals(other.invoiceId)
@@ -314,6 +336,7 @@ public final class CheckoutSubscription {
                 && pauseBehavior.equals(other.pauseBehavior)
                 && pauseResumesAt.equals(other.pauseResumesAt)
                 && pausedAt.equals(other.pausedAt)
+                && paymentFailure.equals(other.paymentFailure)
                 && periodEnd == other.periodEnd
                 && periodStart == other.periodStart
                 && providerType.equals(other.providerType)
@@ -339,6 +362,7 @@ public final class CheckoutSubscription {
                 this.customerExternalId,
                 this.defaultPaymentMethodId,
                 this.expiredAt,
+                this.heldUntil,
                 this.id,
                 this.interval,
                 this.invoiceId,
@@ -347,6 +371,7 @@ public final class CheckoutSubscription {
                 this.pauseBehavior,
                 this.pauseResumesAt,
                 this.pausedAt,
+                this.paymentFailure,
                 this.periodEnd,
                 this.periodStart,
                 this.providerType,
@@ -455,6 +480,13 @@ public final class CheckoutSubscription {
 
         _FinalStage expiredAt(OffsetDateTime expiredAt);
 
+        /**
+         * <p>Set while the billing provider holds the change until its payment succeeds. The hold lapses at this time, and nothing has changed yet.</p>
+         */
+        _FinalStage heldUntil(Optional<OffsetDateTime> heldUntil);
+
+        _FinalStage heldUntil(OffsetDateTime heldUntil);
+
         _FinalStage invoiceId(Optional<String> invoiceId);
 
         _FinalStage invoiceId(String invoiceId);
@@ -478,6 +510,10 @@ public final class CheckoutSubscription {
         _FinalStage pausedAt(Optional<OffsetDateTime> pausedAt);
 
         _FinalStage pausedAt(OffsetDateTime pausedAt);
+
+        _FinalStage paymentFailure(Optional<PaymentFailureResponseData> paymentFailure);
+
+        _FinalStage paymentFailure(PaymentFailureResponseData paymentFailure);
 
         _FinalStage trialEnd(Optional<Long> trialEnd);
 
@@ -531,6 +567,8 @@ public final class CheckoutSubscription {
 
         private Optional<Long> trialEnd = Optional.empty();
 
+        private Optional<PaymentFailureResponseData> paymentFailure = Optional.empty();
+
         private Optional<OffsetDateTime> pausedAt = Optional.empty();
 
         private Optional<Long> pauseResumesAt = Optional.empty();
@@ -542,6 +580,8 @@ public final class CheckoutSubscription {
         private Optional<String> invoiceUrl = Optional.empty();
 
         private Optional<String> invoiceId = Optional.empty();
+
+        private Optional<OffsetDateTime> heldUntil = Optional.empty();
 
         private Optional<OffsetDateTime> expiredAt = Optional.empty();
 
@@ -577,6 +617,7 @@ public final class CheckoutSubscription {
             customerExternalId(other.getCustomerExternalId());
             defaultPaymentMethodId(other.getDefaultPaymentMethodId());
             expiredAt(other.getExpiredAt());
+            heldUntil(other.getHeldUntil());
             id(other.getId());
             interval(other.getInterval());
             invoiceId(other.getInvoiceId());
@@ -585,6 +626,7 @@ public final class CheckoutSubscription {
             pauseBehavior(other.getPauseBehavior());
             pauseResumesAt(other.getPauseResumesAt());
             pausedAt(other.getPausedAt());
+            paymentFailure(other.getPaymentFailure());
             periodEnd(other.getPeriodEnd());
             periodStart(other.getPeriodStart());
             providerType(other.getProviderType());
@@ -708,6 +750,19 @@ public final class CheckoutSubscription {
         }
 
         @java.lang.Override
+        public _FinalStage paymentFailure(PaymentFailureResponseData paymentFailure) {
+            this.paymentFailure = Optional.ofNullable(paymentFailure);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "payment_failure", nulls = Nulls.SKIP)
+        public _FinalStage paymentFailure(Optional<PaymentFailureResponseData> paymentFailure) {
+            this.paymentFailure = paymentFailure;
+            return this;
+        }
+
+        @java.lang.Override
         public _FinalStage pausedAt(OffsetDateTime pausedAt) {
             this.pausedAt = Optional.ofNullable(pausedAt);
             return this;
@@ -782,6 +837,26 @@ public final class CheckoutSubscription {
         @JsonSetter(value = "invoice_id", nulls = Nulls.SKIP)
         public _FinalStage invoiceId(Optional<String> invoiceId) {
             this.invoiceId = invoiceId;
+            return this;
+        }
+
+        /**
+         * <p>Set while the billing provider holds the change until its payment succeeds. The hold lapses at this time, and nothing has changed yet.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage heldUntil(OffsetDateTime heldUntil) {
+            this.heldUntil = Optional.ofNullable(heldUntil);
+            return this;
+        }
+
+        /**
+         * <p>Set while the billing provider holds the change until its payment succeeds. The hold lapses at this time, and nothing has changed yet.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "held_until", nulls = Nulls.SKIP)
+        public _FinalStage heldUntil(Optional<OffsetDateTime> heldUntil) {
+            this.heldUntil = heldUntil;
             return this;
         }
 
@@ -904,6 +979,7 @@ public final class CheckoutSubscription {
                     customerExternalId,
                     defaultPaymentMethodId,
                     expiredAt,
+                    heldUntil,
                     id,
                     interval,
                     invoiceId,
@@ -912,6 +988,7 @@ public final class CheckoutSubscription {
                     pauseBehavior,
                     pauseResumesAt,
                     pausedAt,
+                    paymentFailure,
                     periodEnd,
                     periodStart,
                     providerType,
@@ -937,6 +1014,7 @@ public final class CheckoutSubscription {
                     || key.equalsIgnoreCase("customer_external_id")
                     || key.equalsIgnoreCase("default_payment_method_id")
                     || key.equalsIgnoreCase("expired_at")
+                    || key.equalsIgnoreCase("held_until")
                     || key.equalsIgnoreCase("id")
                     || key.equalsIgnoreCase("interval")
                     || key.equalsIgnoreCase("invoice_id")
@@ -945,6 +1023,7 @@ public final class CheckoutSubscription {
                     || key.equalsIgnoreCase("pause_behavior")
                     || key.equalsIgnoreCase("pause_resumes_at")
                     || key.equalsIgnoreCase("paused_at")
+                    || key.equalsIgnoreCase("payment_failure")
                     || key.equalsIgnoreCase("period_end")
                     || key.equalsIgnoreCase("period_start")
                     || key.equalsIgnoreCase("provider_type")

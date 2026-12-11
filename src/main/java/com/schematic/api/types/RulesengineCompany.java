@@ -46,6 +46,8 @@ public final class RulesengineCompany {
 
     private final List<RulesengineCompanyMetric> metrics;
 
+    private final Optional<String> parentId;
+
     private final List<String> planIds;
 
     private final List<String> planVersionIds;
@@ -70,6 +72,7 @@ public final class RulesengineCompany {
             String id,
             Map<String, String> keys,
             List<RulesengineCompanyMetric> metrics,
+            Optional<String> parentId,
             List<String> planIds,
             List<String> planVersionIds,
             List<RulesengineRule> rules,
@@ -87,6 +90,7 @@ public final class RulesengineCompany {
         this.id = id;
         this.keys = keys;
         this.metrics = metrics;
+        this.parentId = parentId;
         this.planIds = planIds;
         this.planVersionIds = planVersionIds;
         this.rules = rules;
@@ -150,6 +154,11 @@ public final class RulesengineCompany {
         return metrics;
     }
 
+    @JsonProperty("parent_id")
+    public Optional<String> getParentId() {
+        return parentId;
+    }
+
     @JsonProperty("plan_ids")
     public List<String> getPlanIds() {
         return planIds;
@@ -198,6 +207,7 @@ public final class RulesengineCompany {
                 && id.equals(other.id)
                 && keys.equals(other.keys)
                 && metrics.equals(other.metrics)
+                && parentId.equals(other.parentId)
                 && planIds.equals(other.planIds)
                 && planVersionIds.equals(other.planVersionIds)
                 && rules.equals(other.rules)
@@ -219,6 +229,7 @@ public final class RulesengineCompany {
                 this.id,
                 this.keys,
                 this.metrics,
+                this.parentId,
                 this.planIds,
                 this.planVersionIds,
                 this.rules,
@@ -296,6 +307,10 @@ public final class RulesengineCompany {
 
         _FinalStage addAllMetrics(List<RulesengineCompanyMetric> metrics);
 
+        _FinalStage parentId(Optional<String> parentId);
+
+        _FinalStage parentId(String parentId);
+
         _FinalStage planIds(List<String> planIds);
 
         _FinalStage addPlanIds(String planIds);
@@ -343,6 +358,8 @@ public final class RulesengineCompany {
 
         private List<String> planIds = new ArrayList<>();
 
+        private Optional<String> parentId = Optional.empty();
+
         private List<RulesengineCompanyMetric> metrics = new ArrayList<>();
 
         private Map<String, String> keys = new LinkedHashMap<>();
@@ -376,6 +393,7 @@ public final class RulesengineCompany {
             id(other.getId());
             keys(other.getKeys());
             metrics(other.getMetrics());
+            parentId(other.getParentId());
             planIds(other.getPlanIds());
             planVersionIds(other.getPlanVersionIds());
             rules(other.getRules());
@@ -511,6 +529,19 @@ public final class RulesengineCompany {
             if (planIds != null) {
                 this.planIds.addAll(planIds);
             }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage parentId(String parentId) {
+            this.parentId = Optional.ofNullable(parentId);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "parent_id", nulls = Nulls.SKIP)
+        public _FinalStage parentId(Optional<String> parentId) {
+            this.parentId = parentId;
             return this;
         }
 
@@ -676,6 +707,7 @@ public final class RulesengineCompany {
                     id,
                     keys,
                     metrics,
+                    parentId,
                     planIds,
                     planVersionIds,
                     rules,
@@ -697,6 +729,7 @@ public final class RulesengineCompany {
                     || key.equalsIgnoreCase("id")
                     || key.equalsIgnoreCase("keys")
                     || key.equalsIgnoreCase("metrics")
+                    || key.equalsIgnoreCase("parent_id")
                     || key.equalsIgnoreCase("plan_ids")
                     || key.equalsIgnoreCase("plan_version_ids")
                     || key.equalsIgnoreCase("rules")

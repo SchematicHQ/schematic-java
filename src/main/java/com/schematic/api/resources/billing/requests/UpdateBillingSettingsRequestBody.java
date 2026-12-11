@@ -13,6 +13,7 @@ import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.schematic.api.core.ObjectMappers;
 import com.schematic.api.types.BillingProviderType;
+import com.schematic.api.types.BusinessDetailsRequestBody;
 import com.schematic.api.types.Collector;
 import java.util.HashMap;
 import java.util.Map;
@@ -22,27 +23,43 @@ import java.util.Optional;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = UpdateBillingSettingsRequestBody.Builder.class)
 public final class UpdateBillingSettingsRequestBody {
+    private final Optional<BusinessDetailsRequestBody> businessDetails;
+
     private final Optional<Collector> defaultCollector;
 
     private final Optional<BillingProviderType> defaultProviderType;
 
     private final Optional<String> invoiceReplyToEmail;
 
+    private final Optional<String> paymentInstructions;
+
     private final Optional<Boolean> schematicBillingEnabled;
 
     private final Map<String, Object> additionalProperties;
 
     private UpdateBillingSettingsRequestBody(
+            Optional<BusinessDetailsRequestBody> businessDetails,
             Optional<Collector> defaultCollector,
             Optional<BillingProviderType> defaultProviderType,
             Optional<String> invoiceReplyToEmail,
+            Optional<String> paymentInstructions,
             Optional<Boolean> schematicBillingEnabled,
             Map<String, Object> additionalProperties) {
+        this.businessDetails = businessDetails;
         this.defaultCollector = defaultCollector;
         this.defaultProviderType = defaultProviderType;
         this.invoiceReplyToEmail = invoiceReplyToEmail;
+        this.paymentInstructions = paymentInstructions;
         this.schematicBillingEnabled = schematicBillingEnabled;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return Who the invoices Schematic issues come from, printed on each one. They replace the details held, and a field left blank clears it. Left out, they stay as they are. An issued invoice keeps the details it was issued with.
+     */
+    @JsonProperty("business_details")
+    public Optional<BusinessDetailsRequestBody> getBusinessDetails() {
+        return businessDetails;
     }
 
     @JsonProperty("default_collector")
@@ -67,6 +84,14 @@ public final class UpdateBillingSettingsRequestBody {
     }
 
     /**
+     * @return Free text printed under the total of each invoice Schematic issues, such as bank details. Send null to clear it.
+     */
+    @JsonProperty("payment_instructions")
+    public Optional<String> getPaymentInstructions() {
+        return paymentInstructions;
+    }
+
+    /**
      * @return Whether Schematic can bill new plans in this environment. Turning it off stops new Schematic-billed plans. Companies Schematic already bills stay on Schematic.
      */
     @JsonProperty("schematic_billing_enabled")
@@ -86,18 +111,22 @@ public final class UpdateBillingSettingsRequestBody {
     }
 
     private boolean equalTo(UpdateBillingSettingsRequestBody other) {
-        return defaultCollector.equals(other.defaultCollector)
+        return businessDetails.equals(other.businessDetails)
+                && defaultCollector.equals(other.defaultCollector)
                 && defaultProviderType.equals(other.defaultProviderType)
                 && invoiceReplyToEmail.equals(other.invoiceReplyToEmail)
+                && paymentInstructions.equals(other.paymentInstructions)
                 && schematicBillingEnabled.equals(other.schematicBillingEnabled);
     }
 
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
+                this.businessDetails,
                 this.defaultCollector,
                 this.defaultProviderType,
                 this.invoiceReplyToEmail,
+                this.paymentInstructions,
                 this.schematicBillingEnabled);
     }
 
@@ -112,11 +141,15 @@ public final class UpdateBillingSettingsRequestBody {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder {
+        private Optional<BusinessDetailsRequestBody> businessDetails = Optional.empty();
+
         private Optional<Collector> defaultCollector = Optional.empty();
 
         private Optional<BillingProviderType> defaultProviderType = Optional.empty();
 
         private Optional<String> invoiceReplyToEmail = Optional.empty();
+
+        private Optional<String> paymentInstructions = Optional.empty();
 
         private Optional<Boolean> schematicBillingEnabled = Optional.empty();
 
@@ -125,10 +158,26 @@ public final class UpdateBillingSettingsRequestBody {
         private Builder() {}
 
         public Builder from(UpdateBillingSettingsRequestBody other) {
+            businessDetails(other.getBusinessDetails());
             defaultCollector(other.getDefaultCollector());
             defaultProviderType(other.getDefaultProviderType());
             invoiceReplyToEmail(other.getInvoiceReplyToEmail());
+            paymentInstructions(other.getPaymentInstructions());
             schematicBillingEnabled(other.getSchematicBillingEnabled());
+            return this;
+        }
+
+        /**
+         * <p>Who the invoices Schematic issues come from, printed on each one. They replace the details held, and a field left blank clears it. Left out, they stay as they are. An issued invoice keeps the details it was issued with.</p>
+         */
+        @JsonSetter(value = "business_details", nulls = Nulls.SKIP)
+        public Builder businessDetails(Optional<BusinessDetailsRequestBody> businessDetails) {
+            this.businessDetails = businessDetails;
+            return this;
+        }
+
+        public Builder businessDetails(BusinessDetailsRequestBody businessDetails) {
+            this.businessDetails = Optional.ofNullable(businessDetails);
             return this;
         }
 
@@ -172,6 +221,20 @@ public final class UpdateBillingSettingsRequestBody {
         }
 
         /**
+         * <p>Free text printed under the total of each invoice Schematic issues, such as bank details. Send null to clear it.</p>
+         */
+        @JsonSetter(value = "payment_instructions", nulls = Nulls.SKIP)
+        public Builder paymentInstructions(Optional<String> paymentInstructions) {
+            this.paymentInstructions = paymentInstructions;
+            return this;
+        }
+
+        public Builder paymentInstructions(String paymentInstructions) {
+            this.paymentInstructions = Optional.ofNullable(paymentInstructions);
+            return this;
+        }
+
+        /**
          * <p>Whether Schematic can bill new plans in this environment. Turning it off stops new Schematic-billed plans. Companies Schematic already bills stay on Schematic.</p>
          */
         @JsonSetter(value = "schematic_billing_enabled", nulls = Nulls.SKIP)
@@ -187,18 +250,22 @@ public final class UpdateBillingSettingsRequestBody {
 
         public UpdateBillingSettingsRequestBody build() {
             return new UpdateBillingSettingsRequestBody(
+                    businessDetails,
                     defaultCollector,
                     defaultProviderType,
                     invoiceReplyToEmail,
+                    paymentInstructions,
                     schematicBillingEnabled,
                     additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("default_collector")
+            if (key.equalsIgnoreCase("business_details")
+                    || key.equalsIgnoreCase("default_collector")
                     || key.equalsIgnoreCase("default_provider_type")
                     || key.equalsIgnoreCase("invoice_reply_to_email")
+                    || key.equalsIgnoreCase("payment_instructions")
                     || key.equalsIgnoreCase("schematic_billing_enabled")) {
                 return;
             }

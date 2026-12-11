@@ -26,6 +26,8 @@ public final class IssueTemporaryAccessTokenRequestBody {
 
     private final String resourceType;
 
+    private final Optional<Map<String, Map<String, String>>> scopes;
+
     private final Optional<Map<String, String>> userLookup;
 
     private final Map<String, Object> additionalProperties;
@@ -33,10 +35,12 @@ public final class IssueTemporaryAccessTokenRequestBody {
     private IssueTemporaryAccessTokenRequestBody(
             Map<String, String> lookup,
             String resourceType,
+            Optional<Map<String, Map<String, String>>> scopes,
             Optional<Map<String, String>> userLookup,
             Map<String, Object> additionalProperties) {
         this.lookup = lookup;
         this.resourceType = resourceType;
+        this.scopes = scopes;
         this.userLookup = userLookup;
         this.additionalProperties = additionalProperties;
     }
@@ -52,6 +56,14 @@ public final class IssueTemporaryAccessTokenRequestBody {
     @JsonProperty("resource_type")
     public String getResourceType() {
         return resourceType;
+    }
+
+    /**
+     * @return Optional scopes that limit what the token can reach, keyed by scope type. Each value identifies the resource, such as {&quot;catalog&quot;: {&quot;id&quot;: &quot;catalog_abc&quot;}}. A catalog scope limits the token to reading and checking out from that catalog. Without scopes, the token can use every catalog.
+     */
+    @JsonProperty("scopes")
+    public Optional<Map<String, Map<String, String>>> getScopes() {
+        return scopes;
     }
 
     /**
@@ -77,12 +89,13 @@ public final class IssueTemporaryAccessTokenRequestBody {
     private boolean equalTo(IssueTemporaryAccessTokenRequestBody other) {
         return lookup.equals(other.lookup)
                 && resourceType.equals(other.resourceType)
+                && scopes.equals(other.scopes)
                 && userLookup.equals(other.userLookup);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.lookup, this.resourceType, this.userLookup);
+        return Objects.hash(this.lookup, this.resourceType, this.scopes, this.userLookup);
     }
 
     @java.lang.Override
@@ -117,6 +130,13 @@ public final class IssueTemporaryAccessTokenRequestBody {
         _FinalStage lookup(String key, String value);
 
         /**
+         * <p>Optional scopes that limit what the token can reach, keyed by scope type. Each value identifies the resource, such as {&quot;catalog&quot;: {&quot;id&quot;: &quot;catalog_abc&quot;}}. A catalog scope limits the token to reading and checking out from that catalog. Without scopes, the token can use every catalog.</p>
+         */
+        _FinalStage scopes(Optional<Map<String, Map<String, String>>> scopes);
+
+        _FinalStage scopes(Map<String, Map<String, String>> scopes);
+
+        /**
          * <p>Optional key-value pairs that identify the user of your app the token is for, such as {&quot;email&quot;: &quot;user@example.com&quot;}. The user must belong to the company named by lookup. Writes made with the token are attributed to this user in the audit log; the token's access is the same either way.</p>
          */
         _FinalStage userLookup(Optional<Map<String, String>> userLookup);
@@ -130,6 +150,8 @@ public final class IssueTemporaryAccessTokenRequestBody {
 
         private Optional<Map<String, String>> userLookup = Optional.empty();
 
+        private Optional<Map<String, Map<String, String>>> scopes = Optional.empty();
+
         private Map<String, String> lookup = new LinkedHashMap<>();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -140,6 +162,7 @@ public final class IssueTemporaryAccessTokenRequestBody {
         public Builder from(IssueTemporaryAccessTokenRequestBody other) {
             lookup(other.getLookup());
             resourceType(other.getResourceType());
+            scopes(other.getScopes());
             userLookup(other.getUserLookup());
             return this;
         }
@@ -168,6 +191,26 @@ public final class IssueTemporaryAccessTokenRequestBody {
         @JsonSetter(value = "user_lookup", nulls = Nulls.SKIP)
         public _FinalStage userLookup(Optional<Map<String, String>> userLookup) {
             this.userLookup = userLookup;
+            return this;
+        }
+
+        /**
+         * <p>Optional scopes that limit what the token can reach, keyed by scope type. Each value identifies the resource, such as {&quot;catalog&quot;: {&quot;id&quot;: &quot;catalog_abc&quot;}}. A catalog scope limits the token to reading and checking out from that catalog. Without scopes, the token can use every catalog.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage scopes(Map<String, Map<String, String>> scopes) {
+            this.scopes = Optional.ofNullable(scopes);
+            return this;
+        }
+
+        /**
+         * <p>Optional scopes that limit what the token can reach, keyed by scope type. Each value identifies the resource, such as {&quot;catalog&quot;: {&quot;id&quot;: &quot;catalog_abc&quot;}}. A catalog scope limits the token to reading and checking out from that catalog. Without scopes, the token can use every catalog.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "scopes", nulls = Nulls.SKIP)
+        public _FinalStage scopes(Optional<Map<String, Map<String, String>>> scopes) {
+            this.scopes = scopes;
             return this;
         }
 
@@ -208,13 +251,15 @@ public final class IssueTemporaryAccessTokenRequestBody {
 
         @java.lang.Override
         public IssueTemporaryAccessTokenRequestBody build() {
-            return new IssueTemporaryAccessTokenRequestBody(lookup, resourceType, userLookup, additionalProperties);
+            return new IssueTemporaryAccessTokenRequestBody(
+                    lookup, resourceType, scopes, userLookup, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("lookup")
                     || key.equalsIgnoreCase("resource_type")
+                    || key.equalsIgnoreCase("scopes")
                     || key.equalsIgnoreCase("user_lookup")) {
                 return;
             }

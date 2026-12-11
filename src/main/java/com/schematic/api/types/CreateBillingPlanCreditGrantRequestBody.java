@@ -82,6 +82,8 @@ public final class CreateBillingPlanCreditGrantRequestBody {
 
     private final Optional<String> postpaidRatePerUnitDecimal;
 
+    private final Optional<Boolean> postpaidUserControlled;
+
     private final Optional<List<CreditGrantPriceTierRequestBody>> priceTiers;
 
     private final BillingPlanCreditGrantResetCadence resetCadence;
@@ -135,6 +137,7 @@ public final class CreateBillingPlanCreditGrantRequestBody {
             Optional<Boolean> postpaidEnabled,
             Optional<Long> postpaidRatePerUnit,
             Optional<String> postpaidRatePerUnitDecimal,
+            Optional<Boolean> postpaidUserControlled,
             Optional<List<CreditGrantPriceTierRequestBody>> priceTiers,
             BillingPlanCreditGrantResetCadence resetCadence,
             BillingPlanCreditGrantResetStart resetStart,
@@ -176,6 +179,7 @@ public final class CreateBillingPlanCreditGrantRequestBody {
         this.postpaidEnabled = postpaidEnabled;
         this.postpaidRatePerUnit = postpaidRatePerUnit;
         this.postpaidRatePerUnitDecimal = postpaidRatePerUnitDecimal;
+        this.postpaidUserControlled = postpaidUserControlled;
         this.priceTiers = priceTiers;
         this.resetCadence = resetCadence;
         this.resetStart = resetStart;
@@ -376,6 +380,14 @@ public final class CreateBillingPlanCreditGrantRequestBody {
     }
 
     /**
+     * @return Whether companies on this plan may turn billing in arrears off for this credit, which stops their usage at a zero balance. An admin can also turn it off or back on for one company, and the company can change it again.
+     */
+    @JsonProperty("postpaid_user_controlled")
+    public Optional<Boolean> getPostpaidUserControlled() {
+        return postpaidUserControlled;
+    }
+
+    /**
      * @return Tier table pricing the credits on this grant, cheapest bound first, the last tier unbounded. Give this instead of unit_price to charge a rate that changes with the number of credits on the invoice. Requires tier_mode.
      */
     @JsonProperty("price_tiers")
@@ -489,6 +501,7 @@ public final class CreateBillingPlanCreditGrantRequestBody {
                 && postpaidEnabled.equals(other.postpaidEnabled)
                 && postpaidRatePerUnit.equals(other.postpaidRatePerUnit)
                 && postpaidRatePerUnitDecimal.equals(other.postpaidRatePerUnitDecimal)
+                && postpaidUserControlled.equals(other.postpaidUserControlled)
                 && priceTiers.equals(other.priceTiers)
                 && resetCadence.equals(other.resetCadence)
                 && resetStart.equals(other.resetStart)
@@ -534,6 +547,7 @@ public final class CreateBillingPlanCreditGrantRequestBody {
                 this.postpaidEnabled,
                 this.postpaidRatePerUnit,
                 this.postpaidRatePerUnitDecimal,
+                this.postpaidUserControlled,
                 this.priceTiers,
                 this.resetCadence,
                 this.resetStart,
@@ -729,6 +743,13 @@ public final class CreateBillingPlanCreditGrantRequestBody {
         _FinalStage postpaidRatePerUnitDecimal(String postpaidRatePerUnitDecimal);
 
         /**
+         * <p>Whether companies on this plan may turn billing in arrears off for this credit, which stops their usage at a zero balance. An admin can also turn it off or back on for one company, and the company can change it again.</p>
+         */
+        _FinalStage postpaidUserControlled(Optional<Boolean> postpaidUserControlled);
+
+        _FinalStage postpaidUserControlled(Boolean postpaidUserControlled);
+
+        /**
          * <p>Tier table pricing the credits on this grant, cheapest bound first, the last tier unbounded. Give this instead of unit_price to charge a rate that changes with the number of credits on the invoice. Requires tier_mode.</p>
          */
         _FinalStage priceTiers(Optional<List<CreditGrantPriceTierRequestBody>> priceTiers);
@@ -810,6 +831,8 @@ public final class CreateBillingPlanCreditGrantRequestBody {
         private Optional<BillingPlanCreditGrantResetType> resetType = Optional.empty();
 
         private Optional<List<CreditGrantPriceTierRequestBody>> priceTiers = Optional.empty();
+
+        private Optional<Boolean> postpaidUserControlled = Optional.empty();
 
         private Optional<String> postpaidRatePerUnitDecimal = Optional.empty();
 
@@ -901,6 +924,7 @@ public final class CreateBillingPlanCreditGrantRequestBody {
             postpaidEnabled(other.getPostpaidEnabled());
             postpaidRatePerUnit(other.getPostpaidRatePerUnit());
             postpaidRatePerUnitDecimal(other.getPostpaidRatePerUnitDecimal());
+            postpaidUserControlled(other.getPostpaidUserControlled());
             priceTiers(other.getPriceTiers());
             resetCadence(other.getResetCadence());
             resetStart(other.getResetStart());
@@ -1099,6 +1123,26 @@ public final class CreateBillingPlanCreditGrantRequestBody {
         @JsonSetter(value = "price_tiers", nulls = Nulls.SKIP)
         public _FinalStage priceTiers(Optional<List<CreditGrantPriceTierRequestBody>> priceTiers) {
             this.priceTiers = priceTiers;
+            return this;
+        }
+
+        /**
+         * <p>Whether companies on this plan may turn billing in arrears off for this credit, which stops their usage at a zero balance. An admin can also turn it off or back on for one company, and the company can change it again.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage postpaidUserControlled(Boolean postpaidUserControlled) {
+            this.postpaidUserControlled = Optional.ofNullable(postpaidUserControlled);
+            return this;
+        }
+
+        /**
+         * <p>Whether companies on this plan may turn billing in arrears off for this credit, which stops their usage at a zero balance. An admin can also turn it off or back on for one company, and the company can change it again.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "postpaid_user_controlled", nulls = Nulls.SKIP)
+        public _FinalStage postpaidUserControlled(Optional<Boolean> postpaidUserControlled) {
+            this.postpaidUserControlled = postpaidUserControlled;
             return this;
         }
 
@@ -1570,6 +1614,7 @@ public final class CreateBillingPlanCreditGrantRequestBody {
                     postpaidEnabled,
                     postpaidRatePerUnit,
                     postpaidRatePerUnitDecimal,
+                    postpaidUserControlled,
                     priceTiers,
                     resetCadence,
                     resetStart,
@@ -1615,6 +1660,7 @@ public final class CreateBillingPlanCreditGrantRequestBody {
                     || key.equalsIgnoreCase("postpaid_enabled")
                     || key.equalsIgnoreCase("postpaid_rate_per_unit")
                     || key.equalsIgnoreCase("postpaid_rate_per_unit_decimal")
+                    || key.equalsIgnoreCase("postpaid_user_controlled")
                     || key.equalsIgnoreCase("price_tiers")
                     || key.equalsIgnoreCase("reset_cadence")
                     || key.equalsIgnoreCase("reset_start")

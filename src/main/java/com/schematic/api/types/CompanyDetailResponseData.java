@@ -47,6 +47,8 @@ public final class CompanyDetailResponseData {
 
     private final List<CustomPlanBillingResponseData> customPlanBillings;
 
+    private final List<Rule> customPlanRules;
+
     private final Optional<PaymentMethodResponseData> defaultPaymentMethod;
 
     private final List<FeatureEntitlement> entitlements;
@@ -57,6 +59,8 @@ public final class CompanyDetailResponseData {
 
     private final String id;
 
+    private final List<Rule> inheritedRules;
+
     private final List<EntityKeyDetailResponseData> keys;
 
     private final Optional<OffsetDateTime> lastSeenAt;
@@ -66,6 +70,8 @@ public final class CompanyDetailResponseData {
     private final List<CompanyEventPeriodMetricsResponseData> metrics;
 
     private final String name;
+
+    private final Optional<NextTermFailureResponseData> nextTermFailure;
 
     private final Optional<CompanyParentResponseData> parent;
 
@@ -103,16 +109,19 @@ public final class CompanyDetailResponseData {
             Optional<String> companyType,
             OffsetDateTime createdAt,
             List<CustomPlanBillingResponseData> customPlanBillings,
+            List<Rule> customPlanRules,
             Optional<PaymentMethodResponseData> defaultPaymentMethod,
             List<FeatureEntitlement> entitlements,
             List<EntityTraitDetailResponseData> entityTraits,
             String environmentId,
             String id,
+            List<Rule> inheritedRules,
             List<EntityKeyDetailResponseData> keys,
             Optional<OffsetDateTime> lastSeenAt,
             Optional<String> logoUrl,
             List<CompanyEventPeriodMetricsResponseData> metrics,
             String name,
+            Optional<NextTermFailureResponseData> nextTermFailure,
             Optional<CompanyParentResponseData> parent,
             List<PaymentMethodResponseData> paymentMethods,
             Optional<PendingMigrationResponseData> pendingMigration,
@@ -136,16 +145,19 @@ public final class CompanyDetailResponseData {
         this.companyType = companyType;
         this.createdAt = createdAt;
         this.customPlanBillings = customPlanBillings;
+        this.customPlanRules = customPlanRules;
         this.defaultPaymentMethod = defaultPaymentMethod;
         this.entitlements = entitlements;
         this.entityTraits = entityTraits;
         this.environmentId = environmentId;
         this.id = id;
+        this.inheritedRules = inheritedRules;
         this.keys = keys;
         this.lastSeenAt = lastSeenAt;
         this.logoUrl = logoUrl;
         this.metrics = metrics;
         this.name = name;
+        this.nextTermFailure = nextTermFailure;
         this.parent = parent;
         this.paymentMethods = paymentMethods;
         this.pendingMigration = pendingMigration;
@@ -221,6 +233,14 @@ public final class CompanyDetailResponseData {
         return customPlanBillings;
     }
 
+    /**
+     * @return Entitlement rules from the company's custom plan, evaluated alongside the company's rules. Empty while an unpaid invoice has revoked the company's access.
+     */
+    @JsonProperty("custom_plan_rules")
+    public List<Rule> getCustomPlanRules() {
+        return customPlanRules;
+    }
+
     @JsonProperty("default_payment_method")
     public Optional<PaymentMethodResponseData> getDefaultPaymentMethod() {
         return defaultPaymentMethod;
@@ -246,6 +266,14 @@ public final class CompanyDetailResponseData {
         return id;
     }
 
+    /**
+     * @return Rules this company inherits from its parent company, evaluated alongside the company's own rules. Empty when it has no parent.
+     */
+    @JsonProperty("inherited_rules")
+    public List<Rule> getInheritedRules() {
+        return inheritedRules;
+    }
+
     @JsonProperty("keys")
     public List<EntityKeyDetailResponseData> getKeys() {
         return keys;
@@ -269,6 +297,14 @@ public final class CompanyDetailResponseData {
     @JsonProperty("name")
     public String getName() {
         return name;
+    }
+
+    /**
+     * @return A custom plan's next term that couldn't be set up in Stripe: still unattached within a day of its start, or past its start without it. Null otherwise.
+     */
+    @JsonProperty("next_term_failure")
+    public Optional<NextTermFailureResponseData> getNextTermFailure() {
+        return nextTermFailure;
     }
 
     /**
@@ -358,16 +394,19 @@ public final class CompanyDetailResponseData {
                 && companyType.equals(other.companyType)
                 && createdAt.equals(other.createdAt)
                 && customPlanBillings.equals(other.customPlanBillings)
+                && customPlanRules.equals(other.customPlanRules)
                 && defaultPaymentMethod.equals(other.defaultPaymentMethod)
                 && entitlements.equals(other.entitlements)
                 && entityTraits.equals(other.entityTraits)
                 && environmentId.equals(other.environmentId)
                 && id.equals(other.id)
+                && inheritedRules.equals(other.inheritedRules)
                 && keys.equals(other.keys)
                 && lastSeenAt.equals(other.lastSeenAt)
                 && logoUrl.equals(other.logoUrl)
                 && metrics.equals(other.metrics)
                 && name.equals(other.name)
+                && nextTermFailure.equals(other.nextTermFailure)
                 && parent.equals(other.parent)
                 && paymentMethods.equals(other.paymentMethods)
                 && pendingMigration.equals(other.pendingMigration)
@@ -395,16 +434,19 @@ public final class CompanyDetailResponseData {
                 this.companyType,
                 this.createdAt,
                 this.customPlanBillings,
+                this.customPlanRules,
                 this.defaultPaymentMethod,
                 this.entitlements,
                 this.entityTraits,
                 this.environmentId,
                 this.id,
+                this.inheritedRules,
                 this.keys,
                 this.lastSeenAt,
                 this.logoUrl,
                 this.metrics,
                 this.name,
+                this.nextTermFailure,
                 this.parent,
                 this.paymentMethods,
                 this.pendingMigration,
@@ -512,6 +554,15 @@ public final class CompanyDetailResponseData {
 
         _FinalStage addAllCustomPlanBillings(List<CustomPlanBillingResponseData> customPlanBillings);
 
+        /**
+         * <p>Entitlement rules from the company's custom plan, evaluated alongside the company's rules. Empty while an unpaid invoice has revoked the company's access.</p>
+         */
+        _FinalStage customPlanRules(List<Rule> customPlanRules);
+
+        _FinalStage addCustomPlanRules(Rule customPlanRules);
+
+        _FinalStage addAllCustomPlanRules(List<Rule> customPlanRules);
+
         _FinalStage defaultPaymentMethod(Optional<PaymentMethodResponseData> defaultPaymentMethod);
 
         _FinalStage defaultPaymentMethod(PaymentMethodResponseData defaultPaymentMethod);
@@ -527,6 +578,15 @@ public final class CompanyDetailResponseData {
         _FinalStage addEntityTraits(EntityTraitDetailResponseData entityTraits);
 
         _FinalStage addAllEntityTraits(List<EntityTraitDetailResponseData> entityTraits);
+
+        /**
+         * <p>Rules this company inherits from its parent company, evaluated alongside the company's own rules. Empty when it has no parent.</p>
+         */
+        _FinalStage inheritedRules(List<Rule> inheritedRules);
+
+        _FinalStage addInheritedRules(Rule inheritedRules);
+
+        _FinalStage addAllInheritedRules(List<Rule> inheritedRules);
 
         _FinalStage keys(List<EntityKeyDetailResponseData> keys);
 
@@ -547,6 +607,13 @@ public final class CompanyDetailResponseData {
         _FinalStage addMetrics(CompanyEventPeriodMetricsResponseData metrics);
 
         _FinalStage addAllMetrics(List<CompanyEventPeriodMetricsResponseData> metrics);
+
+        /**
+         * <p>A custom plan's next term that couldn't be set up in Stripe: still unattached within a day of its start, or past its start without it. Null otherwise.</p>
+         */
+        _FinalStage nextTermFailure(Optional<NextTermFailureResponseData> nextTermFailure);
+
+        _FinalStage nextTermFailure(NextTermFailureResponseData nextTermFailure);
 
         /**
          * <p>The company this company belongs to. Null when it has no parent.</p>
@@ -642,6 +709,8 @@ public final class CompanyDetailResponseData {
 
         private Optional<CompanyParentResponseData> parent = Optional.empty();
 
+        private Optional<NextTermFailureResponseData> nextTermFailure = Optional.empty();
+
         private List<CompanyEventPeriodMetricsResponseData> metrics = new ArrayList<>();
 
         private Optional<String> logoUrl = Optional.empty();
@@ -650,11 +719,15 @@ public final class CompanyDetailResponseData {
 
         private List<EntityKeyDetailResponseData> keys = new ArrayList<>();
 
+        private List<Rule> inheritedRules = new ArrayList<>();
+
         private List<EntityTraitDetailResponseData> entityTraits = new ArrayList<>();
 
         private List<FeatureEntitlement> entitlements = new ArrayList<>();
 
         private Optional<PaymentMethodResponseData> defaultPaymentMethod = Optional.empty();
+
+        private List<Rule> customPlanRules = new ArrayList<>();
 
         private List<CustomPlanBillingResponseData> customPlanBillings = new ArrayList<>();
 
@@ -691,16 +764,19 @@ public final class CompanyDetailResponseData {
             companyType(other.getCompanyType());
             createdAt(other.getCreatedAt());
             customPlanBillings(other.getCustomPlanBillings());
+            customPlanRules(other.getCustomPlanRules());
             defaultPaymentMethod(other.getDefaultPaymentMethod());
             entitlements(other.getEntitlements());
             entityTraits(other.getEntityTraits());
             environmentId(other.getEnvironmentId());
             id(other.getId());
+            inheritedRules(other.getInheritedRules());
             keys(other.getKeys());
             lastSeenAt(other.getLastSeenAt());
             logoUrl(other.getLogoUrl());
             metrics(other.getMetrics());
             name(other.getName());
+            nextTermFailure(other.getNextTermFailure());
             parent(other.getParent());
             paymentMethods(other.getPaymentMethods());
             pendingMigration(other.getPendingMigration());
@@ -940,6 +1016,26 @@ public final class CompanyDetailResponseData {
             return this;
         }
 
+        /**
+         * <p>A custom plan's next term that couldn't be set up in Stripe: still unattached within a day of its start, or past its start without it. Null otherwise.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage nextTermFailure(NextTermFailureResponseData nextTermFailure) {
+            this.nextTermFailure = Optional.ofNullable(nextTermFailure);
+            return this;
+        }
+
+        /**
+         * <p>A custom plan's next term that couldn't be set up in Stripe: still unattached within a day of its start, or past its start without it. Null otherwise.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "next_term_failure", nulls = Nulls.SKIP)
+        public _FinalStage nextTermFailure(Optional<NextTermFailureResponseData> nextTermFailure) {
+            this.nextTermFailure = nextTermFailure;
+            return this;
+        }
+
         @java.lang.Override
         public _FinalStage addAllMetrics(List<CompanyEventPeriodMetricsResponseData> metrics) {
             if (metrics != null) {
@@ -1014,6 +1110,41 @@ public final class CompanyDetailResponseData {
             return this;
         }
 
+        /**
+         * <p>Rules this company inherits from its parent company, evaluated alongside the company's own rules. Empty when it has no parent.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addAllInheritedRules(List<Rule> inheritedRules) {
+            if (inheritedRules != null) {
+                this.inheritedRules.addAll(inheritedRules);
+            }
+            return this;
+        }
+
+        /**
+         * <p>Rules this company inherits from its parent company, evaluated alongside the company's own rules. Empty when it has no parent.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addInheritedRules(Rule inheritedRules) {
+            this.inheritedRules.add(inheritedRules);
+            return this;
+        }
+
+        /**
+         * <p>Rules this company inherits from its parent company, evaluated alongside the company's own rules. Empty when it has no parent.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "inherited_rules", nulls = Nulls.SKIP)
+        public _FinalStage inheritedRules(List<Rule> inheritedRules) {
+            this.inheritedRules.clear();
+            if (inheritedRules != null) {
+                this.inheritedRules.addAll(inheritedRules);
+            }
+            return this;
+        }
+
         @java.lang.Override
         public _FinalStage addAllEntityTraits(List<EntityTraitDetailResponseData> entityTraits) {
             if (entityTraits != null) {
@@ -1072,6 +1203,41 @@ public final class CompanyDetailResponseData {
         @JsonSetter(value = "default_payment_method", nulls = Nulls.SKIP)
         public _FinalStage defaultPaymentMethod(Optional<PaymentMethodResponseData> defaultPaymentMethod) {
             this.defaultPaymentMethod = defaultPaymentMethod;
+            return this;
+        }
+
+        /**
+         * <p>Entitlement rules from the company's custom plan, evaluated alongside the company's rules. Empty while an unpaid invoice has revoked the company's access.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addAllCustomPlanRules(List<Rule> customPlanRules) {
+            if (customPlanRules != null) {
+                this.customPlanRules.addAll(customPlanRules);
+            }
+            return this;
+        }
+
+        /**
+         * <p>Entitlement rules from the company's custom plan, evaluated alongside the company's rules. Empty while an unpaid invoice has revoked the company's access.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addCustomPlanRules(Rule customPlanRules) {
+            this.customPlanRules.add(customPlanRules);
+            return this;
+        }
+
+        /**
+         * <p>Entitlement rules from the company's custom plan, evaluated alongside the company's rules. Empty while an unpaid invoice has revoked the company's access.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "custom_plan_rules", nulls = Nulls.SKIP)
+        public _FinalStage customPlanRules(List<Rule> customPlanRules) {
+            this.customPlanRules.clear();
+            if (customPlanRules != null) {
+                this.customPlanRules.addAll(customPlanRules);
+            }
             return this;
         }
 
@@ -1246,16 +1412,19 @@ public final class CompanyDetailResponseData {
                     companyType,
                     createdAt,
                     customPlanBillings,
+                    customPlanRules,
                     defaultPaymentMethod,
                     entitlements,
                     entityTraits,
                     environmentId,
                     id,
+                    inheritedRules,
                     keys,
                     lastSeenAt,
                     logoUrl,
                     metrics,
                     name,
+                    nextTermFailure,
                     parent,
                     paymentMethods,
                     pendingMigration,
@@ -1283,16 +1452,19 @@ public final class CompanyDetailResponseData {
                     || key.equalsIgnoreCase("company_type")
                     || key.equalsIgnoreCase("created_at")
                     || key.equalsIgnoreCase("custom_plan_billings")
+                    || key.equalsIgnoreCase("custom_plan_rules")
                     || key.equalsIgnoreCase("default_payment_method")
                     || key.equalsIgnoreCase("entitlements")
                     || key.equalsIgnoreCase("entity_traits")
                     || key.equalsIgnoreCase("environment_id")
                     || key.equalsIgnoreCase("id")
+                    || key.equalsIgnoreCase("inherited_rules")
                     || key.equalsIgnoreCase("keys")
                     || key.equalsIgnoreCase("last_seen_at")
                     || key.equalsIgnoreCase("logo_url")
                     || key.equalsIgnoreCase("metrics")
                     || key.equalsIgnoreCase("name")
+                    || key.equalsIgnoreCase("next_term_failure")
                     || key.equalsIgnoreCase("parent")
                     || key.equalsIgnoreCase("payment_methods")
                     || key.equalsIgnoreCase("pending_migration")

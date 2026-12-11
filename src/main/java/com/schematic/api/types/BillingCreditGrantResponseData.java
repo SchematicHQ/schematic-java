@@ -33,6 +33,8 @@ public final class BillingCreditGrantResponseData {
 
     private final Optional<String> creditBundleId;
 
+    private final Optional<String> creditBundleName;
+
     private final Optional<String> creditIcon;
 
     private final String creditId;
@@ -97,6 +99,7 @@ public final class BillingCreditGrantResponseData {
             String companyName,
             OffsetDateTime createdAt,
             Optional<String> creditBundleId,
+            Optional<String> creditBundleName,
             Optional<String> creditIcon,
             String creditId,
             String creditName,
@@ -131,6 +134,7 @@ public final class BillingCreditGrantResponseData {
         this.companyName = companyName;
         this.createdAt = createdAt;
         this.creditBundleId = creditBundleId;
+        this.creditBundleName = creditBundleName;
         this.creditIcon = creditIcon;
         this.creditId = creditId;
         this.creditName = creditName;
@@ -191,6 +195,14 @@ public final class BillingCreditGrantResponseData {
     @JsonProperty("credit_bundle_id")
     public Optional<String> getCreditBundleId() {
         return creditBundleId;
+    }
+
+    /**
+     * @return Name of the catalog bundle this grant was issued from.
+     */
+    @JsonProperty("credit_bundle_name")
+    public Optional<String> getCreditBundleName() {
+        return creditBundleName;
     }
 
     @JsonProperty("credit_icon")
@@ -315,6 +327,9 @@ public final class BillingCreditGrantResponseData {
         return sourceGrantId;
     }
 
+    /**
+     * @return Deprecated; compose the label from grant_reason, plan_name, license_name, credit_bundle_name and price.
+     */
     @JsonProperty("source_label")
     public String getSourceLabel() {
         return sourceLabel;
@@ -362,6 +377,7 @@ public final class BillingCreditGrantResponseData {
                 && companyName.equals(other.companyName)
                 && createdAt.equals(other.createdAt)
                 && creditBundleId.equals(other.creditBundleId)
+                && creditBundleName.equals(other.creditBundleName)
                 && creditIcon.equals(other.creditIcon)
                 && creditId.equals(other.creditId)
                 && creditName.equals(other.creditName)
@@ -400,6 +416,7 @@ public final class BillingCreditGrantResponseData {
                 this.companyName,
                 this.createdAt,
                 this.creditBundleId,
+                this.creditBundleName,
                 this.creditIcon,
                 this.creditId,
                 this.creditName,
@@ -486,6 +503,9 @@ public final class BillingCreditGrantResponseData {
     }
 
     public interface SourceLabelStage {
+        /**
+         * <p>Deprecated; compose the label from grant_reason, plan_name, license_name, credit_bundle_name and price.</p>
+         */
         UpdatedAtStage sourceLabel(@NotNull String sourceLabel);
     }
 
@@ -513,6 +533,13 @@ public final class BillingCreditGrantResponseData {
         _FinalStage creditBundleId(Optional<String> creditBundleId);
 
         _FinalStage creditBundleId(String creditBundleId);
+
+        /**
+         * <p>Name of the catalog bundle this grant was issued from.</p>
+         */
+        _FinalStage creditBundleName(Optional<String> creditBundleName);
+
+        _FinalStage creditBundleName(String creditBundleName);
 
         _FinalStage creditIcon(Optional<String> creditIcon);
 
@@ -677,6 +704,8 @@ public final class BillingCreditGrantResponseData {
 
         private Optional<String> creditIcon = Optional.empty();
 
+        private Optional<String> creditBundleName = Optional.empty();
+
         private Optional<String> creditBundleId = Optional.empty();
 
         private Optional<String> companyLicenseId = Optional.empty();
@@ -692,6 +721,7 @@ public final class BillingCreditGrantResponseData {
             companyName(other.getCompanyName());
             createdAt(other.getCreatedAt());
             creditBundleId(other.getCreditBundleId());
+            creditBundleName(other.getCreditBundleName());
             creditIcon(other.getCreditIcon());
             creditId(other.getCreditId());
             creditName(other.getCreditName());
@@ -800,6 +830,10 @@ public final class BillingCreditGrantResponseData {
             return this;
         }
 
+        /**
+         * <p>Deprecated; compose the label from grant_reason, plan_name, license_name, credit_bundle_name and price.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
         @java.lang.Override
         @JsonSetter("source_label")
         public UpdatedAtStage sourceLabel(@NotNull String sourceLabel) {
@@ -1077,6 +1111,26 @@ public final class BillingCreditGrantResponseData {
         }
 
         /**
+         * <p>Name of the catalog bundle this grant was issued from.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage creditBundleName(String creditBundleName) {
+            this.creditBundleName = Optional.ofNullable(creditBundleName);
+            return this;
+        }
+
+        /**
+         * <p>Name of the catalog bundle this grant was issued from.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "credit_bundle_name", nulls = Nulls.SKIP)
+        public _FinalStage creditBundleName(Optional<String> creditBundleName) {
+            this.creditBundleName = creditBundleName;
+            return this;
+        }
+
+        /**
          * <p>The catalog bundle this grant was issued from, when the company bought one.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -1124,6 +1178,7 @@ public final class BillingCreditGrantResponseData {
                     companyName,
                     createdAt,
                     creditBundleId,
+                    creditBundleName,
                     creditIcon,
                     creditId,
                     creditName,
@@ -1162,6 +1217,7 @@ public final class BillingCreditGrantResponseData {
                     || key.equalsIgnoreCase("company_name")
                     || key.equalsIgnoreCase("created_at")
                     || key.equalsIgnoreCase("credit_bundle_id")
+                    || key.equalsIgnoreCase("credit_bundle_name")
                     || key.equalsIgnoreCase("credit_icon")
                     || key.equalsIgnoreCase("credit_id")
                     || key.equalsIgnoreCase("credit_name")

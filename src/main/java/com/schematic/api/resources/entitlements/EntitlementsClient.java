@@ -8,6 +8,7 @@ import com.schematic.api.core.RequestOptions;
 import com.schematic.api.resources.entitlements.requests.CountCompanyOverridesRequest;
 import com.schematic.api.resources.entitlements.requests.CountCompanyUserUsageRequest;
 import com.schematic.api.resources.entitlements.requests.CountFeatureCompaniesRequest;
+import com.schematic.api.resources.entitlements.requests.CountFeatureUsageByChildrenRequest;
 import com.schematic.api.resources.entitlements.requests.CountFeatureUsageRequest;
 import com.schematic.api.resources.entitlements.requests.CountFeatureUsersRequest;
 import com.schematic.api.resources.entitlements.requests.CountPlanEntitlementsRequest;
@@ -23,6 +24,7 @@ import com.schematic.api.resources.entitlements.requests.GetUserUsageDetailReque
 import com.schematic.api.resources.entitlements.requests.ListCompanyOverridesRequest;
 import com.schematic.api.resources.entitlements.requests.ListCompanyUserUsageRequest;
 import com.schematic.api.resources.entitlements.requests.ListFeatureCompaniesRequest;
+import com.schematic.api.resources.entitlements.requests.ListFeatureUsageByChildrenRequest;
 import com.schematic.api.resources.entitlements.requests.ListFeatureUsageHistoryRequest;
 import com.schematic.api.resources.entitlements.requests.ListFeatureUsageRequest;
 import com.schematic.api.resources.entitlements.requests.ListFeatureUsersRequest;
@@ -32,6 +34,7 @@ import com.schematic.api.resources.entitlements.requests.UpdatePlanEntitlementRe
 import com.schematic.api.resources.entitlements.types.CountCompanyOverridesResponse;
 import com.schematic.api.resources.entitlements.types.CountCompanyUserUsageResponse;
 import com.schematic.api.resources.entitlements.types.CountFeatureCompaniesResponse;
+import com.schematic.api.resources.entitlements.types.CountFeatureUsageByChildrenResponse;
 import com.schematic.api.resources.entitlements.types.CountFeatureUsageResponse;
 import com.schematic.api.resources.entitlements.types.CountFeatureUsersResponse;
 import com.schematic.api.resources.entitlements.types.CountPlanEntitlementsResponse;
@@ -50,6 +53,7 @@ import com.schematic.api.resources.entitlements.types.GetUserUsageDetailResponse
 import com.schematic.api.resources.entitlements.types.ListCompanyOverridesResponse;
 import com.schematic.api.resources.entitlements.types.ListCompanyUserUsageResponse;
 import com.schematic.api.resources.entitlements.types.ListFeatureCompaniesResponse;
+import com.schematic.api.resources.entitlements.types.ListFeatureUsageByChildrenResponse;
 import com.schematic.api.resources.entitlements.types.ListFeatureUsageHistoryResponse;
 import com.schematic.api.resources.entitlements.types.ListFeatureUsageResponse;
 import com.schematic.api.resources.entitlements.types.ListFeatureUsersResponse;
@@ -183,6 +187,28 @@ public class EntitlementsClient {
 
     public ListFeatureUsageResponse listFeatureUsage(ListFeatureUsageRequest request, RequestOptions requestOptions) {
         return this.rawClient.listFeatureUsage(request, requestOptions).body();
+    }
+
+    public ListFeatureUsageByChildrenResponse listFeatureUsageByChildren(ListFeatureUsageByChildrenRequest request) {
+        return this.rawClient.listFeatureUsageByChildren(request).body();
+    }
+
+    public ListFeatureUsageByChildrenResponse listFeatureUsageByChildren(
+            ListFeatureUsageByChildrenRequest request, RequestOptions requestOptions) {
+        return this.rawClient
+                .listFeatureUsageByChildren(request, requestOptions)
+                .body();
+    }
+
+    public CountFeatureUsageByChildrenResponse countFeatureUsageByChildren(CountFeatureUsageByChildrenRequest request) {
+        return this.rawClient.countFeatureUsageByChildren(request).body();
+    }
+
+    public CountFeatureUsageByChildrenResponse countFeatureUsageByChildren(
+            CountFeatureUsageByChildrenRequest request, RequestOptions requestOptions) {
+        return this.rawClient
+                .countFeatureUsageByChildren(request, requestOptions)
+                .body();
     }
 
     public ListFeatureUsageHistoryResponse listFeatureUsageHistory(ListFeatureUsageHistoryRequest request) {

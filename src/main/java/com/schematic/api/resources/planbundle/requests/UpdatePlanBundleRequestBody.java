@@ -14,6 +14,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.schematic.api.core.ObjectMappers;
 import com.schematic.api.types.PlanBundleCreditGrantRequestBody;
 import com.schematic.api.types.PlanBundleEntitlementRequestBody;
+import com.schematic.api.types.PlanVersionTerm;
 import com.schematic.api.types.RenewalDestinationRequestBody;
 import com.schematic.api.types.RenewalPolicy;
 import com.schematic.api.types.UpdatePlanRequestBody;
@@ -43,6 +44,8 @@ public final class UpdatePlanBundleRequestBody {
 
     private final Optional<RenewalPolicy> renewalPolicy;
 
+    private final Optional<PlanVersionTerm> term;
+
     private final Map<String, Object> additionalProperties;
 
     private UpdatePlanBundleRequestBody(
@@ -53,6 +56,7 @@ public final class UpdatePlanBundleRequestBody {
             Optional<String> planVersionId,
             Optional<RenewalDestinationRequestBody> renewalDestination,
             Optional<RenewalPolicy> renewalPolicy,
+            Optional<PlanVersionTerm> term,
             Map<String, Object> additionalProperties) {
         this.billingProduct = billingProduct;
         this.creditGrants = creditGrants;
@@ -61,6 +65,7 @@ public final class UpdatePlanBundleRequestBody {
         this.planVersionId = planVersionId;
         this.renewalDestination = renewalDestination;
         this.renewalPolicy = renewalPolicy;
+        this.term = term;
         this.additionalProperties = additionalProperties;
     }
 
@@ -102,6 +107,14 @@ public final class UpdatePlanBundleRequestBody {
         return renewalPolicy;
     }
 
+    /**
+     * @return Which term of a custom plan the edit changes when no plan_version_id names it: current_term, the default, or next_term, which drafts from the staged next term. Refused when the plan's open draft is for the other term.
+     */
+    @JsonProperty("term")
+    public Optional<PlanVersionTerm> getTerm() {
+        return term;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -120,7 +133,8 @@ public final class UpdatePlanBundleRequestBody {
                 && plan.equals(other.plan)
                 && planVersionId.equals(other.planVersionId)
                 && renewalDestination.equals(other.renewalDestination)
-                && renewalPolicy.equals(other.renewalPolicy);
+                && renewalPolicy.equals(other.renewalPolicy)
+                && term.equals(other.term);
     }
 
     @java.lang.Override
@@ -132,7 +146,8 @@ public final class UpdatePlanBundleRequestBody {
                 this.plan,
                 this.planVersionId,
                 this.renewalDestination,
-                this.renewalPolicy);
+                this.renewalPolicy,
+                this.term);
     }
 
     @java.lang.Override
@@ -185,11 +200,20 @@ public final class UpdatePlanBundleRequestBody {
         _FinalStage renewalPolicy(Optional<RenewalPolicy> renewalPolicy);
 
         _FinalStage renewalPolicy(RenewalPolicy renewalPolicy);
+
+        /**
+         * <p>Which term of a custom plan the edit changes when no plan_version_id names it: current_term, the default, or next_term, which drafts from the staged next term. Refused when the plan's open draft is for the other term.</p>
+         */
+        _FinalStage term(Optional<PlanVersionTerm> term);
+
+        _FinalStage term(PlanVersionTerm term);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder implements PlanStage, _FinalStage {
         private UpdatePlanRequestBody plan;
+
+        private Optional<PlanVersionTerm> term = Optional.empty();
 
         private Optional<RenewalPolicy> renewalPolicy = Optional.empty();
 
@@ -216,6 +240,7 @@ public final class UpdatePlanBundleRequestBody {
             planVersionId(other.getPlanVersionId());
             renewalDestination(other.getRenewalDestination());
             renewalPolicy(other.getRenewalPolicy());
+            term(other.getTerm());
             return this;
         }
 
@@ -223,6 +248,26 @@ public final class UpdatePlanBundleRequestBody {
         @JsonSetter("plan")
         public _FinalStage plan(@NotNull UpdatePlanRequestBody plan) {
             this.plan = Objects.requireNonNull(plan, "plan must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Which term of a custom plan the edit changes when no plan_version_id names it: current_term, the default, or next_term, which drafts from the staged next term. Refused when the plan's open draft is for the other term.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage term(PlanVersionTerm term) {
+            this.term = Optional.ofNullable(term);
+            return this;
+        }
+
+        /**
+         * <p>Which term of a custom plan the edit changes when no plan_version_id names it: current_term, the default, or next_term, which drafts from the staged next term. Refused when the plan's open draft is for the other term.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "term", nulls = Nulls.SKIP)
+        public _FinalStage term(Optional<PlanVersionTerm> term) {
+            this.term = term;
             return this;
         }
 
@@ -332,6 +377,7 @@ public final class UpdatePlanBundleRequestBody {
                     planVersionId,
                     renewalDestination,
                     renewalPolicy,
+                    term,
                     additionalProperties);
         }
 
@@ -343,7 +389,8 @@ public final class UpdatePlanBundleRequestBody {
                     || key.equalsIgnoreCase("plan")
                     || key.equalsIgnoreCase("plan_version_id")
                     || key.equalsIgnoreCase("renewal_destination")
-                    || key.equalsIgnoreCase("renewal_policy")) {
+                    || key.equalsIgnoreCase("renewal_policy")
+                    || key.equalsIgnoreCase("term")) {
                 return;
             }
             this.additionalProperties.put(key, value);

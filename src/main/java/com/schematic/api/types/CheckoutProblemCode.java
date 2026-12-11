@@ -55,6 +55,9 @@ public final class CheckoutProblemCode {
     public static final CheckoutProblemCode CREDIT_BUNDLE_UNAVAILABLE =
             new CheckoutProblemCode(Value.CREDIT_BUNDLE_UNAVAILABLE, "credit_bundle_unavailable");
 
+    public static final CheckoutProblemCode PAYMENT_DECLINED =
+            new CheckoutProblemCode(Value.PAYMENT_DECLINED, "payment_declined");
+
     public static final CheckoutProblemCode PLAN_NOT_TRIALABLE =
             new CheckoutProblemCode(Value.PLAN_NOT_TRIALABLE, "plan_not_trialable");
 
@@ -221,6 +224,8 @@ public final class CheckoutProblemCode {
                 return visitor.visitInvoicedSubscriptionRequiresPlan();
             case CREDIT_BUNDLE_UNAVAILABLE:
                 return visitor.visitCreditBundleUnavailable();
+            case PAYMENT_DECLINED:
+                return visitor.visitPaymentDeclined();
             case PLAN_NOT_TRIALABLE:
                 return visitor.visitPlanNotTrialable();
             case ADD_ON_REQUIRES_BILLED_PLAN:
@@ -330,6 +335,8 @@ public final class CheckoutProblemCode {
                 return INVOICED_SUBSCRIPTION_REQUIRES_PLAN;
             case "credit_bundle_unavailable":
                 return CREDIT_BUNDLE_UNAVAILABLE;
+            case "payment_declined":
+                return PAYMENT_DECLINED;
             case "plan_not_trialable":
                 return PLAN_NOT_TRIALABLE;
             case "add_on_requires_billed_plan":
@@ -472,6 +479,8 @@ public final class CheckoutProblemCode {
 
         PAY_IN_ADVANCE_REQUIRED,
 
+        PAYMENT_DECLINED,
+
         PAYMENT_METHOD_REQUIRED,
 
         PLAN_NOT_TRIALABLE,
@@ -575,6 +584,8 @@ public final class CheckoutProblemCode {
         T visitPayInAdvancePriceInvalid();
 
         T visitPayInAdvanceRequired();
+
+        T visitPaymentDeclined();
 
         T visitPaymentMethodRequired();
 

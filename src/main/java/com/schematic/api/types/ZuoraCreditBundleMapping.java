@@ -40,6 +40,8 @@ public final class ZuoraCreditBundleMapping {
 
     private final String ratePlanId;
 
+    private final Optional<String> ratePlanName;
+
     private final OffsetDateTime updatedAt;
 
     private final Map<String, Object> additionalProperties;
@@ -54,6 +56,7 @@ public final class ZuoraCreditBundleMapping {
             String creditName,
             String id,
             String ratePlanId,
+            Optional<String> ratePlanName,
             OffsetDateTime updatedAt,
             Map<String, Object> additionalProperties) {
         this.createdAt = createdAt;
@@ -65,6 +68,7 @@ public final class ZuoraCreditBundleMapping {
         this.creditName = creditName;
         this.id = id;
         this.ratePlanId = ratePlanId;
+        this.ratePlanName = ratePlanName;
         this.updatedAt = updatedAt;
         this.additionalProperties = additionalProperties;
     }
@@ -117,6 +121,14 @@ public final class ZuoraCreditBundleMapping {
         return ratePlanId;
     }
 
+    /**
+     * @return Name of the rate plan in the Zuora catalog mirrored by Refresh Data
+     */
+    @JsonProperty("rate_plan_name")
+    public Optional<String> getRatePlanName() {
+        return ratePlanName;
+    }
+
     @JsonProperty("updated_at")
     public OffsetDateTime getUpdatedAt() {
         return updatedAt;
@@ -143,6 +155,7 @@ public final class ZuoraCreditBundleMapping {
                 && creditName.equals(other.creditName)
                 && id.equals(other.id)
                 && ratePlanId.equals(other.ratePlanId)
+                && ratePlanName.equals(other.ratePlanName)
                 && updatedAt.equals(other.updatedAt);
     }
 
@@ -158,6 +171,7 @@ public final class ZuoraCreditBundleMapping {
                 this.creditName,
                 this.id,
                 this.ratePlanId,
+                this.ratePlanName,
                 this.updatedAt);
     }
 
@@ -221,6 +235,13 @@ public final class ZuoraCreditBundleMapping {
         _FinalStage creditBundleQuantity(Optional<Long> creditBundleQuantity);
 
         _FinalStage creditBundleQuantity(Long creditBundleQuantity);
+
+        /**
+         * <p>Name of the rate plan in the Zuora catalog mirrored by Refresh Data</p>
+         */
+        _FinalStage ratePlanName(Optional<String> ratePlanName);
+
+        _FinalStage ratePlanName(String ratePlanName);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -253,6 +274,8 @@ public final class ZuoraCreditBundleMapping {
 
         private OffsetDateTime updatedAt;
 
+        private Optional<String> ratePlanName = Optional.empty();
+
         private Optional<Long> creditBundleQuantity = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -270,6 +293,7 @@ public final class ZuoraCreditBundleMapping {
             creditName(other.getCreditName());
             id(other.getId());
             ratePlanId(other.getRatePlanId());
+            ratePlanName(other.getRatePlanName());
             updatedAt(other.getUpdatedAt());
             return this;
         }
@@ -341,6 +365,26 @@ public final class ZuoraCreditBundleMapping {
             return this;
         }
 
+        /**
+         * <p>Name of the rate plan in the Zuora catalog mirrored by Refresh Data</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage ratePlanName(String ratePlanName) {
+            this.ratePlanName = Optional.ofNullable(ratePlanName);
+            return this;
+        }
+
+        /**
+         * <p>Name of the rate plan in the Zuora catalog mirrored by Refresh Data</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "rate_plan_name", nulls = Nulls.SKIP)
+        public _FinalStage ratePlanName(Optional<String> ratePlanName) {
+            this.ratePlanName = ratePlanName;
+            return this;
+        }
+
         @java.lang.Override
         public _FinalStage creditBundleQuantity(Long creditBundleQuantity) {
             this.creditBundleQuantity = Optional.ofNullable(creditBundleQuantity);
@@ -366,6 +410,7 @@ public final class ZuoraCreditBundleMapping {
                     creditName,
                     id,
                     ratePlanId,
+                    ratePlanName,
                     updatedAt,
                     additionalProperties);
         }
@@ -381,6 +426,7 @@ public final class ZuoraCreditBundleMapping {
                     || key.equalsIgnoreCase("credit_name")
                     || key.equalsIgnoreCase("id")
                     || key.equalsIgnoreCase("rate_plan_id")
+                    || key.equalsIgnoreCase("rate_plan_name")
                     || key.equalsIgnoreCase("updated_at")) {
                 return;
             }

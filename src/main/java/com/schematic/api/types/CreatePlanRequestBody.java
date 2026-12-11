@@ -21,6 +21,8 @@ import org.jetbrains.annotations.NotNull;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = CreatePlanRequestBody.Builder.class)
 public final class CreatePlanRequestBody {
+    private final Optional<BillingProviderType> billingProvider;
+
     private final Optional<String> description;
 
     private final Optional<PlanIcon> icon;
@@ -32,16 +34,26 @@ public final class CreatePlanRequestBody {
     private final Map<String, Object> additionalProperties;
 
     private CreatePlanRequestBody(
+            Optional<BillingProviderType> billingProvider,
             Optional<String> description,
             Optional<PlanIcon> icon,
             String name,
             PlanType planType,
             Map<String, Object> additionalProperties) {
+        this.billingProvider = billingProvider;
         this.description = description;
         this.icon = icon;
         this.name = name;
         this.planType = planType;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return Who bills the plan in this environment: stripe or schematic. Schematic needs Schematic Billing on, and Stripe needs a Stripe connection that bills. Omit it to bill through the environment's default provider.
+     */
+    @JsonProperty("billing_provider")
+    public Optional<BillingProviderType> getBillingProvider() {
+        return billingProvider;
     }
 
     @JsonProperty("description")
@@ -76,7 +88,8 @@ public final class CreatePlanRequestBody {
     }
 
     private boolean equalTo(CreatePlanRequestBody other) {
-        return description.equals(other.description)
+        return billingProvider.equals(other.billingProvider)
+                && description.equals(other.description)
                 && icon.equals(other.icon)
                 && name.equals(other.name)
                 && planType.equals(other.planType);
@@ -84,7 +97,7 @@ public final class CreatePlanRequestBody {
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.description, this.icon, this.name, this.planType);
+        return Objects.hash(this.billingProvider, this.description, this.icon, this.name, this.planType);
     }
 
     @java.lang.Override
@@ -113,6 +126,13 @@ public final class CreatePlanRequestBody {
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
+        /**
+         * <p>Who bills the plan in this environment: stripe or schematic. Schematic needs Schematic Billing on, and Stripe needs a Stripe connection that bills. Omit it to bill through the environment's default provider.</p>
+         */
+        _FinalStage billingProvider(Optional<BillingProviderType> billingProvider);
+
+        _FinalStage billingProvider(BillingProviderType billingProvider);
+
         _FinalStage description(Optional<String> description);
 
         _FinalStage description(String description);
@@ -132,12 +152,15 @@ public final class CreatePlanRequestBody {
 
         private Optional<String> description = Optional.empty();
 
+        private Optional<BillingProviderType> billingProvider = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
         @java.lang.Override
         public Builder from(CreatePlanRequestBody other) {
+            billingProvider(other.getBillingProvider());
             description(other.getDescription());
             icon(other.getIcon());
             name(other.getName());
@@ -185,14 +208,35 @@ public final class CreatePlanRequestBody {
             return this;
         }
 
+        /**
+         * <p>Who bills the plan in this environment: stripe or schematic. Schematic needs Schematic Billing on, and Stripe needs a Stripe connection that bills. Omit it to bill through the environment's default provider.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage billingProvider(BillingProviderType billingProvider) {
+            this.billingProvider = Optional.ofNullable(billingProvider);
+            return this;
+        }
+
+        /**
+         * <p>Who bills the plan in this environment: stripe or schematic. Schematic needs Schematic Billing on, and Stripe needs a Stripe connection that bills. Omit it to bill through the environment's default provider.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "billing_provider", nulls = Nulls.SKIP)
+        public _FinalStage billingProvider(Optional<BillingProviderType> billingProvider) {
+            this.billingProvider = billingProvider;
+            return this;
+        }
+
         @java.lang.Override
         public CreatePlanRequestBody build() {
-            return new CreatePlanRequestBody(description, icon, name, planType, additionalProperties);
+            return new CreatePlanRequestBody(billingProvider, description, icon, name, planType, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("description")
+            if (key.equalsIgnoreCase("billing_provider")
+                    || key.equalsIgnoreCase("description")
                     || key.equalsIgnoreCase("icon")
                     || key.equalsIgnoreCase("name")
                     || key.equalsIgnoreCase("plan_type")) {

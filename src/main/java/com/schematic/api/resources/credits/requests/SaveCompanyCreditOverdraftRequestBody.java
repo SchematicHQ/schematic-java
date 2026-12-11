@@ -27,16 +27,20 @@ public final class SaveCompanyCreditOverdraftRequestBody {
 
     private final Optional<Double> overdraftLimit;
 
+    private final Optional<Boolean> postpaidEnabled;
+
     private final Map<String, Object> additionalProperties;
 
     private SaveCompanyCreditOverdraftRequestBody(
             String companyId,
             String creditId,
             Optional<Double> overdraftLimit,
+            Optional<Boolean> postpaidEnabled,
             Map<String, Object> additionalProperties) {
         this.companyId = companyId;
         this.creditId = creditId;
         this.overdraftLimit = overdraftLimit;
+        this.postpaidEnabled = postpaidEnabled;
         this.additionalProperties = additionalProperties;
     }
 
@@ -57,11 +61,19 @@ public final class SaveCompanyCreditOverdraftRequestBody {
     }
 
     /**
-     * @return The most the company's balance may go below zero, in credits. Caps the plan's default and any limit the company sets itself; it never raises them.
+     * @return The most the company's balance may go below zero, in credits. Caps the plan's default and any limit the company sets itself; it never raises them. Omit to leave the admin limit as it is.
      */
     @JsonProperty("overdraft_limit")
     public Optional<Double> getOverdraftLimit() {
         return overdraftLimit;
+    }
+
+    /**
+     * @return Whether the company is billed in arrears for this credit. False stops usage at a zero balance; charges already accrued still invoice. Turning it off needs the plan's credit grant to allow it; turning it back on is always allowed. Omit to leave it as it is.
+     */
+    @JsonProperty("postpaid_enabled")
+    public Optional<Boolean> getPostpaidEnabled() {
+        return postpaidEnabled;
     }
 
     @java.lang.Override
@@ -79,12 +91,13 @@ public final class SaveCompanyCreditOverdraftRequestBody {
     private boolean equalTo(SaveCompanyCreditOverdraftRequestBody other) {
         return companyId.equals(other.companyId)
                 && creditId.equals(other.creditId)
-                && overdraftLimit.equals(other.overdraftLimit);
+                && overdraftLimit.equals(other.overdraftLimit)
+                && postpaidEnabled.equals(other.postpaidEnabled);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.companyId, this.creditId, this.overdraftLimit);
+        return Objects.hash(this.companyId, this.creditId, this.overdraftLimit, this.postpaidEnabled);
     }
 
     @java.lang.Override
@@ -120,11 +133,18 @@ public final class SaveCompanyCreditOverdraftRequestBody {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
-         * <p>The most the company's balance may go below zero, in credits. Caps the plan's default and any limit the company sets itself; it never raises them.</p>
+         * <p>The most the company's balance may go below zero, in credits. Caps the plan's default and any limit the company sets itself; it never raises them. Omit to leave the admin limit as it is.</p>
          */
         _FinalStage overdraftLimit(Optional<Double> overdraftLimit);
 
         _FinalStage overdraftLimit(Double overdraftLimit);
+
+        /**
+         * <p>Whether the company is billed in arrears for this credit. False stops usage at a zero balance; charges already accrued still invoice. Turning it off needs the plan's credit grant to allow it; turning it back on is always allowed. Omit to leave it as it is.</p>
+         */
+        _FinalStage postpaidEnabled(Optional<Boolean> postpaidEnabled);
+
+        _FinalStage postpaidEnabled(Boolean postpaidEnabled);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -132,6 +152,8 @@ public final class SaveCompanyCreditOverdraftRequestBody {
         private String companyId;
 
         private String creditId;
+
+        private Optional<Boolean> postpaidEnabled = Optional.empty();
 
         private Optional<Double> overdraftLimit = Optional.empty();
 
@@ -144,6 +166,7 @@ public final class SaveCompanyCreditOverdraftRequestBody {
             companyId(other.getCompanyId());
             creditId(other.getCreditId());
             overdraftLimit(other.getOverdraftLimit());
+            postpaidEnabled(other.getPostpaidEnabled());
             return this;
         }
 
@@ -170,7 +193,27 @@ public final class SaveCompanyCreditOverdraftRequestBody {
         }
 
         /**
-         * <p>The most the company's balance may go below zero, in credits. Caps the plan's default and any limit the company sets itself; it never raises them.</p>
+         * <p>Whether the company is billed in arrears for this credit. False stops usage at a zero balance; charges already accrued still invoice. Turning it off needs the plan's credit grant to allow it; turning it back on is always allowed. Omit to leave it as it is.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage postpaidEnabled(Boolean postpaidEnabled) {
+            this.postpaidEnabled = Optional.ofNullable(postpaidEnabled);
+            return this;
+        }
+
+        /**
+         * <p>Whether the company is billed in arrears for this credit. False stops usage at a zero balance; charges already accrued still invoice. Turning it off needs the plan's credit grant to allow it; turning it back on is always allowed. Omit to leave it as it is.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "postpaid_enabled", nulls = Nulls.SKIP)
+        public _FinalStage postpaidEnabled(Optional<Boolean> postpaidEnabled) {
+            this.postpaidEnabled = postpaidEnabled;
+            return this;
+        }
+
+        /**
+         * <p>The most the company's balance may go below zero, in credits. Caps the plan's default and any limit the company sets itself; it never raises them. Omit to leave the admin limit as it is.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -180,7 +223,7 @@ public final class SaveCompanyCreditOverdraftRequestBody {
         }
 
         /**
-         * <p>The most the company's balance may go below zero, in credits. Caps the plan's default and any limit the company sets itself; it never raises them.</p>
+         * <p>The most the company's balance may go below zero, in credits. Caps the plan's default and any limit the company sets itself; it never raises them. Omit to leave the admin limit as it is.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "overdraft_limit", nulls = Nulls.SKIP)
@@ -191,14 +234,16 @@ public final class SaveCompanyCreditOverdraftRequestBody {
 
         @java.lang.Override
         public SaveCompanyCreditOverdraftRequestBody build() {
-            return new SaveCompanyCreditOverdraftRequestBody(companyId, creditId, overdraftLimit, additionalProperties);
+            return new SaveCompanyCreditOverdraftRequestBody(
+                    companyId, creditId, overdraftLimit, postpaidEnabled, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("company_id")
                     || key.equalsIgnoreCase("credit_id")
-                    || key.equalsIgnoreCase("overdraft_limit")) {
+                    || key.equalsIgnoreCase("overdraft_limit")
+                    || key.equalsIgnoreCase("postpaid_enabled")) {
                 return;
             }
             this.additionalProperties.put(key, value);

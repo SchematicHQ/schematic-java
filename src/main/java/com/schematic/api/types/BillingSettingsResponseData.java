@@ -21,27 +21,43 @@ import org.jetbrains.annotations.NotNull;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = BillingSettingsResponseData.Builder.class)
 public final class BillingSettingsResponseData {
+    private final Optional<BusinessDetailsResponseData> businessDetails;
+
     private final Collector defaultCollector;
 
     private final Optional<BillingProviderType> defaultProviderType;
 
     private final Optional<String> invoiceReplyToEmail;
 
+    private final Optional<String> paymentInstructions;
+
     private final boolean schematicBillingEnabled;
 
     private final Map<String, Object> additionalProperties;
 
     private BillingSettingsResponseData(
+            Optional<BusinessDetailsResponseData> businessDetails,
             Collector defaultCollector,
             Optional<BillingProviderType> defaultProviderType,
             Optional<String> invoiceReplyToEmail,
+            Optional<String> paymentInstructions,
             boolean schematicBillingEnabled,
             Map<String, Object> additionalProperties) {
+        this.businessDetails = businessDetails;
         this.defaultCollector = defaultCollector;
         this.defaultProviderType = defaultProviderType;
         this.invoiceReplyToEmail = invoiceReplyToEmail;
+        this.paymentInstructions = paymentInstructions;
         this.schematicBillingEnabled = schematicBillingEnabled;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return Who the invoices Schematic issues come from. Null until set.
+     */
+    @JsonProperty("business_details")
+    public Optional<BusinessDetailsResponseData> getBusinessDetails() {
+        return businessDetails;
     }
 
     @JsonProperty("default_collector")
@@ -60,6 +76,14 @@ public final class BillingSettingsResponseData {
     @JsonProperty("invoice_reply_to_email")
     public Optional<String> getInvoiceReplyToEmail() {
         return invoiceReplyToEmail;
+    }
+
+    /**
+     * @return Printed under the total of each invoice Schematic issues. Null until set.
+     */
+    @JsonProperty("payment_instructions")
+    public Optional<String> getPaymentInstructions() {
+        return paymentInstructions;
     }
 
     /**
@@ -82,18 +106,22 @@ public final class BillingSettingsResponseData {
     }
 
     private boolean equalTo(BillingSettingsResponseData other) {
-        return defaultCollector.equals(other.defaultCollector)
+        return businessDetails.equals(other.businessDetails)
+                && defaultCollector.equals(other.defaultCollector)
                 && defaultProviderType.equals(other.defaultProviderType)
                 && invoiceReplyToEmail.equals(other.invoiceReplyToEmail)
+                && paymentInstructions.equals(other.paymentInstructions)
                 && schematicBillingEnabled == other.schematicBillingEnabled;
     }
 
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
+                this.businessDetails,
                 this.defaultCollector,
                 this.defaultProviderType,
                 this.invoiceReplyToEmail,
+                this.paymentInstructions,
                 this.schematicBillingEnabled);
     }
 
@@ -126,6 +154,13 @@ public final class BillingSettingsResponseData {
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
+        /**
+         * <p>Who the invoices Schematic issues come from. Null until set.</p>
+         */
+        _FinalStage businessDetails(Optional<BusinessDetailsResponseData> businessDetails);
+
+        _FinalStage businessDetails(BusinessDetailsResponseData businessDetails);
+
         _FinalStage defaultProviderType(Optional<BillingProviderType> defaultProviderType);
 
         _FinalStage defaultProviderType(BillingProviderType defaultProviderType);
@@ -136,6 +171,13 @@ public final class BillingSettingsResponseData {
         _FinalStage invoiceReplyToEmail(Optional<String> invoiceReplyToEmail);
 
         _FinalStage invoiceReplyToEmail(String invoiceReplyToEmail);
+
+        /**
+         * <p>Printed under the total of each invoice Schematic issues. Null until set.</p>
+         */
+        _FinalStage paymentInstructions(Optional<String> paymentInstructions);
+
+        _FinalStage paymentInstructions(String paymentInstructions);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -144,9 +186,13 @@ public final class BillingSettingsResponseData {
 
         private boolean schematicBillingEnabled;
 
+        private Optional<String> paymentInstructions = Optional.empty();
+
         private Optional<String> invoiceReplyToEmail = Optional.empty();
 
         private Optional<BillingProviderType> defaultProviderType = Optional.empty();
+
+        private Optional<BusinessDetailsResponseData> businessDetails = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -154,9 +200,11 @@ public final class BillingSettingsResponseData {
 
         @java.lang.Override
         public Builder from(BillingSettingsResponseData other) {
+            businessDetails(other.getBusinessDetails());
             defaultCollector(other.getDefaultCollector());
             defaultProviderType(other.getDefaultProviderType());
             invoiceReplyToEmail(other.getInvoiceReplyToEmail());
+            paymentInstructions(other.getPaymentInstructions());
             schematicBillingEnabled(other.getSchematicBillingEnabled());
             return this;
         }
@@ -176,6 +224,26 @@ public final class BillingSettingsResponseData {
         @JsonSetter("schematic_billing_enabled")
         public _FinalStage schematicBillingEnabled(boolean schematicBillingEnabled) {
             this.schematicBillingEnabled = schematicBillingEnabled;
+            return this;
+        }
+
+        /**
+         * <p>Printed under the total of each invoice Schematic issues. Null until set.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage paymentInstructions(String paymentInstructions) {
+            this.paymentInstructions = Optional.ofNullable(paymentInstructions);
+            return this;
+        }
+
+        /**
+         * <p>Printed under the total of each invoice Schematic issues. Null until set.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "payment_instructions", nulls = Nulls.SKIP)
+        public _FinalStage paymentInstructions(Optional<String> paymentInstructions) {
+            this.paymentInstructions = paymentInstructions;
             return this;
         }
 
@@ -212,21 +280,45 @@ public final class BillingSettingsResponseData {
             return this;
         }
 
+        /**
+         * <p>Who the invoices Schematic issues come from. Null until set.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage businessDetails(BusinessDetailsResponseData businessDetails) {
+            this.businessDetails = Optional.ofNullable(businessDetails);
+            return this;
+        }
+
+        /**
+         * <p>Who the invoices Schematic issues come from. Null until set.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "business_details", nulls = Nulls.SKIP)
+        public _FinalStage businessDetails(Optional<BusinessDetailsResponseData> businessDetails) {
+            this.businessDetails = businessDetails;
+            return this;
+        }
+
         @java.lang.Override
         public BillingSettingsResponseData build() {
             return new BillingSettingsResponseData(
+                    businessDetails,
                     defaultCollector,
                     defaultProviderType,
                     invoiceReplyToEmail,
+                    paymentInstructions,
                     schematicBillingEnabled,
                     additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("default_collector")
+            if (key.equalsIgnoreCase("business_details")
+                    || key.equalsIgnoreCase("default_collector")
                     || key.equalsIgnoreCase("default_provider_type")
                     || key.equalsIgnoreCase("invoice_reply_to_email")
+                    || key.equalsIgnoreCase("payment_instructions")
                     || key.equalsIgnoreCase("schematic_billing_enabled")) {
                 return;
             }

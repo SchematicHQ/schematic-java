@@ -21,31 +21,55 @@ import java.util.Optional;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = ZuoraIntegrationConfig.Builder.class)
 public final class ZuoraIntegrationConfig {
+    private final Optional<String> accountCompanyType;
+
     private final Optional<String> baseUrl;
 
     private final Optional<String> calloutSigningSecretMasked;
 
     private final Optional<OffsetDateTime> calloutSigningSecretSetAt;
 
+    private final Optional<String> childCompanyType;
+
     private final Optional<String> clientId;
 
     private final boolean hasCalloutSigningSecret;
 
+    private final Optional<Boolean> importAccountHierarchy;
+
+    private final Optional<String> subscriptionCompanyKeyField;
+
     private final Map<String, Object> additionalProperties;
 
     private ZuoraIntegrationConfig(
+            Optional<String> accountCompanyType,
             Optional<String> baseUrl,
             Optional<String> calloutSigningSecretMasked,
             Optional<OffsetDateTime> calloutSigningSecretSetAt,
+            Optional<String> childCompanyType,
             Optional<String> clientId,
             boolean hasCalloutSigningSecret,
+            Optional<Boolean> importAccountHierarchy,
+            Optional<String> subscriptionCompanyKeyField,
             Map<String, Object> additionalProperties) {
+        this.accountCompanyType = accountCompanyType;
         this.baseUrl = baseUrl;
         this.calloutSigningSecretMasked = calloutSigningSecretMasked;
         this.calloutSigningSecretSetAt = calloutSigningSecretSetAt;
+        this.childCompanyType = childCompanyType;
         this.clientId = clientId;
         this.hasCalloutSigningSecret = hasCalloutSigningSecret;
+        this.importAccountHierarchy = importAccountHierarchy;
+        this.subscriptionCompanyKeyField = subscriptionCompanyKeyField;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return The company_type label written to each Zuora account's company
+     */
+    @JsonProperty("account_company_type")
+    public Optional<String> getAccountCompanyType() {
+        return accountCompanyType;
     }
 
     /**
@@ -73,6 +97,14 @@ public final class ZuoraIntegrationConfig {
     }
 
     /**
+     * @return The company_type label written to child companies, from keyed subscriptions or child Zuora accounts
+     */
+    @JsonProperty("child_company_type")
+    public Optional<String> getChildCompanyType() {
+        return childCompanyType;
+    }
+
+    /**
      * @return OAuth client ID Schematic uses to authenticate with the Zuora tenant
      */
     @JsonProperty("client_id")
@@ -88,6 +120,22 @@ public final class ZuoraIntegrationConfig {
         return hasCalloutSigningSecret;
     }
 
+    /**
+     * @return Whether each Zuora child account imports as a child company of its top-level account
+     */
+    @JsonProperty("import_account_hierarchy")
+    public Optional<Boolean> getImportAccountHierarchy() {
+        return importAccountHierarchy;
+    }
+
+    /**
+     * @return The Zuora subscription field whose value keys the child company a subscription imports as; absent when subscriptions import onto their account's company
+     */
+    @JsonProperty("subscription_company_key_field")
+    public Optional<String> getSubscriptionCompanyKeyField() {
+        return subscriptionCompanyKeyField;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -100,21 +148,29 @@ public final class ZuoraIntegrationConfig {
     }
 
     private boolean equalTo(ZuoraIntegrationConfig other) {
-        return baseUrl.equals(other.baseUrl)
+        return accountCompanyType.equals(other.accountCompanyType)
+                && baseUrl.equals(other.baseUrl)
                 && calloutSigningSecretMasked.equals(other.calloutSigningSecretMasked)
                 && calloutSigningSecretSetAt.equals(other.calloutSigningSecretSetAt)
+                && childCompanyType.equals(other.childCompanyType)
                 && clientId.equals(other.clientId)
-                && hasCalloutSigningSecret == other.hasCalloutSigningSecret;
+                && hasCalloutSigningSecret == other.hasCalloutSigningSecret
+                && importAccountHierarchy.equals(other.importAccountHierarchy)
+                && subscriptionCompanyKeyField.equals(other.subscriptionCompanyKeyField);
     }
 
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
+                this.accountCompanyType,
                 this.baseUrl,
                 this.calloutSigningSecretMasked,
                 this.calloutSigningSecretSetAt,
+                this.childCompanyType,
                 this.clientId,
-                this.hasCalloutSigningSecret);
+                this.hasCalloutSigningSecret,
+                this.importAccountHierarchy,
+                this.subscriptionCompanyKeyField);
     }
 
     @java.lang.Override
@@ -143,6 +199,13 @@ public final class ZuoraIntegrationConfig {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
+         * <p>The company_type label written to each Zuora account's company</p>
+         */
+        _FinalStage accountCompanyType(Optional<String> accountCompanyType);
+
+        _FinalStage accountCompanyType(String accountCompanyType);
+
+        /**
          * <p>REST endpoint of the connected Zuora tenant, such as https://rest.zuora.com</p>
          */
         _FinalStage baseUrl(Optional<String> baseUrl);
@@ -164,18 +227,45 @@ public final class ZuoraIntegrationConfig {
         _FinalStage calloutSigningSecretSetAt(OffsetDateTime calloutSigningSecretSetAt);
 
         /**
+         * <p>The company_type label written to child companies, from keyed subscriptions or child Zuora accounts</p>
+         */
+        _FinalStage childCompanyType(Optional<String> childCompanyType);
+
+        _FinalStage childCompanyType(String childCompanyType);
+
+        /**
          * <p>OAuth client ID Schematic uses to authenticate with the Zuora tenant</p>
          */
         _FinalStage clientId(Optional<String> clientId);
 
         _FinalStage clientId(String clientId);
+
+        /**
+         * <p>Whether each Zuora child account imports as a child company of its top-level account</p>
+         */
+        _FinalStage importAccountHierarchy(Optional<Boolean> importAccountHierarchy);
+
+        _FinalStage importAccountHierarchy(Boolean importAccountHierarchy);
+
+        /**
+         * <p>The Zuora subscription field whose value keys the child company a subscription imports as; absent when subscriptions import onto their account's company</p>
+         */
+        _FinalStage subscriptionCompanyKeyField(Optional<String> subscriptionCompanyKeyField);
+
+        _FinalStage subscriptionCompanyKeyField(String subscriptionCompanyKeyField);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder implements HasCalloutSigningSecretStage, _FinalStage {
         private boolean hasCalloutSigningSecret;
 
+        private Optional<String> subscriptionCompanyKeyField = Optional.empty();
+
+        private Optional<Boolean> importAccountHierarchy = Optional.empty();
+
         private Optional<String> clientId = Optional.empty();
+
+        private Optional<String> childCompanyType = Optional.empty();
 
         private Optional<OffsetDateTime> calloutSigningSecretSetAt = Optional.empty();
 
@@ -183,17 +273,23 @@ public final class ZuoraIntegrationConfig {
 
         private Optional<String> baseUrl = Optional.empty();
 
+        private Optional<String> accountCompanyType = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
         @java.lang.Override
         public Builder from(ZuoraIntegrationConfig other) {
+            accountCompanyType(other.getAccountCompanyType());
             baseUrl(other.getBaseUrl());
             calloutSigningSecretMasked(other.getCalloutSigningSecretMasked());
             calloutSigningSecretSetAt(other.getCalloutSigningSecretSetAt());
+            childCompanyType(other.getChildCompanyType());
             clientId(other.getClientId());
             hasCalloutSigningSecret(other.getHasCalloutSigningSecret());
+            importAccountHierarchy(other.getImportAccountHierarchy());
+            subscriptionCompanyKeyField(other.getSubscriptionCompanyKeyField());
             return this;
         }
 
@@ -205,6 +301,46 @@ public final class ZuoraIntegrationConfig {
         @JsonSetter("has_callout_signing_secret")
         public _FinalStage hasCalloutSigningSecret(boolean hasCalloutSigningSecret) {
             this.hasCalloutSigningSecret = hasCalloutSigningSecret;
+            return this;
+        }
+
+        /**
+         * <p>The Zuora subscription field whose value keys the child company a subscription imports as; absent when subscriptions import onto their account's company</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage subscriptionCompanyKeyField(String subscriptionCompanyKeyField) {
+            this.subscriptionCompanyKeyField = Optional.ofNullable(subscriptionCompanyKeyField);
+            return this;
+        }
+
+        /**
+         * <p>The Zuora subscription field whose value keys the child company a subscription imports as; absent when subscriptions import onto their account's company</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "subscription_company_key_field", nulls = Nulls.SKIP)
+        public _FinalStage subscriptionCompanyKeyField(Optional<String> subscriptionCompanyKeyField) {
+            this.subscriptionCompanyKeyField = subscriptionCompanyKeyField;
+            return this;
+        }
+
+        /**
+         * <p>Whether each Zuora child account imports as a child company of its top-level account</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage importAccountHierarchy(Boolean importAccountHierarchy) {
+            this.importAccountHierarchy = Optional.ofNullable(importAccountHierarchy);
+            return this;
+        }
+
+        /**
+         * <p>Whether each Zuora child account imports as a child company of its top-level account</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "import_account_hierarchy", nulls = Nulls.SKIP)
+        public _FinalStage importAccountHierarchy(Optional<Boolean> importAccountHierarchy) {
+            this.importAccountHierarchy = importAccountHierarchy;
             return this;
         }
 
@@ -225,6 +361,26 @@ public final class ZuoraIntegrationConfig {
         @JsonSetter(value = "client_id", nulls = Nulls.SKIP)
         public _FinalStage clientId(Optional<String> clientId) {
             this.clientId = clientId;
+            return this;
+        }
+
+        /**
+         * <p>The company_type label written to child companies, from keyed subscriptions or child Zuora accounts</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage childCompanyType(String childCompanyType) {
+            this.childCompanyType = Optional.ofNullable(childCompanyType);
+            return this;
+        }
+
+        /**
+         * <p>The company_type label written to child companies, from keyed subscriptions or child Zuora accounts</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "child_company_type", nulls = Nulls.SKIP)
+        public _FinalStage childCompanyType(Optional<String> childCompanyType) {
+            this.childCompanyType = childCompanyType;
             return this;
         }
 
@@ -288,24 +444,52 @@ public final class ZuoraIntegrationConfig {
             return this;
         }
 
+        /**
+         * <p>The company_type label written to each Zuora account's company</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage accountCompanyType(String accountCompanyType) {
+            this.accountCompanyType = Optional.ofNullable(accountCompanyType);
+            return this;
+        }
+
+        /**
+         * <p>The company_type label written to each Zuora account's company</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "account_company_type", nulls = Nulls.SKIP)
+        public _FinalStage accountCompanyType(Optional<String> accountCompanyType) {
+            this.accountCompanyType = accountCompanyType;
+            return this;
+        }
+
         @java.lang.Override
         public ZuoraIntegrationConfig build() {
             return new ZuoraIntegrationConfig(
+                    accountCompanyType,
                     baseUrl,
                     calloutSigningSecretMasked,
                     calloutSigningSecretSetAt,
+                    childCompanyType,
                     clientId,
                     hasCalloutSigningSecret,
+                    importAccountHierarchy,
+                    subscriptionCompanyKeyField,
                     additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("base_url")
+            if (key.equalsIgnoreCase("account_company_type")
+                    || key.equalsIgnoreCase("base_url")
                     || key.equalsIgnoreCase("callout_signing_secret_masked")
                     || key.equalsIgnoreCase("callout_signing_secret_set_at")
+                    || key.equalsIgnoreCase("child_company_type")
                     || key.equalsIgnoreCase("client_id")
-                    || key.equalsIgnoreCase("has_callout_signing_secret")) {
+                    || key.equalsIgnoreCase("has_callout_signing_secret")
+                    || key.equalsIgnoreCase("import_account_hierarchy")
+                    || key.equalsIgnoreCase("subscription_company_key_field")) {
                 return;
             }
             this.additionalProperties.put(key, value);

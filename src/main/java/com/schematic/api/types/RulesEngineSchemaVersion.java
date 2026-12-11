@@ -10,8 +10,8 @@ public final class RulesEngineSchemaVersion {
     public static final RulesEngineSchemaVersion PLACEHOLDER_FOR_FERN_COMPATIBILITY = new RulesEngineSchemaVersion(
             Value.PLACEHOLDER_FOR_FERN_COMPATIBILITY, "placeholder-for-fern-compatibility");
 
-    public static final RulesEngineSchemaVersion VF_4_A_06160 =
-            new RulesEngineSchemaVersion(Value.VF_4_A_06160, "vf4a06160");
+    public static final RulesEngineSchemaVersion V_12_FE_7_A_48 =
+            new RulesEngineSchemaVersion(Value.V_12_FE_7_A_48, "v12fe7a48");
 
     private final Value value;
 
@@ -48,8 +48,8 @@ public final class RulesEngineSchemaVersion {
         switch (value) {
             case PLACEHOLDER_FOR_FERN_COMPATIBILITY:
                 return visitor.visitPlaceholderForFernCompatibility();
-            case VF_4_A_06160:
-                return visitor.visitVf4A06160();
+            case V_12_FE_7_A_48:
+                return visitor.visitV12Fe7A48();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -61,15 +61,15 @@ public final class RulesEngineSchemaVersion {
         switch (value) {
             case "placeholder-for-fern-compatibility":
                 return PLACEHOLDER_FOR_FERN_COMPATIBILITY;
-            case "vf4a06160":
-                return VF_4_A_06160;
+            case "v12fe7a48":
+                return V_12_FE_7_A_48;
             default:
                 return new RulesEngineSchemaVersion(Value.UNKNOWN, value);
         }
     }
 
     public enum Value {
-        VF_4_A_06160,
+        V_12_FE_7_A_48,
 
         PLACEHOLDER_FOR_FERN_COMPATIBILITY,
 
@@ -77,7 +77,7 @@ public final class RulesEngineSchemaVersion {
     }
 
     public interface Visitor<T> {
-        T visitVf4A06160();
+        T visitV12Fe7A48();
 
         T visitPlaceholderForFernCompatibility();
 

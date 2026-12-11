@@ -19,6 +19,7 @@ import com.schematic.api.resources.plans.requests.ListPlanIssuesRequest;
 import com.schematic.api.resources.plans.requests.ListPlansRequest;
 import com.schematic.api.resources.plans.requests.RetryCustomPlanBillingRequestBody;
 import com.schematic.api.resources.plans.requests.UpdateCompanyPlansRequestBody;
+import com.schematic.api.resources.plans.types.CancelScheduledCustomPlanBillingResponse;
 import com.schematic.api.resources.plans.types.CountBillingProductMatchCompaniesResponse;
 import com.schematic.api.resources.plans.types.CountPlansResponse;
 import com.schematic.api.resources.plans.types.CreateCustomPlanResponse;
@@ -89,6 +90,20 @@ public class PlansClient {
     public ListCustomPlanBillingsResponse listCustomPlanBillings(
             ListCustomPlanBillingsRequest request, RequestOptions requestOptions) {
         return this.rawClient.listCustomPlanBillings(request, requestOptions).body();
+    }
+
+    public CancelScheduledCustomPlanBillingResponse cancelScheduledCustomPlanBilling(
+            String customPlanBillingId, Map<String, JsonNode> request) {
+        return this.rawClient
+                .cancelScheduledCustomPlanBilling(customPlanBillingId, request)
+                .body();
+    }
+
+    public CancelScheduledCustomPlanBillingResponse cancelScheduledCustomPlanBilling(
+            String customPlanBillingId, Map<String, JsonNode> request, RequestOptions requestOptions) {
+        return this.rawClient
+                .cancelScheduledCustomPlanBilling(customPlanBillingId, request, requestOptions)
+                .body();
     }
 
     public MarkCustomPlanBillingPaidResponse markCustomPlanBillingPaid(

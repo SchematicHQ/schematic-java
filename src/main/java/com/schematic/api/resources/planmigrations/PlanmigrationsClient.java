@@ -22,8 +22,10 @@ import com.schematic.api.resources.planmigrations.types.GetMigrationResponse;
 import com.schematic.api.resources.planmigrations.types.ListCompanyMigrationsResponse;
 import com.schematic.api.resources.planmigrations.types.ListMigrationsResponse;
 import com.schematic.api.resources.planmigrations.types.PreviewMigrationResponse;
+import com.schematic.api.resources.planmigrations.types.ReopenNextTermResponse;
 import com.schematic.api.resources.planmigrations.types.RetryCompanyMigrationResponse;
 import com.schematic.api.resources.planmigrations.types.RetryMigrationResponse;
+import com.schematic.api.resources.planmigrations.types.RetryNextTermResponse;
 
 public class PlanmigrationsClient {
     protected final ClientOptions clientOptions;
@@ -142,6 +144,16 @@ public class PlanmigrationsClient {
                 .body();
     }
 
+    public ReopenNextTermResponse reopenNextTerm(String planVersionMigrationId) {
+        return this.rawClient.reopenNextTerm(planVersionMigrationId).body();
+    }
+
+    public ReopenNextTermResponse reopenNextTerm(String planVersionMigrationId, RequestOptions requestOptions) {
+        return this.rawClient
+                .reopenNextTerm(planVersionMigrationId, requestOptions)
+                .body();
+    }
+
     public RetryMigrationResponse retryMigration(String planVersionMigrationId, RetryMigrationRequestBody request) {
         return this.rawClient.retryMigration(planVersionMigrationId, request).body();
     }
@@ -150,6 +162,16 @@ public class PlanmigrationsClient {
             String planVersionMigrationId, RetryMigrationRequestBody request, RequestOptions requestOptions) {
         return this.rawClient
                 .retryMigration(planVersionMigrationId, request, requestOptions)
+                .body();
+    }
+
+    public RetryNextTermResponse retryNextTerm(String planVersionMigrationId) {
+        return this.rawClient.retryNextTerm(planVersionMigrationId).body();
+    }
+
+    public RetryNextTermResponse retryNextTerm(String planVersionMigrationId, RequestOptions requestOptions) {
+        return this.rawClient
+                .retryNextTerm(planVersionMigrationId, requestOptions)
                 .body();
     }
 

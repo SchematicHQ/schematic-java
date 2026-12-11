@@ -62,6 +62,8 @@ public final class PlanVersionMigrationResponseData {
 
     private final PlanVersionMigrationStrategy strategy;
 
+    private final PlanVersionTerm term;
+
     private final long totalCompanies;
 
     private final OffsetDateTime updatedAt;
@@ -88,6 +90,7 @@ public final class PlanVersionMigrationResponseData {
             Optional<OffsetDateTime> startedAt,
             PlanVersionMigrationStatus status,
             PlanVersionMigrationStrategy strategy,
+            PlanVersionTerm term,
             long totalCompanies,
             OffsetDateTime updatedAt,
             Map<String, Object> additionalProperties) {
@@ -110,6 +113,7 @@ public final class PlanVersionMigrationResponseData {
         this.startedAt = startedAt;
         this.status = status;
         this.strategy = strategy;
+        this.term = term;
         this.totalCompanies = totalCompanies;
         this.updatedAt = updatedAt;
         this.additionalProperties = additionalProperties;
@@ -210,6 +214,14 @@ public final class PlanVersionMigrationResponseData {
         return strategy;
     }
 
+    /**
+     * @return next_term when the migration starts a custom plan's next term as a new version, current_term otherwise.
+     */
+    @JsonProperty("term")
+    public PlanVersionTerm getTerm() {
+        return term;
+    }
+
     @JsonProperty("total_companies")
     public long getTotalCompanies() {
         return totalCompanies;
@@ -251,6 +263,7 @@ public final class PlanVersionMigrationResponseData {
                 && startedAt.equals(other.startedAt)
                 && status.equals(other.status)
                 && strategy.equals(other.strategy)
+                && term.equals(other.term)
                 && totalCompanies == other.totalCompanies
                 && updatedAt.equals(other.updatedAt);
     }
@@ -277,6 +290,7 @@ public final class PlanVersionMigrationResponseData {
                 this.startedAt,
                 this.status,
                 this.strategy,
+                this.term,
                 this.totalCompanies,
                 this.updatedAt);
     }
@@ -325,7 +339,14 @@ public final class PlanVersionMigrationResponseData {
     }
 
     public interface StrategyStage {
-        TotalCompaniesStage strategy(@NotNull PlanVersionMigrationStrategy strategy);
+        TermStage strategy(@NotNull PlanVersionMigrationStrategy strategy);
+    }
+
+    public interface TermStage {
+        /**
+         * <p>next_term when the migration starts a custom plan's next term as a new version, current_term otherwise.</p>
+         */
+        TotalCompaniesStage term(@NotNull PlanVersionTerm term);
     }
 
     public interface TotalCompaniesStage {
@@ -397,6 +418,7 @@ public final class PlanVersionMigrationResponseData {
                     SkippedCompaniesStage,
                     StatusStage,
                     StrategyStage,
+                    TermStage,
                     TotalCompaniesStage,
                     UpdatedAtStage,
                     _FinalStage {
@@ -417,6 +439,8 @@ public final class PlanVersionMigrationResponseData {
         private PlanVersionMigrationStatus status;
 
         private PlanVersionMigrationStrategy strategy;
+
+        private PlanVersionTerm term;
 
         private long totalCompanies;
 
@@ -467,6 +491,7 @@ public final class PlanVersionMigrationResponseData {
             startedAt(other.getStartedAt());
             status(other.getStatus());
             strategy(other.getStrategy());
+            term(other.getTerm());
             totalCompanies(other.getTotalCompanies());
             updatedAt(other.getUpdatedAt());
             return this;
@@ -530,8 +555,19 @@ public final class PlanVersionMigrationResponseData {
 
         @java.lang.Override
         @JsonSetter("strategy")
-        public TotalCompaniesStage strategy(@NotNull PlanVersionMigrationStrategy strategy) {
+        public TermStage strategy(@NotNull PlanVersionMigrationStrategy strategy) {
             this.strategy = Objects.requireNonNull(strategy, "strategy must not be null");
+            return this;
+        }
+
+        /**
+         * <p>next_term when the migration starts a custom plan's next term as a new version, current_term otherwise.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("term")
+        public TotalCompaniesStage term(@NotNull PlanVersionTerm term) {
+            this.term = Objects.requireNonNull(term, "term must not be null");
             return this;
         }
 
@@ -712,6 +748,7 @@ public final class PlanVersionMigrationResponseData {
                     startedAt,
                     status,
                     strategy,
+                    term,
                     totalCompanies,
                     updatedAt,
                     additionalProperties);
@@ -738,6 +775,7 @@ public final class PlanVersionMigrationResponseData {
                     || key.equalsIgnoreCase("started_at")
                     || key.equalsIgnoreCase("status")
                     || key.equalsIgnoreCase("strategy")
+                    || key.equalsIgnoreCase("term")
                     || key.equalsIgnoreCase("total_companies")
                     || key.equalsIgnoreCase("updated_at")) {
                 return;

@@ -72,6 +72,8 @@ public final class PublishPlanVersionRequestBody {
 
     private final Optional<TaxIdInput> taxId;
 
+    private final Optional<PlanVersionTerm> term;
+
     private final Optional<OffsetDateTime> trialEnd;
 
     private final Optional<BillingSubscriptionTrialEndSetting> trialEndBehavior;
@@ -103,6 +105,7 @@ public final class PublishPlanVersionRequestBody {
             Optional<OffsetDateTime> scheduledAt,
             Optional<Boolean> sendInvoice,
             Optional<TaxIdInput> taxId,
+            Optional<PlanVersionTerm> term,
             Optional<OffsetDateTime> trialEnd,
             Optional<BillingSubscriptionTrialEndSetting> trialEndBehavior,
             Map<String, Object> additionalProperties) {
@@ -130,6 +133,7 @@ public final class PublishPlanVersionRequestBody {
         this.scheduledAt = scheduledAt;
         this.sendInvoice = sendInvoice;
         this.taxId = taxId;
+        this.term = term;
         this.trialEnd = trialEnd;
         this.trialEndBehavior = trialEndBehavior;
         this.additionalProperties = additionalProperties;
@@ -173,7 +177,7 @@ public final class PublishPlanVersionRequestBody {
     }
 
     /**
-     * @return The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date. Requires billing_cycle_anchor. Only honored on a first publish that starts a subscription.
+     * @return The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date, and requires billing_cycle_anchor. A future date, at most a year away, holds the publish: the company stays on its current plan, and the subscription starts on that date, renews one billing period later and sends its first invoice then. A future date takes no billing_cycle_anchor, prorate_first_period, trial or charge_automatically, and needs a company with no subscription. Only honored on a first publish that starts a subscription.
      */
     @JsonProperty("billing_start_date")
     public Optional<OffsetDateTime> getBillingStartDate() {
@@ -307,6 +311,14 @@ public final class PublishPlanVersionRequestBody {
     }
 
     /**
+     * @return Which term a custom-plan republish covers. current_term, the default, changes the term the company is in. next_term starts a new term without prorating anything: with migration_strategy end_of_billing_period when the current term ends, or with scheduled on the last renewal on or before scheduled_at. A next term takes its own end_date (required when the version doesn't renew), collection_method, days_until_due, send_invoice and coupon_external_id, which apply to every invoice of the new term. Only for a custom plan billed through Stripe.
+     */
+    @JsonProperty("term")
+    public Optional<PlanVersionTerm> getTerm() {
+        return term;
+    }
+
+    /**
      * @return Starts the custom plan with a trial that ends at this time. Nothing is invoiced until the trial ends, and the billing period renews from then. Only for a company Schematic bills itself, on a first publish that starts a subscription.
      */
     @JsonProperty("trial_end")
@@ -358,6 +370,7 @@ public final class PublishPlanVersionRequestBody {
                 && scheduledAt.equals(other.scheduledAt)
                 && sendInvoice.equals(other.sendInvoice)
                 && taxId.equals(other.taxId)
+                && term.equals(other.term)
                 && trialEnd.equals(other.trialEnd)
                 && trialEndBehavior.equals(other.trialEndBehavior);
     }
@@ -389,6 +402,7 @@ public final class PublishPlanVersionRequestBody {
                 this.scheduledAt,
                 this.sendInvoice,
                 this.taxId,
+                this.term,
                 this.trialEnd,
                 this.trialEndBehavior);
     }
@@ -448,7 +462,7 @@ public final class PublishPlanVersionRequestBody {
         _FinalStage billingEntityId(String billingEntityId);
 
         /**
-         * <p>The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date. Requires billing_cycle_anchor. Only honored on a first publish that starts a subscription.</p>
+         * <p>The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date, and requires billing_cycle_anchor. A future date, at most a year away, holds the publish: the company stays on its current plan, and the subscription starts on that date, renews one billing period later and sends its first invoice then. A future date takes no billing_cycle_anchor, prorate_first_period, trial or charge_automatically, and needs a company with no subscription. Only honored on a first publish that starts a subscription.</p>
          */
         _FinalStage billingStartDate(Optional<OffsetDateTime> billingStartDate);
 
@@ -561,6 +575,13 @@ public final class PublishPlanVersionRequestBody {
         _FinalStage taxId(TaxIdInput taxId);
 
         /**
+         * <p>Which term a custom-plan republish covers. current_term, the default, changes the term the company is in. next_term starts a new term without prorating anything: with migration_strategy end_of_billing_period when the current term ends, or with scheduled on the last renewal on or before scheduled_at. A next term takes its own end_date (required when the version doesn't renew), collection_method, days_until_due, send_invoice and coupon_external_id, which apply to every invoice of the new term. Only for a custom plan billed through Stripe.</p>
+         */
+        _FinalStage term(Optional<PlanVersionTerm> term);
+
+        _FinalStage term(PlanVersionTerm term);
+
+        /**
          * <p>Starts the custom plan with a trial that ends at this time. Nothing is invoiced until the trial ends, and the billing period renews from then. Only for a company Schematic bills itself, on a first publish that starts a subscription.</p>
          */
         _FinalStage trialEnd(Optional<OffsetDateTime> trialEnd);
@@ -582,6 +603,8 @@ public final class PublishPlanVersionRequestBody {
         private Optional<BillingSubscriptionTrialEndSetting> trialEndBehavior = Optional.empty();
 
         private Optional<OffsetDateTime> trialEnd = Optional.empty();
+
+        private Optional<PlanVersionTerm> term = Optional.empty();
 
         private Optional<TaxIdInput> taxId = Optional.empty();
 
@@ -659,6 +682,7 @@ public final class PublishPlanVersionRequestBody {
             scheduledAt(other.getScheduledAt());
             sendInvoice(other.getSendInvoice());
             taxId(other.getTaxId());
+            term(other.getTerm());
             trialEnd(other.getTrialEnd());
             trialEndBehavior(other.getTrialEndBehavior());
             return this;
@@ -708,6 +732,26 @@ public final class PublishPlanVersionRequestBody {
         @JsonSetter(value = "trial_end", nulls = Nulls.SKIP)
         public _FinalStage trialEnd(Optional<OffsetDateTime> trialEnd) {
             this.trialEnd = trialEnd;
+            return this;
+        }
+
+        /**
+         * <p>Which term a custom-plan republish covers. current_term, the default, changes the term the company is in. next_term starts a new term without prorating anything: with migration_strategy end_of_billing_period when the current term ends, or with scheduled on the last renewal on or before scheduled_at. A next term takes its own end_date (required when the version doesn't renew), collection_method, days_until_due, send_invoice and coupon_external_id, which apply to every invoice of the new term. Only for a custom plan billed through Stripe.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage term(PlanVersionTerm term) {
+            this.term = Optional.ofNullable(term);
+            return this;
+        }
+
+        /**
+         * <p>Which term a custom-plan republish covers. current_term, the default, changes the term the company is in. next_term starts a new term without prorating anything: with migration_strategy end_of_billing_period when the current term ends, or with scheduled on the last renewal on or before scheduled_at. A next term takes its own end_date (required when the version doesn't renew), collection_method, days_until_due, send_invoice and coupon_external_id, which apply to every invoice of the new term. Only for a custom plan billed through Stripe.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "term", nulls = Nulls.SKIP)
+        public _FinalStage term(Optional<PlanVersionTerm> term) {
+            this.term = term;
             return this;
         }
 
@@ -1028,7 +1072,7 @@ public final class PublishPlanVersionRequestBody {
         }
 
         /**
-         * <p>The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date. Requires billing_cycle_anchor. Only honored on a first publish that starts a subscription.</p>
+         * <p>The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date, and requires billing_cycle_anchor. A future date, at most a year away, holds the publish: the company stays on its current plan, and the subscription starts on that date, renews one billing period later and sends its first invoice then. A future date takes no billing_cycle_anchor, prorate_first_period, trial or charge_automatically, and needs a company with no subscription. Only honored on a first publish that starts a subscription.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1038,7 +1082,7 @@ public final class PublishPlanVersionRequestBody {
         }
 
         /**
-         * <p>The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date. Requires billing_cycle_anchor. Only honored on a first publish that starts a subscription.</p>
+         * <p>The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date, and requires billing_cycle_anchor. A future date, at most a year away, holds the publish: the company stays on its current plan, and the subscription starts on that date, renews one billing period later and sends its first invoice then. A future date takes no billing_cycle_anchor, prorate_first_period, trial or charge_automatically, and needs a company with no subscription. Only honored on a first publish that starts a subscription.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "billing_start_date", nulls = Nulls.SKIP)
@@ -1167,6 +1211,7 @@ public final class PublishPlanVersionRequestBody {
                     scheduledAt,
                     sendInvoice,
                     taxId,
+                    term,
                     trialEnd,
                     trialEndBehavior,
                     additionalProperties);
@@ -1198,6 +1243,7 @@ public final class PublishPlanVersionRequestBody {
                     || key.equalsIgnoreCase("scheduled_at")
                     || key.equalsIgnoreCase("send_invoice")
                     || key.equalsIgnoreCase("tax_id")
+                    || key.equalsIgnoreCase("term")
                     || key.equalsIgnoreCase("trial_end")
                     || key.equalsIgnoreCase("trial_end_behavior")) {
                 return;
