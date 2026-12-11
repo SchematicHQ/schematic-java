@@ -98,6 +98,8 @@ public final class BillingPlanCreditGrantResponseData {
 
     private final Optional<String> postpaidRatePerUnitDecimal;
 
+    private final boolean postpaidUserControlled;
+
     private final Optional<BillingPriceResponseData> price;
 
     private final List<BillingPlanCreditGrantPriceTierResponseData> priceTiers;
@@ -162,6 +164,7 @@ public final class BillingPlanCreditGrantResponseData {
             boolean postpaidEnabled,
             Optional<Long> postpaidRatePerUnit,
             Optional<String> postpaidRatePerUnitDecimal,
+            boolean postpaidUserControlled,
             Optional<BillingPriceResponseData> price,
             List<BillingPlanCreditGrantPriceTierResponseData> priceTiers,
             Optional<BillingPlanCreditGrantResetCadence> resetCadence,
@@ -212,6 +215,7 @@ public final class BillingPlanCreditGrantResponseData {
         this.postpaidEnabled = postpaidEnabled;
         this.postpaidRatePerUnit = postpaidRatePerUnit;
         this.postpaidRatePerUnitDecimal = postpaidRatePerUnitDecimal;
+        this.postpaidUserControlled = postpaidUserControlled;
         this.price = price;
         this.priceTiers = priceTiers;
         this.resetCadence = resetCadence;
@@ -467,6 +471,14 @@ public final class BillingPlanCreditGrantResponseData {
     }
 
     /**
+     * @return Whether companies on this plan may turn billing in arrears off for this credit, which stops their usage at a zero balance. An admin can also turn it off or back on for one company, and the company can change it again.
+     */
+    @JsonProperty("postpaid_user_controlled")
+    public boolean getPostpaidUserControlled() {
+        return postpaidUserControlled;
+    }
+
+    /**
      * @return The Stripe price a billed grant bills through. Minted when the plan version is published.
      */
     @JsonProperty("price")
@@ -600,6 +612,7 @@ public final class BillingPlanCreditGrantResponseData {
                 && postpaidEnabled == other.postpaidEnabled
                 && postpaidRatePerUnit.equals(other.postpaidRatePerUnit)
                 && postpaidRatePerUnitDecimal.equals(other.postpaidRatePerUnitDecimal)
+                && postpaidUserControlled == other.postpaidUserControlled
                 && price.equals(other.price)
                 && priceTiers.equals(other.priceTiers)
                 && resetCadence.equals(other.resetCadence)
@@ -654,6 +667,7 @@ public final class BillingPlanCreditGrantResponseData {
                 this.postpaidEnabled,
                 this.postpaidRatePerUnit,
                 this.postpaidRatePerUnitDecimal,
+                this.postpaidUserControlled,
                 this.price,
                 this.priceTiers,
                 this.resetCadence,
@@ -763,7 +777,14 @@ public final class BillingPlanCreditGrantResponseData {
         /**
          * <p>Whether consumption may continue past a zero balance, accruing at postpaid_rate_per_unit rather than being denied.</p>
          */
-        RolloverPercentageStage postpaidEnabled(boolean postpaidEnabled);
+        PostpaidUserControlledStage postpaidEnabled(boolean postpaidEnabled);
+    }
+
+    public interface PostpaidUserControlledStage {
+        /**
+         * <p>Whether companies on this plan may turn billing in arrears off for this credit, which stops their usage at a zero balance. An admin can also turn it off or back on for one company, and the company can change it again.</p>
+         */
+        RolloverPercentageStage postpaidUserControlled(boolean postpaidUserControlled);
     }
 
     public interface RolloverPercentageStage {
@@ -982,6 +1003,7 @@ public final class BillingPlanCreditGrantResponseData {
                     PlanIdStage,
                     PlanNameStage,
                     PostpaidEnabledStage,
+                    PostpaidUserControlledStage,
                     RolloverPercentageStage,
                     ScalingStage,
                     UpdatedAtStage,
@@ -1015,6 +1037,8 @@ public final class BillingPlanCreditGrantResponseData {
         private String planName;
 
         private boolean postpaidEnabled;
+
+        private boolean postpaidUserControlled;
 
         private long rolloverPercentage;
 
@@ -1127,6 +1151,7 @@ public final class BillingPlanCreditGrantResponseData {
             postpaidEnabled(other.getPostpaidEnabled());
             postpaidRatePerUnit(other.getPostpaidRatePerUnit());
             postpaidRatePerUnitDecimal(other.getPostpaidRatePerUnitDecimal());
+            postpaidUserControlled(other.getPostpaidUserControlled());
             price(other.getPrice());
             priceTiers(other.getPriceTiers());
             resetCadence(other.getResetCadence());
@@ -1280,8 +1305,19 @@ public final class BillingPlanCreditGrantResponseData {
          */
         @java.lang.Override
         @JsonSetter("postpaid_enabled")
-        public RolloverPercentageStage postpaidEnabled(boolean postpaidEnabled) {
+        public PostpaidUserControlledStage postpaidEnabled(boolean postpaidEnabled) {
             this.postpaidEnabled = postpaidEnabled;
+            return this;
+        }
+
+        /**
+         * <p>Whether companies on this plan may turn billing in arrears off for this credit, which stops their usage at a zero balance. An admin can also turn it off or back on for one company, and the company can change it again.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("postpaid_user_controlled")
+        public RolloverPercentageStage postpaidUserControlled(boolean postpaidUserControlled) {
+            this.postpaidUserControlled = postpaidUserControlled;
             return this;
         }
 
@@ -1892,6 +1928,7 @@ public final class BillingPlanCreditGrantResponseData {
                     postpaidEnabled,
                     postpaidRatePerUnit,
                     postpaidRatePerUnitDecimal,
+                    postpaidUserControlled,
                     price,
                     priceTiers,
                     resetCadence,
@@ -1946,6 +1983,7 @@ public final class BillingPlanCreditGrantResponseData {
                     || key.equalsIgnoreCase("postpaid_enabled")
                     || key.equalsIgnoreCase("postpaid_rate_per_unit")
                     || key.equalsIgnoreCase("postpaid_rate_per_unit_decimal")
+                    || key.equalsIgnoreCase("postpaid_user_controlled")
                     || key.equalsIgnoreCase("price")
                     || key.equalsIgnoreCase("price_tiers")
                     || key.equalsIgnoreCase("reset_cadence")

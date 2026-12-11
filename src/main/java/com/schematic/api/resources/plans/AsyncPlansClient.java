@@ -20,6 +20,7 @@ import com.schematic.api.resources.plans.requests.ListPlanIssuesRequest;
 import com.schematic.api.resources.plans.requests.ListPlansRequest;
 import com.schematic.api.resources.plans.requests.RetryCustomPlanBillingRequestBody;
 import com.schematic.api.resources.plans.requests.UpdateCompanyPlansRequestBody;
+import com.schematic.api.resources.plans.types.CancelScheduledCustomPlanBillingResponse;
 import com.schematic.api.resources.plans.types.CountBillingProductMatchCompaniesResponse;
 import com.schematic.api.resources.plans.types.CountPlansResponse;
 import com.schematic.api.resources.plans.types.CreateCustomPlanResponse;
@@ -133,6 +134,34 @@ public class AsyncPlansClient {
         CompletableFuture<BaseSchematicHttpResponse<ListCustomPlanBillingsResponse>> rawFuture =
                 this.rawClient.listCustomPlanBillings(request, requestOptions);
         CompletableFuture<ListCustomPlanBillingsResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<CancelScheduledCustomPlanBillingResponse> cancelScheduledCustomPlanBilling(
+            String customPlanBillingId, Map<String, JsonNode> request) {
+        CompletableFuture<BaseSchematicHttpResponse<CancelScheduledCustomPlanBillingResponse>> rawFuture =
+                this.rawClient.cancelScheduledCustomPlanBilling(customPlanBillingId, request);
+        CompletableFuture<CancelScheduledCustomPlanBillingResponse> future =
+                rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<CancelScheduledCustomPlanBillingResponse> cancelScheduledCustomPlanBilling(
+            String customPlanBillingId, Map<String, JsonNode> request, RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<CancelScheduledCustomPlanBillingResponse>> rawFuture =
+                this.rawClient.cancelScheduledCustomPlanBilling(customPlanBillingId, request, requestOptions);
+        CompletableFuture<CancelScheduledCustomPlanBillingResponse> future =
+                rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);

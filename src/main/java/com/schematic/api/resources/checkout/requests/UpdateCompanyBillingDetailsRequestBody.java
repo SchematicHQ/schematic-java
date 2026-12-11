@@ -29,6 +29,8 @@ public final class UpdateCompanyBillingDetailsRequestBody {
 
     private final Optional<String> email;
 
+    private final Optional<String> legalName;
+
     private final Optional<String> phone;
 
     private final Optional<TaxIdInput> taxId;
@@ -40,12 +42,14 @@ public final class UpdateCompanyBillingDetailsRequestBody {
     private UpdateCompanyBillingDetailsRequestBody(
             Optional<CustomerBillingAddress> address,
             Optional<String> email,
+            Optional<String> legalName,
             Optional<String> phone,
             Optional<TaxIdInput> taxId,
             List<CheckoutFieldValue> values,
             Map<String, Object> additionalProperties) {
         this.address = address;
         this.email = email;
+        this.legalName = legalName;
         this.phone = phone;
         this.taxId = taxId;
         this.values = values;
@@ -60,6 +64,14 @@ public final class UpdateCompanyBillingDetailsRequestBody {
     @JsonProperty("email")
     public Optional<String> getEmail() {
         return email;
+    }
+
+    /**
+     * @return The legal entity a Schematic invoice is addressed to, in place of the company name. A blank one clears it. Stripe does not receive it.
+     */
+    @JsonProperty("legal_name")
+    public Optional<String> getLegalName() {
+        return legalName;
     }
 
     @JsonProperty("phone")
@@ -92,6 +104,7 @@ public final class UpdateCompanyBillingDetailsRequestBody {
     private boolean equalTo(UpdateCompanyBillingDetailsRequestBody other) {
         return address.equals(other.address)
                 && email.equals(other.email)
+                && legalName.equals(other.legalName)
                 && phone.equals(other.phone)
                 && taxId.equals(other.taxId)
                 && values.equals(other.values);
@@ -99,7 +112,7 @@ public final class UpdateCompanyBillingDetailsRequestBody {
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.address, this.email, this.phone, this.taxId, this.values);
+        return Objects.hash(this.address, this.email, this.legalName, this.phone, this.taxId, this.values);
     }
 
     @java.lang.Override
@@ -117,6 +130,8 @@ public final class UpdateCompanyBillingDetailsRequestBody {
 
         private Optional<String> email = Optional.empty();
 
+        private Optional<String> legalName = Optional.empty();
+
         private Optional<String> phone = Optional.empty();
 
         private Optional<TaxIdInput> taxId = Optional.empty();
@@ -130,6 +145,7 @@ public final class UpdateCompanyBillingDetailsRequestBody {
         public Builder from(UpdateCompanyBillingDetailsRequestBody other) {
             address(other.getAddress());
             email(other.getEmail());
+            legalName(other.getLegalName());
             phone(other.getPhone());
             taxId(other.getTaxId());
             values(other.getValues());
@@ -155,6 +171,20 @@ public final class UpdateCompanyBillingDetailsRequestBody {
 
         public Builder email(String email) {
             this.email = Optional.ofNullable(email);
+            return this;
+        }
+
+        /**
+         * <p>The legal entity a Schematic invoice is addressed to, in place of the company name. A blank one clears it. Stripe does not receive it.</p>
+         */
+        @JsonSetter(value = "legal_name", nulls = Nulls.SKIP)
+        public Builder legalName(Optional<String> legalName) {
+            this.legalName = legalName;
+            return this;
+        }
+
+        public Builder legalName(String legalName) {
+            this.legalName = Optional.ofNullable(legalName);
             return this;
         }
 
@@ -203,13 +233,14 @@ public final class UpdateCompanyBillingDetailsRequestBody {
 
         public UpdateCompanyBillingDetailsRequestBody build() {
             return new UpdateCompanyBillingDetailsRequestBody(
-                    address, email, phone, taxId, values, additionalProperties);
+                    address, email, legalName, phone, taxId, values, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("address")
                     || key.equalsIgnoreCase("email")
+                    || key.equalsIgnoreCase("legal_name")
                     || key.equalsIgnoreCase("phone")
                     || key.equalsIgnoreCase("tax_id")
                     || key.equalsIgnoreCase("values")) {

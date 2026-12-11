@@ -60,6 +60,8 @@ public final class PlanCreditGrantView {
 
     private final Optional<String> billingCreditPostpaidRatePerUnitDecimal;
 
+    private final boolean billingCreditPostpaidUserControlled;
+
     private final BillingPlanCreditGrantBillingMode billingMode;
 
     private final Optional<String> billingProductPriceId;
@@ -136,6 +138,7 @@ public final class PlanCreditGrantView {
             boolean billingCreditPostpaidEnabled,
             Optional<Long> billingCreditPostpaidRatePerUnit,
             Optional<String> billingCreditPostpaidRatePerUnitDecimal,
+            boolean billingCreditPostpaidUserControlled,
             BillingPlanCreditGrantBillingMode billingMode,
             Optional<String> billingProductPriceId,
             long companyCreditAmount,
@@ -183,6 +186,7 @@ public final class PlanCreditGrantView {
         this.billingCreditPostpaidEnabled = billingCreditPostpaidEnabled;
         this.billingCreditPostpaidRatePerUnit = billingCreditPostpaidRatePerUnit;
         this.billingCreditPostpaidRatePerUnitDecimal = billingCreditPostpaidRatePerUnitDecimal;
+        this.billingCreditPostpaidUserControlled = billingCreditPostpaidUserControlled;
         this.billingMode = billingMode;
         this.billingProductPriceId = billingProductPriceId;
         this.companyCreditAmount = companyCreditAmount;
@@ -306,6 +310,11 @@ public final class PlanCreditGrantView {
     @JsonProperty("billing_credit_postpaid_rate_per_unit_decimal")
     public Optional<String> getBillingCreditPostpaidRatePerUnitDecimal() {
         return billingCreditPostpaidRatePerUnitDecimal;
+    }
+
+    @JsonProperty("billing_credit_postpaid_user_controlled")
+    public boolean getBillingCreditPostpaidUserControlled() {
+        return billingCreditPostpaidUserControlled;
     }
 
     @JsonProperty("billing_mode")
@@ -489,6 +498,7 @@ public final class PlanCreditGrantView {
                 && billingCreditPostpaidEnabled == other.billingCreditPostpaidEnabled
                 && billingCreditPostpaidRatePerUnit.equals(other.billingCreditPostpaidRatePerUnit)
                 && billingCreditPostpaidRatePerUnitDecimal.equals(other.billingCreditPostpaidRatePerUnitDecimal)
+                && billingCreditPostpaidUserControlled == other.billingCreditPostpaidUserControlled
                 && billingMode.equals(other.billingMode)
                 && billingProductPriceId.equals(other.billingProductPriceId)
                 && companyCreditAmount == other.companyCreditAmount
@@ -540,6 +550,7 @@ public final class PlanCreditGrantView {
                 this.billingCreditPostpaidEnabled,
                 this.billingCreditPostpaidRatePerUnit,
                 this.billingCreditPostpaidRatePerUnitDecimal,
+                this.billingCreditPostpaidUserControlled,
                 this.billingMode,
                 this.billingProductPriceId,
                 this.companyCreditAmount,
@@ -598,7 +609,11 @@ public final class PlanCreditGrantView {
     }
 
     public interface BillingCreditPostpaidEnabledStage {
-        BillingModeStage billingCreditPostpaidEnabled(boolean billingCreditPostpaidEnabled);
+        BillingCreditPostpaidUserControlledStage billingCreditPostpaidEnabled(boolean billingCreditPostpaidEnabled);
+    }
+
+    public interface BillingCreditPostpaidUserControlledStage {
+        BillingModeStage billingCreditPostpaidUserControlled(boolean billingCreditPostpaidUserControlled);
     }
 
     public interface BillingModeStage {
@@ -799,6 +814,7 @@ public final class PlanCreditGrantView {
                     BillingCreditCanBuyBundlesStage,
                     BillingCreditOverdraftUserControlledStage,
                     BillingCreditPostpaidEnabledStage,
+                    BillingCreditPostpaidUserControlledStage,
                     BillingModeStage,
                     CompanyCreditAmountStage,
                     CreatedAtStage,
@@ -822,6 +838,8 @@ public final class PlanCreditGrantView {
         private boolean billingCreditOverdraftUserControlled;
 
         private boolean billingCreditPostpaidEnabled;
+
+        private boolean billingCreditPostpaidUserControlled;
 
         private BillingPlanCreditGrantBillingMode billingMode;
 
@@ -930,6 +948,7 @@ public final class PlanCreditGrantView {
             billingCreditPostpaidEnabled(other.getBillingCreditPostpaidEnabled());
             billingCreditPostpaidRatePerUnit(other.getBillingCreditPostpaidRatePerUnit());
             billingCreditPostpaidRatePerUnitDecimal(other.getBillingCreditPostpaidRatePerUnitDecimal());
+            billingCreditPostpaidUserControlled(other.getBillingCreditPostpaidUserControlled());
             billingMode(other.getBillingMode());
             billingProductPriceId(other.getBillingProductPriceId());
             companyCreditAmount(other.getCompanyCreditAmount());
@@ -994,8 +1013,16 @@ public final class PlanCreditGrantView {
 
         @java.lang.Override
         @JsonSetter("billing_credit_postpaid_enabled")
-        public BillingModeStage billingCreditPostpaidEnabled(boolean billingCreditPostpaidEnabled) {
+        public BillingCreditPostpaidUserControlledStage billingCreditPostpaidEnabled(
+                boolean billingCreditPostpaidEnabled) {
             this.billingCreditPostpaidEnabled = billingCreditPostpaidEnabled;
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter("billing_credit_postpaid_user_controlled")
+        public BillingModeStage billingCreditPostpaidUserControlled(boolean billingCreditPostpaidUserControlled) {
+            this.billingCreditPostpaidUserControlled = billingCreditPostpaidUserControlled;
             return this;
         }
 
@@ -1512,6 +1539,7 @@ public final class PlanCreditGrantView {
                     billingCreditPostpaidEnabled,
                     billingCreditPostpaidRatePerUnit,
                     billingCreditPostpaidRatePerUnitDecimal,
+                    billingCreditPostpaidUserControlled,
                     billingMode,
                     billingProductPriceId,
                     companyCreditAmount,
@@ -1563,6 +1591,7 @@ public final class PlanCreditGrantView {
                     || key.equalsIgnoreCase("billing_credit_postpaid_enabled")
                     || key.equalsIgnoreCase("billing_credit_postpaid_rate_per_unit")
                     || key.equalsIgnoreCase("billing_credit_postpaid_rate_per_unit_decimal")
+                    || key.equalsIgnoreCase("billing_credit_postpaid_user_controlled")
                     || key.equalsIgnoreCase("billing_mode")
                     || key.equalsIgnoreCase("billing_product_price_id")
                     || key.equalsIgnoreCase("company_credit_amount")

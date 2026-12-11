@@ -60,6 +60,8 @@ public final class CompanyPlanCreditGrantView {
 
     private final Optional<String> billingCreditPostpaidRatePerUnitDecimal;
 
+    private final boolean billingCreditPostpaidUserControlled;
+
     private final BillingPlanCreditGrantBillingMode billingMode;
 
     private final Optional<String> billingProductPriceId;
@@ -142,6 +144,7 @@ public final class CompanyPlanCreditGrantView {
             boolean billingCreditPostpaidEnabled,
             Optional<Long> billingCreditPostpaidRatePerUnit,
             Optional<String> billingCreditPostpaidRatePerUnitDecimal,
+            boolean billingCreditPostpaidUserControlled,
             BillingPlanCreditGrantBillingMode billingMode,
             Optional<String> billingProductPriceId,
             Optional<Long> companyAutoTopupAmount,
@@ -192,6 +195,7 @@ public final class CompanyPlanCreditGrantView {
         this.billingCreditPostpaidEnabled = billingCreditPostpaidEnabled;
         this.billingCreditPostpaidRatePerUnit = billingCreditPostpaidRatePerUnit;
         this.billingCreditPostpaidRatePerUnitDecimal = billingCreditPostpaidRatePerUnitDecimal;
+        this.billingCreditPostpaidUserControlled = billingCreditPostpaidUserControlled;
         this.billingMode = billingMode;
         this.billingProductPriceId = billingProductPriceId;
         this.companyAutoTopupAmount = companyAutoTopupAmount;
@@ -318,6 +322,11 @@ public final class CompanyPlanCreditGrantView {
     @JsonProperty("billing_credit_postpaid_rate_per_unit_decimal")
     public Optional<String> getBillingCreditPostpaidRatePerUnitDecimal() {
         return billingCreditPostpaidRatePerUnitDecimal;
+    }
+
+    @JsonProperty("billing_credit_postpaid_user_controlled")
+    public boolean getBillingCreditPostpaidUserControlled() {
+        return billingCreditPostpaidUserControlled;
     }
 
     @JsonProperty("billing_mode")
@@ -516,6 +525,7 @@ public final class CompanyPlanCreditGrantView {
                 && billingCreditPostpaidEnabled == other.billingCreditPostpaidEnabled
                 && billingCreditPostpaidRatePerUnit.equals(other.billingCreditPostpaidRatePerUnit)
                 && billingCreditPostpaidRatePerUnitDecimal.equals(other.billingCreditPostpaidRatePerUnitDecimal)
+                && billingCreditPostpaidUserControlled == other.billingCreditPostpaidUserControlled
                 && billingMode.equals(other.billingMode)
                 && billingProductPriceId.equals(other.billingProductPriceId)
                 && companyAutoTopupAmount.equals(other.companyAutoTopupAmount)
@@ -570,6 +580,7 @@ public final class CompanyPlanCreditGrantView {
                 this.billingCreditPostpaidEnabled,
                 this.billingCreditPostpaidRatePerUnit,
                 this.billingCreditPostpaidRatePerUnitDecimal,
+                this.billingCreditPostpaidUserControlled,
                 this.billingMode,
                 this.billingProductPriceId,
                 this.companyAutoTopupAmount,
@@ -631,7 +642,11 @@ public final class CompanyPlanCreditGrantView {
     }
 
     public interface BillingCreditPostpaidEnabledStage {
-        BillingModeStage billingCreditPostpaidEnabled(boolean billingCreditPostpaidEnabled);
+        BillingCreditPostpaidUserControlledStage billingCreditPostpaidEnabled(boolean billingCreditPostpaidEnabled);
+    }
+
+    public interface BillingCreditPostpaidUserControlledStage {
+        BillingModeStage billingCreditPostpaidUserControlled(boolean billingCreditPostpaidUserControlled);
     }
 
     public interface BillingModeStage {
@@ -844,6 +859,7 @@ public final class CompanyPlanCreditGrantView {
                     BillingCreditCanBuyBundlesStage,
                     BillingCreditOverdraftUserControlledStage,
                     BillingCreditPostpaidEnabledStage,
+                    BillingCreditPostpaidUserControlledStage,
                     BillingModeStage,
                     CompanyCreditAmountStage,
                     CreatedAtStage,
@@ -867,6 +883,8 @@ public final class CompanyPlanCreditGrantView {
         private boolean billingCreditOverdraftUserControlled;
 
         private boolean billingCreditPostpaidEnabled;
+
+        private boolean billingCreditPostpaidUserControlled;
 
         private BillingPlanCreditGrantBillingMode billingMode;
 
@@ -981,6 +999,7 @@ public final class CompanyPlanCreditGrantView {
             billingCreditPostpaidEnabled(other.getBillingCreditPostpaidEnabled());
             billingCreditPostpaidRatePerUnit(other.getBillingCreditPostpaidRatePerUnit());
             billingCreditPostpaidRatePerUnitDecimal(other.getBillingCreditPostpaidRatePerUnitDecimal());
+            billingCreditPostpaidUserControlled(other.getBillingCreditPostpaidUserControlled());
             billingMode(other.getBillingMode());
             billingProductPriceId(other.getBillingProductPriceId());
             companyAutoTopupAmount(other.getCompanyAutoTopupAmount());
@@ -1048,8 +1067,16 @@ public final class CompanyPlanCreditGrantView {
 
         @java.lang.Override
         @JsonSetter("billing_credit_postpaid_enabled")
-        public BillingModeStage billingCreditPostpaidEnabled(boolean billingCreditPostpaidEnabled) {
+        public BillingCreditPostpaidUserControlledStage billingCreditPostpaidEnabled(
+                boolean billingCreditPostpaidEnabled) {
             this.billingCreditPostpaidEnabled = billingCreditPostpaidEnabled;
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter("billing_credit_postpaid_user_controlled")
+        public BillingModeStage billingCreditPostpaidUserControlled(boolean billingCreditPostpaidUserControlled) {
+            this.billingCreditPostpaidUserControlled = billingCreditPostpaidUserControlled;
             return this;
         }
 
@@ -1605,6 +1632,7 @@ public final class CompanyPlanCreditGrantView {
                     billingCreditPostpaidEnabled,
                     billingCreditPostpaidRatePerUnit,
                     billingCreditPostpaidRatePerUnitDecimal,
+                    billingCreditPostpaidUserControlled,
                     billingMode,
                     billingProductPriceId,
                     companyAutoTopupAmount,
@@ -1659,6 +1687,7 @@ public final class CompanyPlanCreditGrantView {
                     || key.equalsIgnoreCase("billing_credit_postpaid_enabled")
                     || key.equalsIgnoreCase("billing_credit_postpaid_rate_per_unit")
                     || key.equalsIgnoreCase("billing_credit_postpaid_rate_per_unit_decimal")
+                    || key.equalsIgnoreCase("billing_credit_postpaid_user_controlled")
                     || key.equalsIgnoreCase("billing_mode")
                     || key.equalsIgnoreCase("billing_product_price_id")
                     || key.equalsIgnoreCase("company_auto_topup_amount")

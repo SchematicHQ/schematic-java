@@ -22,6 +22,8 @@ import org.jetbrains.annotations.NotNull;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = ZuoraConnectionHealth.Builder.class)
 public final class ZuoraConnectionHealth {
+    private final ZuoraCalloutHealth callouts;
+
     private final OffsetDateTime checkedAt;
 
     private final boolean healthy;
@@ -31,14 +33,21 @@ public final class ZuoraConnectionHealth {
     private final Map<String, Object> additionalProperties;
 
     private ZuoraConnectionHealth(
+            ZuoraCalloutHealth callouts,
             OffsetDateTime checkedAt,
             boolean healthy,
             Optional<String> message,
             Map<String, Object> additionalProperties) {
+        this.callouts = callouts;
         this.checkedAt = checkedAt;
         this.healthy = healthy;
         this.message = message;
         this.additionalProperties = additionalProperties;
+    }
+
+    @JsonProperty("callouts")
+    public ZuoraCalloutHealth getCallouts() {
+        return callouts;
     }
 
     @JsonProperty("checked_at")
@@ -68,12 +77,15 @@ public final class ZuoraConnectionHealth {
     }
 
     private boolean equalTo(ZuoraConnectionHealth other) {
-        return checkedAt.equals(other.checkedAt) && healthy == other.healthy && message.equals(other.message);
+        return callouts.equals(other.callouts)
+                && checkedAt.equals(other.checkedAt)
+                && healthy == other.healthy
+                && message.equals(other.message);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.checkedAt, this.healthy, this.message);
+        return Objects.hash(this.callouts, this.checkedAt, this.healthy, this.message);
     }
 
     @java.lang.Override
@@ -81,14 +93,18 @@ public final class ZuoraConnectionHealth {
         return ObjectMappers.stringify(this);
     }
 
-    public static CheckedAtStage builder() {
+    public static CalloutsStage builder() {
         return new Builder();
+    }
+
+    public interface CalloutsStage {
+        CheckedAtStage callouts(@NotNull ZuoraCalloutHealth callouts);
+
+        Builder from(ZuoraConnectionHealth other);
     }
 
     public interface CheckedAtStage {
         HealthyStage checkedAt(@NotNull OffsetDateTime checkedAt);
-
-        Builder from(ZuoraConnectionHealth other);
     }
 
     public interface HealthyStage {
@@ -108,7 +124,9 @@ public final class ZuoraConnectionHealth {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements CheckedAtStage, HealthyStage, _FinalStage {
+    public static final class Builder implements CalloutsStage, CheckedAtStage, HealthyStage, _FinalStage {
+        private ZuoraCalloutHealth callouts;
+
         private OffsetDateTime checkedAt;
 
         private boolean healthy;
@@ -121,9 +139,17 @@ public final class ZuoraConnectionHealth {
 
         @java.lang.Override
         public Builder from(ZuoraConnectionHealth other) {
+            callouts(other.getCallouts());
             checkedAt(other.getCheckedAt());
             healthy(other.getHealthy());
             message(other.getMessage());
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter("callouts")
+        public CheckedAtStage callouts(@NotNull ZuoraCalloutHealth callouts) {
+            this.callouts = Objects.requireNonNull(callouts, "callouts must not be null");
             return this;
         }
 
@@ -156,12 +182,13 @@ public final class ZuoraConnectionHealth {
 
         @java.lang.Override
         public ZuoraConnectionHealth build() {
-            return new ZuoraConnectionHealth(checkedAt, healthy, message, additionalProperties);
+            return new ZuoraConnectionHealth(callouts, checkedAt, healthy, message, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("checked_at")
+            if (key.equalsIgnoreCase("callouts")
+                    || key.equalsIgnoreCase("checked_at")
                     || key.equalsIgnoreCase("healthy")
                     || key.equalsIgnoreCase("message")) {
                 return;

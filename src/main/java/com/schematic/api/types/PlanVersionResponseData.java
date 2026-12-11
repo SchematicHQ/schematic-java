@@ -22,6 +22,8 @@ import org.jetbrains.annotations.NotNull;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = PlanVersionResponseData.Builder.class)
 public final class PlanVersionResponseData {
+    private final Optional<String> baseVersionId;
+
     private final OffsetDateTime createdAt;
 
     private final String description;
@@ -42,6 +44,8 @@ public final class PlanVersionResponseData {
 
     private final RenewalPolicy renewalPolicy;
 
+    private final Optional<OffsetDateTime> startsAt;
+
     private final PlanVersionStatus status;
 
     private final OffsetDateTime updatedAt;
@@ -51,6 +55,7 @@ public final class PlanVersionResponseData {
     private final Map<String, Object> additionalProperties;
 
     private PlanVersionResponseData(
+            Optional<String> baseVersionId,
             OffsetDateTime createdAt,
             String description,
             String environmentId,
@@ -61,10 +66,12 @@ public final class PlanVersionResponseData {
             PlanType planType,
             Optional<RenewalDestinationResponseData> renewalDestination,
             RenewalPolicy renewalPolicy,
+            Optional<OffsetDateTime> startsAt,
             PlanVersionStatus status,
             OffsetDateTime updatedAt,
             long version,
             Map<String, Object> additionalProperties) {
+        this.baseVersionId = baseVersionId;
         this.createdAt = createdAt;
         this.description = description;
         this.environmentId = environmentId;
@@ -75,10 +82,19 @@ public final class PlanVersionResponseData {
         this.planType = planType;
         this.renewalDestination = renewalDestination;
         this.renewalPolicy = renewalPolicy;
+        this.startsAt = startsAt;
         this.status = status;
         this.updatedAt = updatedAt;
         this.version = version;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return The version a draft was forked from. A draft forked from a scheduled version edits a custom plan's next term.
+     */
+    @JsonProperty("base_version_id")
+    public Optional<String> getBaseVersionId() {
+        return baseVersionId;
     }
 
     @JsonProperty("created_at")
@@ -134,6 +150,14 @@ public final class PlanVersionResponseData {
         return renewalPolicy;
     }
 
+    /**
+     * @return When a scheduled version is published. Null for any other status.
+     */
+    @JsonProperty("starts_at")
+    public Optional<OffsetDateTime> getStartsAt() {
+        return startsAt;
+    }
+
     @JsonProperty("status")
     public PlanVersionStatus getStatus() {
         return status;
@@ -161,7 +185,8 @@ public final class PlanVersionResponseData {
     }
 
     private boolean equalTo(PlanVersionResponseData other) {
-        return createdAt.equals(other.createdAt)
+        return baseVersionId.equals(other.baseVersionId)
+                && createdAt.equals(other.createdAt)
                 && description.equals(other.description)
                 && environmentId.equals(other.environmentId)
                 && icon.equals(other.icon)
@@ -171,6 +196,7 @@ public final class PlanVersionResponseData {
                 && planType.equals(other.planType)
                 && renewalDestination.equals(other.renewalDestination)
                 && renewalPolicy.equals(other.renewalPolicy)
+                && startsAt.equals(other.startsAt)
                 && status.equals(other.status)
                 && updatedAt.equals(other.updatedAt)
                 && version == other.version;
@@ -179,6 +205,7 @@ public final class PlanVersionResponseData {
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
+                this.baseVersionId,
                 this.createdAt,
                 this.description,
                 this.environmentId,
@@ -189,6 +216,7 @@ public final class PlanVersionResponseData {
                 this.planType,
                 this.renewalDestination,
                 this.renewalPolicy,
+                this.startsAt,
                 this.status,
                 this.updatedAt,
                 this.version);
@@ -256,6 +284,13 @@ public final class PlanVersionResponseData {
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
+        /**
+         * <p>The version a draft was forked from. A draft forked from a scheduled version edits a custom plan's next term.</p>
+         */
+        _FinalStage baseVersionId(Optional<String> baseVersionId);
+
+        _FinalStage baseVersionId(String baseVersionId);
+
         _FinalStage originalPlanId(Optional<String> originalPlanId);
 
         _FinalStage originalPlanId(String originalPlanId);
@@ -266,6 +301,13 @@ public final class PlanVersionResponseData {
         _FinalStage renewalDestination(Optional<RenewalDestinationResponseData> renewalDestination);
 
         _FinalStage renewalDestination(RenewalDestinationResponseData renewalDestination);
+
+        /**
+         * <p>When a scheduled version is published. Null for any other status.</p>
+         */
+        _FinalStage startsAt(Optional<OffsetDateTime> startsAt);
+
+        _FinalStage startsAt(OffsetDateTime startsAt);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -304,9 +346,13 @@ public final class PlanVersionResponseData {
 
         private long version;
 
+        private Optional<OffsetDateTime> startsAt = Optional.empty();
+
         private Optional<RenewalDestinationResponseData> renewalDestination = Optional.empty();
 
         private Optional<String> originalPlanId = Optional.empty();
+
+        private Optional<String> baseVersionId = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -314,6 +360,7 @@ public final class PlanVersionResponseData {
 
         @java.lang.Override
         public Builder from(PlanVersionResponseData other) {
+            baseVersionId(other.getBaseVersionId());
             createdAt(other.getCreatedAt());
             description(other.getDescription());
             environmentId(other.getEnvironmentId());
@@ -324,6 +371,7 @@ public final class PlanVersionResponseData {
             planType(other.getPlanType());
             renewalDestination(other.getRenewalDestination());
             renewalPolicy(other.getRenewalPolicy());
+            startsAt(other.getStartsAt());
             status(other.getStatus());
             updatedAt(other.getUpdatedAt());
             version(other.getVersion());
@@ -408,6 +456,26 @@ public final class PlanVersionResponseData {
         }
 
         /**
+         * <p>When a scheduled version is published. Null for any other status.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage startsAt(OffsetDateTime startsAt) {
+            this.startsAt = Optional.ofNullable(startsAt);
+            return this;
+        }
+
+        /**
+         * <p>When a scheduled version is published. Null for any other status.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "starts_at", nulls = Nulls.SKIP)
+        public _FinalStage startsAt(Optional<OffsetDateTime> startsAt) {
+            this.startsAt = startsAt;
+            return this;
+        }
+
+        /**
          * <p>Where the company moves at term end when renewal_policy is migrate_to_plan. Null for any other policy.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -440,9 +508,30 @@ public final class PlanVersionResponseData {
             return this;
         }
 
+        /**
+         * <p>The version a draft was forked from. A draft forked from a scheduled version edits a custom plan's next term.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage baseVersionId(String baseVersionId) {
+            this.baseVersionId = Optional.ofNullable(baseVersionId);
+            return this;
+        }
+
+        /**
+         * <p>The version a draft was forked from. A draft forked from a scheduled version edits a custom plan's next term.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "base_version_id", nulls = Nulls.SKIP)
+        public _FinalStage baseVersionId(Optional<String> baseVersionId) {
+            this.baseVersionId = baseVersionId;
+            return this;
+        }
+
         @java.lang.Override
         public PlanVersionResponseData build() {
             return new PlanVersionResponseData(
+                    baseVersionId,
                     createdAt,
                     description,
                     environmentId,
@@ -453,6 +542,7 @@ public final class PlanVersionResponseData {
                     planType,
                     renewalDestination,
                     renewalPolicy,
+                    startsAt,
                     status,
                     updatedAt,
                     version,
@@ -461,7 +551,8 @@ public final class PlanVersionResponseData {
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("created_at")
+            if (key.equalsIgnoreCase("base_version_id")
+                    || key.equalsIgnoreCase("created_at")
                     || key.equalsIgnoreCase("description")
                     || key.equalsIgnoreCase("environment_id")
                     || key.equalsIgnoreCase("icon")
@@ -471,6 +562,7 @@ public final class PlanVersionResponseData {
                     || key.equalsIgnoreCase("plan_type")
                     || key.equalsIgnoreCase("renewal_destination")
                     || key.equalsIgnoreCase("renewal_policy")
+                    || key.equalsIgnoreCase("starts_at")
                     || key.equalsIgnoreCase("status")
                     || key.equalsIgnoreCase("updated_at")
                     || key.equalsIgnoreCase("version")) {

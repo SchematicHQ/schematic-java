@@ -24,6 +24,8 @@ import org.jetbrains.annotations.NotNull;
 public final class PendingMigrationResponseData {
     private final Optional<OffsetDateTime> effectiveAt;
 
+    private final Optional<OffsetDateTime> endsAt;
+
     private final String migrationId;
 
     private final Optional<MigrationProrationBehavior> prorationBehavior;
@@ -31,6 +33,8 @@ public final class PendingMigrationResponseData {
     private final Optional<OffsetDateTime> scheduledFor;
 
     private final PlanVersionMigrationStrategy strategy;
+
+    private final PlanVersionTerm term;
 
     private final String toPlanId;
 
@@ -44,20 +48,24 @@ public final class PendingMigrationResponseData {
 
     private PendingMigrationResponseData(
             Optional<OffsetDateTime> effectiveAt,
+            Optional<OffsetDateTime> endsAt,
             String migrationId,
             Optional<MigrationProrationBehavior> prorationBehavior,
             Optional<OffsetDateTime> scheduledFor,
             PlanVersionMigrationStrategy strategy,
+            PlanVersionTerm term,
             String toPlanId,
             String toPlanName,
             String toPlanVersionId,
             Optional<Long> toPlanVersionNumber,
             Map<String, Object> additionalProperties) {
         this.effectiveAt = effectiveAt;
+        this.endsAt = endsAt;
         this.migrationId = migrationId;
         this.prorationBehavior = prorationBehavior;
         this.scheduledFor = scheduledFor;
         this.strategy = strategy;
+        this.term = term;
         this.toPlanId = toPlanId;
         this.toPlanName = toPlanName;
         this.toPlanVersionId = toPlanVersionId;
@@ -71,6 +79,14 @@ public final class PendingMigrationResponseData {
     @JsonProperty("effective_at")
     public Optional<OffsetDateTime> getEffectiveAt() {
         return effectiveAt;
+    }
+
+    /**
+     * @return For a next term (term next_term) whose version doesn't renew, when the term ends and the subscription is canceled. Null when it renews, and for a change to the current term.
+     */
+    @JsonProperty("ends_at")
+    public Optional<OffsetDateTime> getEndsAt() {
+        return endsAt;
     }
 
     @JsonProperty("migration_id")
@@ -100,6 +116,14 @@ public final class PendingMigrationResponseData {
     @JsonProperty("strategy")
     public PlanVersionMigrationStrategy getStrategy() {
         return strategy;
+    }
+
+    /**
+     * @return Whether the move changes the company's current term (current_term) or starts its next term as a new version of its custom plan (next_term). A next term starts at effective_at.
+     */
+    @JsonProperty("term")
+    public PlanVersionTerm getTerm() {
+        return term;
     }
 
     @JsonProperty("to_plan_id")
@@ -135,10 +159,12 @@ public final class PendingMigrationResponseData {
 
     private boolean equalTo(PendingMigrationResponseData other) {
         return effectiveAt.equals(other.effectiveAt)
+                && endsAt.equals(other.endsAt)
                 && migrationId.equals(other.migrationId)
                 && prorationBehavior.equals(other.prorationBehavior)
                 && scheduledFor.equals(other.scheduledFor)
                 && strategy.equals(other.strategy)
+                && term.equals(other.term)
                 && toPlanId.equals(other.toPlanId)
                 && toPlanName.equals(other.toPlanName)
                 && toPlanVersionId.equals(other.toPlanVersionId)
@@ -149,10 +175,12 @@ public final class PendingMigrationResponseData {
     public int hashCode() {
         return Objects.hash(
                 this.effectiveAt,
+                this.endsAt,
                 this.migrationId,
                 this.prorationBehavior,
                 this.scheduledFor,
                 this.strategy,
+                this.term,
                 this.toPlanId,
                 this.toPlanName,
                 this.toPlanVersionId,
@@ -178,7 +206,14 @@ public final class PendingMigrationResponseData {
         /**
          * <p>Whether the company moves at the end of its billing period (end_of_billing_period) or on a specific date (scheduled). The type is shared with plan version migrations, but only those two values appear here: this view lists deferred migrations only, so an immediate migration is never shown, even while it is pending.</p>
          */
-        ToPlanIdStage strategy(@NotNull PlanVersionMigrationStrategy strategy);
+        TermStage strategy(@NotNull PlanVersionMigrationStrategy strategy);
+    }
+
+    public interface TermStage {
+        /**
+         * <p>Whether the move changes the company's current term (current_term) or starts its next term as a new version of its custom plan (next_term). A next term starts at effective_at.</p>
+         */
+        ToPlanIdStage term(@NotNull PlanVersionTerm term);
     }
 
     public interface ToPlanIdStage {
@@ -208,6 +243,13 @@ public final class PendingMigrationResponseData {
         _FinalStage effectiveAt(OffsetDateTime effectiveAt);
 
         /**
+         * <p>For a next term (term next_term) whose version doesn't renew, when the term ends and the subscription is canceled. Null when it renews, and for a change to the current term.</p>
+         */
+        _FinalStage endsAt(Optional<OffsetDateTime> endsAt);
+
+        _FinalStage endsAt(OffsetDateTime endsAt);
+
+        /**
          * <p>How the price difference is billed when the company moves. Always none for an end-of-billing-period migration.</p>
          */
         _FinalStage prorationBehavior(Optional<MigrationProrationBehavior> prorationBehavior);
@@ -230,6 +272,7 @@ public final class PendingMigrationResponseData {
     public static final class Builder
             implements MigrationIdStage,
                     StrategyStage,
+                    TermStage,
                     ToPlanIdStage,
                     ToPlanNameStage,
                     ToPlanVersionIdStage,
@@ -237,6 +280,8 @@ public final class PendingMigrationResponseData {
         private String migrationId;
 
         private PlanVersionMigrationStrategy strategy;
+
+        private PlanVersionTerm term;
 
         private String toPlanId;
 
@@ -250,6 +295,8 @@ public final class PendingMigrationResponseData {
 
         private Optional<MigrationProrationBehavior> prorationBehavior = Optional.empty();
 
+        private Optional<OffsetDateTime> endsAt = Optional.empty();
+
         private Optional<OffsetDateTime> effectiveAt = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -259,10 +306,12 @@ public final class PendingMigrationResponseData {
         @java.lang.Override
         public Builder from(PendingMigrationResponseData other) {
             effectiveAt(other.getEffectiveAt());
+            endsAt(other.getEndsAt());
             migrationId(other.getMigrationId());
             prorationBehavior(other.getProrationBehavior());
             scheduledFor(other.getScheduledFor());
             strategy(other.getStrategy());
+            term(other.getTerm());
             toPlanId(other.getToPlanId());
             toPlanName(other.getToPlanName());
             toPlanVersionId(other.getToPlanVersionId());
@@ -283,8 +332,19 @@ public final class PendingMigrationResponseData {
          */
         @java.lang.Override
         @JsonSetter("strategy")
-        public ToPlanIdStage strategy(@NotNull PlanVersionMigrationStrategy strategy) {
+        public TermStage strategy(@NotNull PlanVersionMigrationStrategy strategy) {
             this.strategy = Objects.requireNonNull(strategy, "strategy must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Whether the move changes the company's current term (current_term) or starts its next term as a new version of its custom plan (next_term). A next term starts at effective_at.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("term")
+        public ToPlanIdStage term(@NotNull PlanVersionTerm term) {
+            this.term = Objects.requireNonNull(term, "term must not be null");
             return this;
         }
 
@@ -363,6 +423,26 @@ public final class PendingMigrationResponseData {
         }
 
         /**
+         * <p>For a next term (term next_term) whose version doesn't renew, when the term ends and the subscription is canceled. Null when it renews, and for a change to the current term.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage endsAt(OffsetDateTime endsAt) {
+            this.endsAt = Optional.ofNullable(endsAt);
+            return this;
+        }
+
+        /**
+         * <p>For a next term (term next_term) whose version doesn't renew, when the term ends and the subscription is canceled. Null when it renews, and for a change to the current term.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "ends_at", nulls = Nulls.SKIP)
+        public _FinalStage endsAt(Optional<OffsetDateTime> endsAt) {
+            this.endsAt = endsAt;
+            return this;
+        }
+
+        /**
          * <p>When the company moves to the new version: the migration's date for a scheduled migration, or the end of the company's current billing period. Null when no date can be named yet, for example when the company's only subscription is past due or set to cancel; the company then moves at the next opportunity.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -386,10 +466,12 @@ public final class PendingMigrationResponseData {
         public PendingMigrationResponseData build() {
             return new PendingMigrationResponseData(
                     effectiveAt,
+                    endsAt,
                     migrationId,
                     prorationBehavior,
                     scheduledFor,
                     strategy,
+                    term,
                     toPlanId,
                     toPlanName,
                     toPlanVersionId,
@@ -400,10 +482,12 @@ public final class PendingMigrationResponseData {
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("effective_at")
+                    || key.equalsIgnoreCase("ends_at")
                     || key.equalsIgnoreCase("migration_id")
                     || key.equalsIgnoreCase("proration_behavior")
                     || key.equalsIgnoreCase("scheduled_for")
                     || key.equalsIgnoreCase("strategy")
+                    || key.equalsIgnoreCase("term")
                     || key.equalsIgnoreCase("to_plan_id")
                     || key.equalsIgnoreCase("to_plan_name")
                     || key.equalsIgnoreCase("to_plan_version_id")

@@ -31,6 +31,8 @@ public final class CompanyBillingDetailsView {
 
     private final Optional<String> email;
 
+    private final Optional<String> legalName;
+
     private final Optional<String> phone;
 
     private final List<CompanyTaxIdView> taxIds;
@@ -42,6 +44,7 @@ public final class CompanyBillingDetailsView {
             CompanyBillingCheckoutSettings checkoutSettings,
             List<CheckoutFieldWithValue> customFields,
             Optional<String> email,
+            Optional<String> legalName,
             Optional<String> phone,
             List<CompanyTaxIdView> taxIds,
             Map<String, Object> additionalProperties) {
@@ -49,6 +52,7 @@ public final class CompanyBillingDetailsView {
         this.checkoutSettings = checkoutSettings;
         this.customFields = customFields;
         this.email = email;
+        this.legalName = legalName;
         this.phone = phone;
         this.taxIds = taxIds;
         this.additionalProperties = additionalProperties;
@@ -72,6 +76,11 @@ public final class CompanyBillingDetailsView {
     @JsonProperty("email")
     public Optional<String> getEmail() {
         return email;
+    }
+
+    @JsonProperty("legal_name")
+    public Optional<String> getLegalName() {
+        return legalName;
     }
 
     @JsonProperty("phone")
@@ -100,6 +109,7 @@ public final class CompanyBillingDetailsView {
                 && checkoutSettings.equals(other.checkoutSettings)
                 && customFields.equals(other.customFields)
                 && email.equals(other.email)
+                && legalName.equals(other.legalName)
                 && phone.equals(other.phone)
                 && taxIds.equals(other.taxIds);
     }
@@ -107,7 +117,13 @@ public final class CompanyBillingDetailsView {
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
-                this.address, this.checkoutSettings, this.customFields, this.email, this.phone, this.taxIds);
+                this.address,
+                this.checkoutSettings,
+                this.customFields,
+                this.email,
+                this.legalName,
+                this.phone,
+                this.taxIds);
     }
 
     @java.lang.Override
@@ -146,6 +162,10 @@ public final class CompanyBillingDetailsView {
 
         _FinalStage email(String email);
 
+        _FinalStage legalName(Optional<String> legalName);
+
+        _FinalStage legalName(String legalName);
+
         _FinalStage phone(Optional<String> phone);
 
         _FinalStage phone(String phone);
@@ -165,6 +185,8 @@ public final class CompanyBillingDetailsView {
 
         private Optional<String> phone = Optional.empty();
 
+        private Optional<String> legalName = Optional.empty();
+
         private Optional<String> email = Optional.empty();
 
         private List<CheckoutFieldWithValue> customFields = new ArrayList<>();
@@ -181,6 +203,7 @@ public final class CompanyBillingDetailsView {
             checkoutSettings(other.getCheckoutSettings());
             customFields(other.getCustomFields());
             email(other.getEmail());
+            legalName(other.getLegalName());
             phone(other.getPhone());
             taxIds(other.getTaxIds());
             return this;
@@ -227,6 +250,19 @@ public final class CompanyBillingDetailsView {
         @JsonSetter(value = "phone", nulls = Nulls.SKIP)
         public _FinalStage phone(Optional<String> phone) {
             this.phone = phone;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage legalName(String legalName) {
+            this.legalName = Optional.ofNullable(legalName);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "legal_name", nulls = Nulls.SKIP)
+        public _FinalStage legalName(Optional<String> legalName) {
+            this.legalName = legalName;
             return this;
         }
 
@@ -283,7 +319,7 @@ public final class CompanyBillingDetailsView {
         @java.lang.Override
         public CompanyBillingDetailsView build() {
             return new CompanyBillingDetailsView(
-                    address, checkoutSettings, customFields, email, phone, taxIds, additionalProperties);
+                    address, checkoutSettings, customFields, email, legalName, phone, taxIds, additionalProperties);
         }
 
         @JsonAnySetter
@@ -292,6 +328,7 @@ public final class CompanyBillingDetailsView {
                     || key.equalsIgnoreCase("checkout_settings")
                     || key.equalsIgnoreCase("custom_fields")
                     || key.equalsIgnoreCase("email")
+                    || key.equalsIgnoreCase("legal_name")
                     || key.equalsIgnoreCase("phone")
                     || key.equalsIgnoreCase("tax_ids")) {
                 return;

@@ -40,6 +40,8 @@ public final class PublishPreviewResponseData {
 
     private final long defaultDaysUntilDue;
 
+    private final Optional<OffsetDateTime> defaultEndDate;
+
     private final boolean defaultSendInvoice;
 
     private final Optional<OffsetDateTime> earliestEndDate;
@@ -91,6 +93,7 @@ public final class PublishPreviewResponseData {
             Optional<OffsetDateTime> currentPeriodStart,
             BillingCollectionMethod defaultCollectionMethod,
             long defaultDaysUntilDue,
+            Optional<OffsetDateTime> defaultEndDate,
             boolean defaultSendInvoice,
             Optional<OffsetDateTime> earliestEndDate,
             Optional<OffsetDateTime> effectiveAt,
@@ -120,6 +123,7 @@ public final class PublishPreviewResponseData {
         this.currentPeriodStart = currentPeriodStart;
         this.defaultCollectionMethod = defaultCollectionMethod;
         this.defaultDaysUntilDue = defaultDaysUntilDue;
+        this.defaultEndDate = defaultEndDate;
         this.defaultSendInvoice = defaultSendInvoice;
         this.earliestEndDate = earliestEndDate;
         this.effectiveAt = effectiveAt;
@@ -193,6 +197,14 @@ public final class PublishPreviewResponseData {
     @JsonProperty("default_days_until_due")
     public long getDefaultDaysUntilDue() {
         return defaultDaysUntilDue;
+    }
+
+    /**
+     * @return For a next term (term next_term) whose version doesn't renew, the end the term takes by default: as long as the current term, or a year, from the next term's start, moved back to a renewal. Null otherwise.
+     */
+    @JsonProperty("default_end_date")
+    public Optional<OffsetDateTime> getDefaultEndDate() {
+        return defaultEndDate;
     }
 
     /**
@@ -348,6 +360,7 @@ public final class PublishPreviewResponseData {
                 && currentPeriodStart.equals(other.currentPeriodStart)
                 && defaultCollectionMethod.equals(other.defaultCollectionMethod)
                 && defaultDaysUntilDue == other.defaultDaysUntilDue
+                && defaultEndDate.equals(other.defaultEndDate)
                 && defaultSendInvoice == other.defaultSendInvoice
                 && earliestEndDate.equals(other.earliestEndDate)
                 && effectiveAt.equals(other.effectiveAt)
@@ -381,6 +394,7 @@ public final class PublishPreviewResponseData {
                 this.currentPeriodStart,
                 this.defaultCollectionMethod,
                 this.defaultDaysUntilDue,
+                this.defaultEndDate,
                 this.defaultSendInvoice,
                 this.earliestEndDate,
                 this.effectiveAt,
@@ -514,6 +528,13 @@ public final class PublishPreviewResponseData {
         _FinalStage currentPeriodStart(OffsetDateTime currentPeriodStart);
 
         /**
+         * <p>For a next term (term next_term) whose version doesn't renew, the end the term takes by default: as long as the current term, or a year, from the next term's start, moved back to a renewal. Null otherwise.</p>
+         */
+        _FinalStage defaultEndDate(Optional<OffsetDateTime> defaultEndDate);
+
+        _FinalStage defaultEndDate(OffsetDateTime defaultEndDate);
+
+        /**
          * <p>For a version that doesn't renew, the soonest end_date the publish accepts: the first renewal after now, or after the amendment applies when that is later, on the interval the subscription has once it applies. The term's last day is the day before. Reported whether or not the request sends an end date. Null when the version renews.</p>
          */
         _FinalStage earliestEndDate(Optional<OffsetDateTime> earliestEndDate);
@@ -641,6 +662,8 @@ public final class PublishPreviewResponseData {
 
         private Optional<OffsetDateTime> earliestEndDate = Optional.empty();
 
+        private Optional<OffsetDateTime> defaultEndDate = Optional.empty();
+
         private Optional<OffsetDateTime> currentPeriodStart = Optional.empty();
 
         private Optional<OffsetDateTime> currentPeriodEnd = Optional.empty();
@@ -667,6 +690,7 @@ public final class PublishPreviewResponseData {
             currentPeriodStart(other.getCurrentPeriodStart());
             defaultCollectionMethod(other.getDefaultCollectionMethod());
             defaultDaysUntilDue(other.getDefaultDaysUntilDue());
+            defaultEndDate(other.getDefaultEndDate());
             defaultSendInvoice(other.getDefaultSendInvoice());
             earliestEndDate(other.getEarliestEndDate());
             effectiveAt(other.getEffectiveAt());
@@ -1007,6 +1031,26 @@ public final class PublishPreviewResponseData {
             return this;
         }
 
+        /**
+         * <p>For a next term (term next_term) whose version doesn't renew, the end the term takes by default: as long as the current term, or a year, from the next term's start, moved back to a renewal. Null otherwise.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage defaultEndDate(OffsetDateTime defaultEndDate) {
+            this.defaultEndDate = Optional.ofNullable(defaultEndDate);
+            return this;
+        }
+
+        /**
+         * <p>For a next term (term next_term) whose version doesn't renew, the end the term takes by default: as long as the current term, or a year, from the next term's start, moved back to a renewal. Null otherwise.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "default_end_date", nulls = Nulls.SKIP)
+        public _FinalStage defaultEndDate(Optional<OffsetDateTime> defaultEndDate) {
+            this.defaultEndDate = defaultEndDate;
+            return this;
+        }
+
         @java.lang.Override
         public _FinalStage currentPeriodStart(OffsetDateTime currentPeriodStart) {
             this.currentPeriodStart = Optional.ofNullable(currentPeriodStart);
@@ -1110,6 +1154,7 @@ public final class PublishPreviewResponseData {
                     currentPeriodStart,
                     defaultCollectionMethod,
                     defaultDaysUntilDue,
+                    defaultEndDate,
                     defaultSendInvoice,
                     earliestEndDate,
                     effectiveAt,
@@ -1143,6 +1188,7 @@ public final class PublishPreviewResponseData {
                     || key.equalsIgnoreCase("current_period_start")
                     || key.equalsIgnoreCase("default_collection_method")
                     || key.equalsIgnoreCase("default_days_until_due")
+                    || key.equalsIgnoreCase("default_end_date")
                     || key.equalsIgnoreCase("default_send_invoice")
                     || key.equalsIgnoreCase("earliest_end_date")
                     || key.equalsIgnoreCase("effective_at")

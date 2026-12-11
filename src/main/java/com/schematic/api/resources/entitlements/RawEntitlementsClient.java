@@ -23,6 +23,7 @@ import com.schematic.api.errors.UnauthorizedError;
 import com.schematic.api.resources.entitlements.requests.CountCompanyOverridesRequest;
 import com.schematic.api.resources.entitlements.requests.CountCompanyUserUsageRequest;
 import com.schematic.api.resources.entitlements.requests.CountFeatureCompaniesRequest;
+import com.schematic.api.resources.entitlements.requests.CountFeatureUsageByChildrenRequest;
 import com.schematic.api.resources.entitlements.requests.CountFeatureUsageRequest;
 import com.schematic.api.resources.entitlements.requests.CountFeatureUsersRequest;
 import com.schematic.api.resources.entitlements.requests.CountPlanEntitlementsRequest;
@@ -38,6 +39,7 @@ import com.schematic.api.resources.entitlements.requests.GetUserUsageDetailReque
 import com.schematic.api.resources.entitlements.requests.ListCompanyOverridesRequest;
 import com.schematic.api.resources.entitlements.requests.ListCompanyUserUsageRequest;
 import com.schematic.api.resources.entitlements.requests.ListFeatureCompaniesRequest;
+import com.schematic.api.resources.entitlements.requests.ListFeatureUsageByChildrenRequest;
 import com.schematic.api.resources.entitlements.requests.ListFeatureUsageHistoryRequest;
 import com.schematic.api.resources.entitlements.requests.ListFeatureUsageRequest;
 import com.schematic.api.resources.entitlements.requests.ListFeatureUsersRequest;
@@ -47,6 +49,7 @@ import com.schematic.api.resources.entitlements.requests.UpdatePlanEntitlementRe
 import com.schematic.api.resources.entitlements.types.CountCompanyOverridesResponse;
 import com.schematic.api.resources.entitlements.types.CountCompanyUserUsageResponse;
 import com.schematic.api.resources.entitlements.types.CountFeatureCompaniesResponse;
+import com.schematic.api.resources.entitlements.types.CountFeatureUsageByChildrenResponse;
 import com.schematic.api.resources.entitlements.types.CountFeatureUsageResponse;
 import com.schematic.api.resources.entitlements.types.CountFeatureUsersResponse;
 import com.schematic.api.resources.entitlements.types.CountPlanEntitlementsResponse;
@@ -65,6 +68,7 @@ import com.schematic.api.resources.entitlements.types.GetUserUsageDetailResponse
 import com.schematic.api.resources.entitlements.types.ListCompanyOverridesResponse;
 import com.schematic.api.resources.entitlements.types.ListCompanyUserUsageResponse;
 import com.schematic.api.resources.entitlements.types.ListFeatureCompaniesResponse;
+import com.schematic.api.resources.entitlements.types.ListFeatureUsageByChildrenResponse;
 import com.schematic.api.resources.entitlements.types.ListFeatureUsageHistoryResponse;
 import com.schematic.api.resources.entitlements.types.ListFeatureUsageResponse;
 import com.schematic.api.resources.entitlements.types.ListFeatureUsersResponse;
@@ -891,6 +895,186 @@ public class RawEntitlementsClient {
             if (response.isSuccessful()) {
                 return new BaseSchematicHttpResponse<>(
                         ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ListFeatureUsageResponse.class),
+                        response);
+            }
+            try {
+                switch (response.code()) {
+                    case 400:
+                        throw new BadRequestError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ApiError.class), response);
+                    case 401:
+                        throw new UnauthorizedError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ApiError.class), response);
+                    case 403:
+                        throw new ForbiddenError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ApiError.class), response);
+                    case 404:
+                        throw new NotFoundError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ApiError.class), response);
+                    case 500:
+                        throw new InternalServerError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ApiError.class), response);
+                }
+            } catch (JsonProcessingException ignored) {
+                // unable to map error response, throwing generic error
+            }
+            Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+            throw new BaseSchematicApiException(
+                    "Error with status code " + response.code(), response.code(), errorBody, response);
+        } catch (JsonProcessingException e) {
+            throw new BaseSchematicException("Failed to deserialize response: " + e.getMessage(), e);
+        } catch (IOException e) {
+            throw new BaseSchematicException("Network error executing HTTP request", e);
+        }
+    }
+
+    public BaseSchematicHttpResponse<ListFeatureUsageByChildrenResponse> listFeatureUsageByChildren(
+            ListFeatureUsageByChildrenRequest request) {
+        return listFeatureUsageByChildren(request, null);
+    }
+
+    public BaseSchematicHttpResponse<ListFeatureUsageByChildrenResponse> listFeatureUsageByChildren(
+            ListFeatureUsageByChildrenRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("feature-usage-by-children");
+        QueryStringMapper.addQueryParameter(httpUrl, "parent_id", request.getParentId(), false);
+        if (request.getQ().isPresent()) {
+            QueryStringMapper.addQueryParameter(httpUrl, "q", request.getQ().get(), false);
+        }
+        if (request.getLimit().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "limit", request.getLimit().get(), false);
+        }
+        if (request.getOffset().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "offset", request.getOffset().get(), false);
+        }
+        if (request.getFeatureIds().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "feature_ids", request.getFeatureIds().get(), true);
+        }
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method("GET", null)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        try (Response response = client.newCall(okhttpRequest).execute()) {
+            ResponseBody responseBody = response.body();
+            String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+            if (response.isSuccessful()) {
+                return new BaseSchematicHttpResponse<>(
+                        ObjectMappers.JSON_MAPPER.readValue(
+                                responseBodyString, ListFeatureUsageByChildrenResponse.class),
+                        response);
+            }
+            try {
+                switch (response.code()) {
+                    case 400:
+                        throw new BadRequestError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ApiError.class), response);
+                    case 401:
+                        throw new UnauthorizedError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ApiError.class), response);
+                    case 403:
+                        throw new ForbiddenError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ApiError.class), response);
+                    case 404:
+                        throw new NotFoundError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ApiError.class), response);
+                    case 500:
+                        throw new InternalServerError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ApiError.class), response);
+                }
+            } catch (JsonProcessingException ignored) {
+                // unable to map error response, throwing generic error
+            }
+            Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+            throw new BaseSchematicApiException(
+                    "Error with status code " + response.code(), response.code(), errorBody, response);
+        } catch (JsonProcessingException e) {
+            throw new BaseSchematicException("Failed to deserialize response: " + e.getMessage(), e);
+        } catch (IOException e) {
+            throw new BaseSchematicException("Network error executing HTTP request", e);
+        }
+    }
+
+    public BaseSchematicHttpResponse<CountFeatureUsageByChildrenResponse> countFeatureUsageByChildren(
+            CountFeatureUsageByChildrenRequest request) {
+        return countFeatureUsageByChildren(request, null);
+    }
+
+    public BaseSchematicHttpResponse<CountFeatureUsageByChildrenResponse> countFeatureUsageByChildren(
+            CountFeatureUsageByChildrenRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("feature-usage-by-children/count");
+        QueryStringMapper.addQueryParameter(httpUrl, "parent_id", request.getParentId(), false);
+        if (request.getQ().isPresent()) {
+            QueryStringMapper.addQueryParameter(httpUrl, "q", request.getQ().get(), false);
+        }
+        if (request.getLimit().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "limit", request.getLimit().get(), false);
+        }
+        if (request.getOffset().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "offset", request.getOffset().get(), false);
+        }
+        if (request.getFeatureIds().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "feature_ids", request.getFeatureIds().get(), true);
+        }
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method("GET", null)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        try (Response response = client.newCall(okhttpRequest).execute()) {
+            ResponseBody responseBody = response.body();
+            String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+            if (response.isSuccessful()) {
+                return new BaseSchematicHttpResponse<>(
+                        ObjectMappers.JSON_MAPPER.readValue(
+                                responseBodyString, CountFeatureUsageByChildrenResponse.class),
                         response);
             }
             try {

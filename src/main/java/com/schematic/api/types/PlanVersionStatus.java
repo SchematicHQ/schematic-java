@@ -9,6 +9,8 @@ import com.fasterxml.jackson.annotation.JsonValue;
 public final class PlanVersionStatus {
     public static final PlanVersionStatus PUBLISHED = new PlanVersionStatus(Value.PUBLISHED, "published");
 
+    public static final PlanVersionStatus SCHEDULED = new PlanVersionStatus(Value.SCHEDULED, "scheduled");
+
     public static final PlanVersionStatus DRAFT = new PlanVersionStatus(Value.DRAFT, "draft");
 
     public static final PlanVersionStatus ARCHIVED = new PlanVersionStatus(Value.ARCHIVED, "archived");
@@ -47,6 +49,8 @@ public final class PlanVersionStatus {
         switch (value) {
             case PUBLISHED:
                 return visitor.visitPublished();
+            case SCHEDULED:
+                return visitor.visitScheduled();
             case DRAFT:
                 return visitor.visitDraft();
             case ARCHIVED:
@@ -62,6 +66,8 @@ public final class PlanVersionStatus {
         switch (value) {
             case "published":
                 return PUBLISHED;
+            case "scheduled":
+                return SCHEDULED;
             case "draft":
                 return DRAFT;
             case "archived":
@@ -78,6 +84,8 @@ public final class PlanVersionStatus {
 
         ARCHIVED,
 
+        SCHEDULED,
+
         UNKNOWN
     }
 
@@ -87,6 +95,8 @@ public final class PlanVersionStatus {
         T visitDraft();
 
         T visitArchived();
+
+        T visitScheduled();
 
         T visitUnknown(String unknownType);
     }

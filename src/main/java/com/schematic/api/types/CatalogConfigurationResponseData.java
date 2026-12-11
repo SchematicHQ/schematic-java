@@ -24,6 +24,8 @@ import java.util.Optional;
 public final class CatalogConfigurationResponseData {
     private final List<PlanGroupPlanDetailResponseData> addOns;
 
+    private final Optional<BillingProviderType> billingProvider;
+
     private final List<CatalogConfigCustomCreditAmountResponseData> customCreditAmounts;
 
     private final Optional<String> customPlanCtaText;
@@ -52,6 +54,7 @@ public final class CatalogConfigurationResponseData {
 
     private CatalogConfigurationResponseData(
             List<PlanGroupPlanDetailResponseData> addOns,
+            Optional<BillingProviderType> billingProvider,
             List<CatalogConfigCustomCreditAmountResponseData> customCreditAmounts,
             Optional<String> customPlanCtaText,
             Optional<String> customPlanCtaUrl,
@@ -66,6 +69,7 @@ public final class CatalogConfigurationResponseData {
             Optional<String> pricingUrl,
             Map<String, Object> additionalProperties) {
         this.addOns = addOns;
+        this.billingProvider = billingProvider;
         this.customCreditAmounts = customCreditAmounts;
         this.customPlanCtaText = customPlanCtaText;
         this.customPlanCtaUrl = customPlanCtaUrl;
@@ -84,6 +88,14 @@ public final class CatalogConfigurationResponseData {
     @JsonProperty("add_ons")
     public List<PlanGroupPlanDetailResponseData> getAddOns() {
         return addOns;
+    }
+
+    /**
+     * @return Who bills this catalog's plans in this environment. Null when the catalog offers plans from every provider.
+     */
+    @JsonProperty("billing_provider")
+    public Optional<BillingProviderType> getBillingProvider() {
+        return billingProvider;
     }
 
     @JsonProperty("custom_credit_amounts")
@@ -159,6 +171,7 @@ public final class CatalogConfigurationResponseData {
 
     private boolean equalTo(CatalogConfigurationResponseData other) {
         return addOns.equals(other.addOns)
+                && billingProvider.equals(other.billingProvider)
                 && customCreditAmounts.equals(other.customCreditAmounts)
                 && customPlanCtaText.equals(other.customPlanCtaText)
                 && customPlanCtaUrl.equals(other.customPlanCtaUrl)
@@ -177,6 +190,7 @@ public final class CatalogConfigurationResponseData {
     public int hashCode() {
         return Objects.hash(
                 this.addOns,
+                this.billingProvider,
                 this.customCreditAmounts,
                 this.customPlanCtaText,
                 this.customPlanCtaUrl,
@@ -218,6 +232,13 @@ public final class CatalogConfigurationResponseData {
         _FinalStage addAddOns(PlanGroupPlanDetailResponseData addOns);
 
         _FinalStage addAllAddOns(List<PlanGroupPlanDetailResponseData> addOns);
+
+        /**
+         * <p>Who bills this catalog's plans in this environment. Null when the catalog offers plans from every provider.</p>
+         */
+        _FinalStage billingProvider(Optional<BillingProviderType> billingProvider);
+
+        _FinalStage billingProvider(BillingProviderType billingProvider);
 
         _FinalStage customCreditAmounts(List<CatalogConfigCustomCreditAmountResponseData> customCreditAmounts);
 
@@ -300,6 +321,8 @@ public final class CatalogConfigurationResponseData {
 
         private List<CatalogConfigCustomCreditAmountResponseData> customCreditAmounts = new ArrayList<>();
 
+        private Optional<BillingProviderType> billingProvider = Optional.empty();
+
         private List<PlanGroupPlanDetailResponseData> addOns = new ArrayList<>();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -309,6 +332,7 @@ public final class CatalogConfigurationResponseData {
         @java.lang.Override
         public Builder from(CatalogConfigurationResponseData other) {
             addOns(other.getAddOns());
+            billingProvider(other.getBillingProvider());
             customCreditAmounts(other.getCustomCreditAmounts());
             customPlanCtaText(other.getCustomPlanCtaText());
             customPlanCtaUrl(other.getCustomPlanCtaUrl());
@@ -530,6 +554,26 @@ public final class CatalogConfigurationResponseData {
             return this;
         }
 
+        /**
+         * <p>Who bills this catalog's plans in this environment. Null when the catalog offers plans from every provider.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage billingProvider(BillingProviderType billingProvider) {
+            this.billingProvider = Optional.ofNullable(billingProvider);
+            return this;
+        }
+
+        /**
+         * <p>Who bills this catalog's plans in this environment. Null when the catalog offers plans from every provider.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "billing_provider", nulls = Nulls.SKIP)
+        public _FinalStage billingProvider(Optional<BillingProviderType> billingProvider) {
+            this.billingProvider = billingProvider;
+            return this;
+        }
+
         @java.lang.Override
         public _FinalStage addAllAddOns(List<PlanGroupPlanDetailResponseData> addOns) {
             if (addOns != null) {
@@ -558,6 +602,7 @@ public final class CatalogConfigurationResponseData {
         public CatalogConfigurationResponseData build() {
             return new CatalogConfigurationResponseData(
                     addOns,
+                    billingProvider,
                     customCreditAmounts,
                     customPlanCtaText,
                     customPlanCtaUrl,
@@ -576,6 +621,7 @@ public final class CatalogConfigurationResponseData {
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("add_ons")
+                    || key.equalsIgnoreCase("billing_provider")
                     || key.equalsIgnoreCase("custom_credit_amounts")
                     || key.equalsIgnoreCase("custom_plan_cta_text")
                     || key.equalsIgnoreCase("custom_plan_cta_url")

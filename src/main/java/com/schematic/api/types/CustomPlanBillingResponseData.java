@@ -26,6 +26,8 @@ import org.jetbrains.annotations.NotNull;
 public final class CustomPlanBillingResponseData {
     private final CustomPlanActivationStrategy activationStrategy;
 
+    private final boolean awaitingStart;
+
     private final Optional<OffsetDateTime> billingCycleAnchor;
 
     private final Optional<String> billingEntityId;
@@ -34,7 +36,11 @@ public final class CustomPlanBillingResponseData {
 
     private final Optional<String> checkoutId;
 
+    private final BillingCollectionMethod collectionMethod;
+
     private final String companyId;
+
+    private final Optional<String> couponExternalId;
 
     private final OffsetDateTime createdAt;
 
@@ -72,11 +78,14 @@ public final class CustomPlanBillingResponseData {
 
     private CustomPlanBillingResponseData(
             CustomPlanActivationStrategy activationStrategy,
+            boolean awaitingStart,
             Optional<OffsetDateTime> billingCycleAnchor,
             Optional<String> billingEntityId,
             Optional<OffsetDateTime> billingStartDate,
             Optional<String> checkoutId,
+            BillingCollectionMethod collectionMethod,
             String companyId,
+            Optional<String> couponExternalId,
             OffsetDateTime createdAt,
             long daysUntilDue,
             Optional<OffsetDateTime> endDate,
@@ -95,11 +104,14 @@ public final class CustomPlanBillingResponseData {
             OffsetDateTime updatedAt,
             Map<String, Object> additionalProperties) {
         this.activationStrategy = activationStrategy;
+        this.awaitingStart = awaitingStart;
         this.billingCycleAnchor = billingCycleAnchor;
         this.billingEntityId = billingEntityId;
         this.billingStartDate = billingStartDate;
         this.checkoutId = checkoutId;
+        this.collectionMethod = collectionMethod;
         this.companyId = companyId;
+        this.couponExternalId = couponExternalId;
         this.createdAt = createdAt;
         this.daysUntilDue = daysUntilDue;
         this.endDate = endDate;
@@ -125,6 +137,14 @@ public final class CustomPlanBillingResponseData {
     }
 
     /**
+     * @return True while a first publish waits for its billing_start_date. No subscription exists yet, the company stays on its current plan, and the subscription starts on that date. Cancel it with the cancel endpoint.
+     */
+    @JsonProperty("awaiting_start")
+    public boolean getAwaitingStart() {
+        return awaitingStart;
+    }
+
+    /**
      * @return The billing period renewal date pinned when the subscription started, when one was set. When no invoice exists yet, the first invoice is raised on this date.
      */
     @JsonProperty("billing_cycle_anchor")
@@ -141,7 +161,7 @@ public final class CustomPlanBillingResponseData {
     }
 
     /**
-     * @return The date the contract term starts, when the operator pinned one. A past date was backdated onto the subscription so the first period runs from the contract date rather than from finalization.
+     * @return The date the contract term starts, when the operator pinned one. A past date was backdated onto the subscription so the first period runs from the contract date rather than from finalization. While awaiting_start is true, the date the subscription will start.
      */
     @JsonProperty("billing_start_date")
     public Optional<OffsetDateTime> getBillingStartDate() {
@@ -156,9 +176,25 @@ public final class CustomPlanBillingResponseData {
         return checkoutId;
     }
 
+    /**
+     * @return How the invoices this record covers are collected: sent to the customer, or charged to the payment method on file.
+     */
+    @JsonProperty("collection_method")
+    public BillingCollectionMethod getCollectionMethod() {
+        return collectionMethod;
+    }
+
     @JsonProperty("company_id")
     public String getCompanyId() {
         return companyId;
+    }
+
+    /**
+     * @return The Stripe coupon this record applies, when it has one.
+     */
+    @JsonProperty("coupon_external_id")
+    public Optional<String> getCouponExternalId() {
+        return couponExternalId;
     }
 
     @JsonProperty("created_at")
@@ -269,11 +305,14 @@ public final class CustomPlanBillingResponseData {
 
     private boolean equalTo(CustomPlanBillingResponseData other) {
         return activationStrategy.equals(other.activationStrategy)
+                && awaitingStart == other.awaitingStart
                 && billingCycleAnchor.equals(other.billingCycleAnchor)
                 && billingEntityId.equals(other.billingEntityId)
                 && billingStartDate.equals(other.billingStartDate)
                 && checkoutId.equals(other.checkoutId)
+                && collectionMethod.equals(other.collectionMethod)
                 && companyId.equals(other.companyId)
+                && couponExternalId.equals(other.couponExternalId)
                 && createdAt.equals(other.createdAt)
                 && daysUntilDue == other.daysUntilDue
                 && endDate.equals(other.endDate)
@@ -296,11 +335,14 @@ public final class CustomPlanBillingResponseData {
     public int hashCode() {
         return Objects.hash(
                 this.activationStrategy,
+                this.awaitingStart,
                 this.billingCycleAnchor,
                 this.billingEntityId,
                 this.billingStartDate,
                 this.checkoutId,
+                this.collectionMethod,
                 this.companyId,
+                this.couponExternalId,
                 this.createdAt,
                 this.daysUntilDue,
                 this.endDate,
@@ -329,9 +371,23 @@ public final class CustomPlanBillingResponseData {
     }
 
     public interface ActivationStrategyStage {
-        CompanyIdStage activationStrategy(@NotNull CustomPlanActivationStrategy activationStrategy);
+        AwaitingStartStage activationStrategy(@NotNull CustomPlanActivationStrategy activationStrategy);
 
         Builder from(CustomPlanBillingResponseData other);
+    }
+
+    public interface AwaitingStartStage {
+        /**
+         * <p>True while a first publish waits for its billing_start_date. No subscription exists yet, the company stays on its current plan, and the subscription starts on that date. Cancel it with the cancel endpoint.</p>
+         */
+        CollectionMethodStage awaitingStart(boolean awaitingStart);
+    }
+
+    public interface CollectionMethodStage {
+        /**
+         * <p>How the invoices this record covers are collected: sent to the customer, or charged to the payment method on file.</p>
+         */
+        CompanyIdStage collectionMethod(@NotNull BillingCollectionMethod collectionMethod);
     }
 
     public interface CompanyIdStage {
@@ -395,7 +451,7 @@ public final class CustomPlanBillingResponseData {
         _FinalStage billingEntityId(String billingEntityId);
 
         /**
-         * <p>The date the contract term starts, when the operator pinned one. A past date was backdated onto the subscription so the first period runs from the contract date rather than from finalization.</p>
+         * <p>The date the contract term starts, when the operator pinned one. A past date was backdated onto the subscription so the first period runs from the contract date rather than from finalization. While awaiting_start is true, the date the subscription will start.</p>
          */
         _FinalStage billingStartDate(Optional<OffsetDateTime> billingStartDate);
 
@@ -407,6 +463,13 @@ public final class CustomPlanBillingResponseData {
         _FinalStage checkoutId(Optional<String> checkoutId);
 
         _FinalStage checkoutId(String checkoutId);
+
+        /**
+         * <p>The Stripe coupon this record applies, when it has one.</p>
+         */
+        _FinalStage couponExternalId(Optional<String> couponExternalId);
+
+        _FinalStage couponExternalId(String couponExternalId);
 
         /**
          * <p>When a custom plan that doesn't renew ends: the renewal the subscription stops on and the company moves to the fallback plan. Null for a plan that renews.</p>
@@ -458,6 +521,8 @@ public final class CustomPlanBillingResponseData {
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder
             implements ActivationStrategyStage,
+                    AwaitingStartStage,
+                    CollectionMethodStage,
                     CompanyIdStage,
                     CreatedAtStage,
                     DaysUntilDueStage,
@@ -469,6 +534,10 @@ public final class CustomPlanBillingResponseData {
                     UpdatedAtStage,
                     _FinalStage {
         private CustomPlanActivationStrategy activationStrategy;
+
+        private boolean awaitingStart;
+
+        private BillingCollectionMethod collectionMethod;
 
         private String companyId;
 
@@ -504,6 +573,8 @@ public final class CustomPlanBillingResponseData {
 
         private Optional<OffsetDateTime> endDate = Optional.empty();
 
+        private Optional<String> couponExternalId = Optional.empty();
+
         private Optional<String> checkoutId = Optional.empty();
 
         private Optional<OffsetDateTime> billingStartDate = Optional.empty();
@@ -519,11 +590,14 @@ public final class CustomPlanBillingResponseData {
         @java.lang.Override
         public Builder from(CustomPlanBillingResponseData other) {
             activationStrategy(other.getActivationStrategy());
+            awaitingStart(other.getAwaitingStart());
             billingCycleAnchor(other.getBillingCycleAnchor());
             billingEntityId(other.getBillingEntityId());
             billingStartDate(other.getBillingStartDate());
             checkoutId(other.getCheckoutId());
+            collectionMethod(other.getCollectionMethod());
             companyId(other.getCompanyId());
+            couponExternalId(other.getCouponExternalId());
             createdAt(other.getCreatedAt());
             daysUntilDue(other.getDaysUntilDue());
             endDate(other.getEndDate());
@@ -545,8 +619,30 @@ public final class CustomPlanBillingResponseData {
 
         @java.lang.Override
         @JsonSetter("activation_strategy")
-        public CompanyIdStage activationStrategy(@NotNull CustomPlanActivationStrategy activationStrategy) {
+        public AwaitingStartStage activationStrategy(@NotNull CustomPlanActivationStrategy activationStrategy) {
             this.activationStrategy = Objects.requireNonNull(activationStrategy, "activationStrategy must not be null");
+            return this;
+        }
+
+        /**
+         * <p>True while a first publish waits for its billing_start_date. No subscription exists yet, the company stays on its current plan, and the subscription starts on that date. Cancel it with the cancel endpoint.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("awaiting_start")
+        public CollectionMethodStage awaitingStart(boolean awaitingStart) {
+            this.awaitingStart = awaitingStart;
+            return this;
+        }
+
+        /**
+         * <p>How the invoices this record covers are collected: sent to the customer, or charged to the payment method on file.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("collection_method")
+        public CompanyIdStage collectionMethod(@NotNull BillingCollectionMethod collectionMethod) {
+            this.collectionMethod = Objects.requireNonNull(collectionMethod, "collectionMethod must not be null");
             return this;
         }
 
@@ -765,6 +861,26 @@ public final class CustomPlanBillingResponseData {
         }
 
         /**
+         * <p>The Stripe coupon this record applies, when it has one.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage couponExternalId(String couponExternalId) {
+            this.couponExternalId = Optional.ofNullable(couponExternalId);
+            return this;
+        }
+
+        /**
+         * <p>The Stripe coupon this record applies, when it has one.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "coupon_external_id", nulls = Nulls.SKIP)
+        public _FinalStage couponExternalId(Optional<String> couponExternalId) {
+            this.couponExternalId = couponExternalId;
+            return this;
+        }
+
+        /**
          * <p>The checkout this billing record was created from, when it was created from one.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -785,7 +901,7 @@ public final class CustomPlanBillingResponseData {
         }
 
         /**
-         * <p>The date the contract term starts, when the operator pinned one. A past date was backdated onto the subscription so the first period runs from the contract date rather than from finalization.</p>
+         * <p>The date the contract term starts, when the operator pinned one. A past date was backdated onto the subscription so the first period runs from the contract date rather than from finalization. While awaiting_start is true, the date the subscription will start.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -795,7 +911,7 @@ public final class CustomPlanBillingResponseData {
         }
 
         /**
-         * <p>The date the contract term starts, when the operator pinned one. A past date was backdated onto the subscription so the first period runs from the contract date rather than from finalization.</p>
+         * <p>The date the contract term starts, when the operator pinned one. A past date was backdated onto the subscription so the first period runs from the contract date rather than from finalization. While awaiting_start is true, the date the subscription will start.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "billing_start_date", nulls = Nulls.SKIP)
@@ -848,11 +964,14 @@ public final class CustomPlanBillingResponseData {
         public CustomPlanBillingResponseData build() {
             return new CustomPlanBillingResponseData(
                     activationStrategy,
+                    awaitingStart,
                     billingCycleAnchor,
                     billingEntityId,
                     billingStartDate,
                     checkoutId,
+                    collectionMethod,
                     companyId,
+                    couponExternalId,
                     createdAt,
                     daysUntilDue,
                     endDate,
@@ -875,11 +994,14 @@ public final class CustomPlanBillingResponseData {
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("activation_strategy")
+                    || key.equalsIgnoreCase("awaiting_start")
                     || key.equalsIgnoreCase("billing_cycle_anchor")
                     || key.equalsIgnoreCase("billing_entity_id")
                     || key.equalsIgnoreCase("billing_start_date")
                     || key.equalsIgnoreCase("checkout_id")
+                    || key.equalsIgnoreCase("collection_method")
                     || key.equalsIgnoreCase("company_id")
+                    || key.equalsIgnoreCase("coupon_external_id")
                     || key.equalsIgnoreCase("created_at")
                     || key.equalsIgnoreCase("days_until_due")
                     || key.equalsIgnoreCase("end_date")

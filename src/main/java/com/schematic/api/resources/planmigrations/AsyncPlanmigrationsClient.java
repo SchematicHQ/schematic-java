@@ -23,8 +23,10 @@ import com.schematic.api.resources.planmigrations.types.GetMigrationResponse;
 import com.schematic.api.resources.planmigrations.types.ListCompanyMigrationsResponse;
 import com.schematic.api.resources.planmigrations.types.ListMigrationsResponse;
 import com.schematic.api.resources.planmigrations.types.PreviewMigrationResponse;
+import com.schematic.api.resources.planmigrations.types.ReopenNextTermResponse;
 import com.schematic.api.resources.planmigrations.types.RetryCompanyMigrationResponse;
 import com.schematic.api.resources.planmigrations.types.RetryMigrationResponse;
+import com.schematic.api.resources.planmigrations.types.RetryNextTermResponse;
 import java.util.concurrent.CompletableFuture;
 
 public class AsyncPlanmigrationsClient {
@@ -297,6 +299,31 @@ public class AsyncPlanmigrationsClient {
         return future;
     }
 
+    public CompletableFuture<ReopenNextTermResponse> reopenNextTerm(String planVersionMigrationId) {
+        CompletableFuture<BaseSchematicHttpResponse<ReopenNextTermResponse>> rawFuture =
+                this.rawClient.reopenNextTerm(planVersionMigrationId);
+        CompletableFuture<ReopenNextTermResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<ReopenNextTermResponse> reopenNextTerm(
+            String planVersionMigrationId, RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<ReopenNextTermResponse>> rawFuture =
+                this.rawClient.reopenNextTerm(planVersionMigrationId, requestOptions);
+        CompletableFuture<ReopenNextTermResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
     public CompletableFuture<RetryMigrationResponse> retryMigration(
             String planVersionMigrationId, RetryMigrationRequestBody request) {
         CompletableFuture<BaseSchematicHttpResponse<RetryMigrationResponse>> rawFuture =
@@ -315,6 +342,31 @@ public class AsyncPlanmigrationsClient {
         CompletableFuture<BaseSchematicHttpResponse<RetryMigrationResponse>> rawFuture =
                 this.rawClient.retryMigration(planVersionMigrationId, request, requestOptions);
         CompletableFuture<RetryMigrationResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<RetryNextTermResponse> retryNextTerm(String planVersionMigrationId) {
+        CompletableFuture<BaseSchematicHttpResponse<RetryNextTermResponse>> rawFuture =
+                this.rawClient.retryNextTerm(planVersionMigrationId);
+        CompletableFuture<RetryNextTermResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<RetryNextTermResponse> retryNextTerm(
+            String planVersionMigrationId, RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<RetryNextTermResponse>> rawFuture =
+                this.rawClient.retryNextTerm(planVersionMigrationId, requestOptions);
+        CompletableFuture<RetryNextTermResponse> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);

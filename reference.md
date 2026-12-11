@@ -4080,6 +4080,14 @@ client.billing().updateBillingSettings(
 <dl>
 <dd>
 
+**businessDetails:** `Optional<BusinessDetailsRequestBody>` — Who the invoices Schematic issues come from, printed on each one. They replace the details held, and a field left blank clears it. Left out, they stay as they are. An issued invoice keeps the details it was issued with.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **defaultCollector:** `Optional<Collector>` 
     
 </dd>
@@ -4097,6 +4105,14 @@ client.billing().updateBillingSettings(
 <dd>
 
 **invoiceReplyToEmail:** `Optional<String>` — Where a payer's reply to an invoice email goes. Schematic sends no invoice email until it is set. Send null to clear it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**paymentInstructions:** `Optional<String>` — Free text printed under the total of each invoice Schematic issues, such as bank details. Send null to clear it.
     
 </dd>
 </dl>
@@ -6749,7 +6765,15 @@ client.credits().saveCompanyCreditOverdraft(
 <dl>
 <dd>
 
-**overdraftLimit:** `Optional<Double>` — The most the company's balance may go below zero, in credits. Caps the plan's default and any limit the company sets itself; it never raises them.
+**overdraftLimit:** `Optional<Double>` — The most the company's balance may go below zero, in credits. Caps the plan's default and any limit the company sets itself; it never raises them. Omit to leave the admin limit as it is.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**postpaidEnabled:** `Optional<Boolean>` — Whether the company is billed in arrears for this credit. False stops usage at a zero balance; charges already accrued still invoice. Turning it off needs the plan's credit grant to allow it; turning it back on is always allowed. Omit to leave it as it is.
     
 </dd>
 </dl>
@@ -9279,6 +9303,14 @@ client.catalogs().updateConfiguration(
 <dl>
 <dd>
 
+**billingProvider:** `Optional<BillingProviderType>` — Who bills this catalog's plans in the request environment: stripe or schematic. The catalog then offers only the plans, add-ons and credit bundles that provider bills, and plans that bill nothing. Send null to offer them all.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **customCreditAmounts:** `Optional<List<CatalogCustomCreditAmount>>` — Credit types buyers may purchase in any amount, one entry per credit type, replacing the request environment's rules. An empty list turns the rule off.
     
 </dd>
@@ -10121,6 +10153,14 @@ client.checkout().updateCompanyBillingDetails(
 <dd>
 
 **email:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**legalName:** `Optional<String>` — The legal entity a Schematic invoice is addressed to, in place of the company name. A blank one clears it. Stripe does not receive it.
     
 </dd>
 </dl>
@@ -14842,6 +14882,172 @@ client.entitlements().listFeatureUsage(
 </dl>
 </details>
 
+<details><summary><code>client.entitlements.listFeatureUsageByChildren() -> ListFeatureUsageByChildrenResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.entitlements().listFeatureUsageByChildren(
+    ListFeatureUsageByChildrenRequest
+        .builder()
+        .parentId("parent_id")
+        .featureIds(
+            Arrays.asList("feature_ids")
+        )
+        .q("q")
+        .limit(1000000L)
+        .offset(1000000L)
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**featureIds:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**parentId:** `String` — The parent company whose children to list usage for (starts with comp_)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**q:** `Optional<String>` — Search for features by name
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Optional<Long>` — Page limit (default 100)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**offset:** `Optional<Long>` — Page offset (default 0)
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.entitlements.countFeatureUsageByChildren() -> CountFeatureUsageByChildrenResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.entitlements().countFeatureUsageByChildren(
+    CountFeatureUsageByChildrenRequest
+        .builder()
+        .parentId("parent_id")
+        .featureIds(
+            Arrays.asList("feature_ids")
+        )
+        .q("q")
+        .limit(1000000L)
+        .offset(1000000L)
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**featureIds:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**parentId:** `String` — The parent company whose children to list usage for (starts with comp_)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**q:** `Optional<String>` — Search for features by name
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Optional<Long>` — Page limit (default 100)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**offset:** `Optional<Long>` — Page offset (default 0)
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.entitlements.listFeatureUsageHistory() -> ListFeatureUsageHistoryResponse</code></summary>
 <dl>
 <dd>
@@ -17396,6 +17602,59 @@ client.plans().listCustomPlanBillings(
 </dl>
 </details>
 
+<details><summary><code>client.plans.cancelScheduledCustomPlanBilling(customPlanBillingId, request) -> CancelScheduledCustomPlanBillingResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.plans().cancelScheduledCustomPlanBilling(
+    "custom_plan_billing_id",
+    new HashMap<String, JsonNode>() {{
+        put("key", ObjectMappers.JSON_MAPPER.valueToTree("value"));
+    }}
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**customPlanBillingId:** `String` — custom_plan_billing_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Map<String, Object>` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.plans.markCustomPlanBillingPaid(customPlanBillingId, request) -> MarkCustomPlanBillingPaidResponse</code></summary>
 <dl>
 <dd>
@@ -17589,6 +17848,14 @@ client.plans().createCustomPlan(
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**billingProvider:** `Optional<BillingProviderType>` — Who bills the plan: stripe or schematic. Schematic needs Schematic Billing on, and Stripe needs a Stripe connection that bills. Omit it to bill through the environment's default provider.
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -19658,6 +19925,14 @@ client.planbundle().updatePlanBundle(
 <dd>
 
 **renewalPolicy:** `Optional<RenewalPolicy>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**term:** `Optional<PlanVersionTerm>` — Which term of a custom plan the edit changes when no plan_version_id names it: current_term, the default, or next_term, which drafts from the staged next term. Refused when the plan's open draft is for the other term.
     
 </dd>
 </dl>
@@ -24365,6 +24640,14 @@ client.plangroups().createPlanGroup(
     
 </dd>
 </dl>
+
+<dl>
+<dd>
+
+**upgradeActivation:** `Optional<UpgradeActivation>` 
+    
+</dd>
+</dl>
 </dd>
 </dl>
 
@@ -24771,6 +25054,14 @@ client.plangroups().updatePlanGroup(
 <dd>
 
 **trialPaymentMethodRequired:** `Optional<Boolean>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**upgradeActivation:** `Optional<UpgradeActivation>` 
     
 </dd>
 </dl>
@@ -25320,6 +25611,46 @@ client.planmigrations().completeMigrationNow(
 </dl>
 </details>
 
+<details><summary><code>client.planmigrations.reopenNextTerm(planVersionMigrationId) -> ReopenNextTermResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.planmigrations().reopenNextTerm("plan_version_migration_id");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**planVersionMigrationId:** `String` — plan_version_migration_id
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.planmigrations.retryMigration(planVersionMigrationId, request) -> RetryMigrationResponse</code></summary>
 <dl>
 <dd>
@@ -25365,6 +25696,46 @@ client.planmigrations().retryMigration(
 <dd>
 
 **errorCodes:** `List<MigrationErrorCode>` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.planmigrations.retryNextTerm(planVersionMigrationId) -> RetryNextTermResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.planmigrations().retryNextTerm("plan_version_migration_id");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**planVersionMigrationId:** `String` — plan_version_migration_id
     
 </dd>
 </dl>
@@ -25865,6 +26236,14 @@ client.accesstokens().issueTemporaryAccessToken(
 <dd>
 
 **resourceType:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**scopes:** `Optional<Map<String, Map<String, String>>>` — Optional scopes that limit what the token can reach, keyed by scope type. Each value identifies the resource, such as {"catalog": {"id": "catalog_abc"}}. A catalog scope limits the token to reading and checking out from that catalog. Without scopes, the token can use every catalog.
     
 </dd>
 </dl>

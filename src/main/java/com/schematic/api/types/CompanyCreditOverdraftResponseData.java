@@ -25,6 +25,8 @@ public final class CompanyCreditOverdraftResponseData {
 
     private final boolean canChangeLimit;
 
+    private final boolean canDisablePostpaid;
+
     private final Optional<Double> companyLimit;
 
     private final String creditId;
@@ -39,9 +41,13 @@ public final class CompanyCreditOverdraftResponseData {
 
     private final Optional<Double> overdraftLimit;
 
+    private final Optional<Double> overdraftLimitWhenOn;
+
     private final Optional<Double> planDefaultLimit;
 
     private final Optional<Double> planMaxLimit;
+
+    private final boolean postpaidEnabled;
 
     private final Optional<Long> postpaidRatePerUnit;
 
@@ -52,6 +58,7 @@ public final class CompanyCreditOverdraftResponseData {
     private CompanyCreditOverdraftResponseData(
             Optional<Double> adminLimit,
             boolean canChangeLimit,
+            boolean canDisablePostpaid,
             Optional<Double> companyLimit,
             String creditId,
             Optional<Currency> currency,
@@ -59,13 +66,16 @@ public final class CompanyCreditOverdraftResponseData {
             CreditOverdraftLimitSource limitSource,
             Optional<Double> maxLimit,
             Optional<Double> overdraftLimit,
+            Optional<Double> overdraftLimitWhenOn,
             Optional<Double> planDefaultLimit,
             Optional<Double> planMaxLimit,
+            boolean postpaidEnabled,
             Optional<Long> postpaidRatePerUnit,
             Optional<String> postpaidRatePerUnitDecimal,
             Map<String, Object> additionalProperties) {
         this.adminLimit = adminLimit;
         this.canChangeLimit = canChangeLimit;
+        this.canDisablePostpaid = canDisablePostpaid;
         this.companyLimit = companyLimit;
         this.creditId = creditId;
         this.currency = currency;
@@ -73,8 +83,10 @@ public final class CompanyCreditOverdraftResponseData {
         this.limitSource = limitSource;
         this.maxLimit = maxLimit;
         this.overdraftLimit = overdraftLimit;
+        this.overdraftLimitWhenOn = overdraftLimitWhenOn;
         this.planDefaultLimit = planDefaultLimit;
         this.planMaxLimit = planMaxLimit;
+        this.postpaidEnabled = postpaidEnabled;
         this.postpaidRatePerUnit = postpaidRatePerUnit;
         this.postpaidRatePerUnitDecimal = postpaidRatePerUnitDecimal;
         this.additionalProperties = additionalProperties;
@@ -94,6 +106,14 @@ public final class CompanyCreditOverdraftResponseData {
     @JsonProperty("can_change_limit")
     public boolean getCanChangeLimit() {
         return canChangeLimit;
+    }
+
+    /**
+     * @return Whether the company's plan lets it turn billing in arrears off for this credit. Turning it back on is always allowed while postpaid_enabled is false.
+     */
+    @JsonProperty("can_disable_postpaid")
+    public boolean getCanDisablePostpaid() {
+        return canDisablePostpaid;
     }
 
     /**
@@ -126,7 +146,7 @@ public final class CompanyCreditOverdraftResponseData {
     }
 
     /**
-     * @return Who set overdraft_limit: the plan's default, the company, or an admin's cap.
+     * @return Who set overdraft_limit: the plan's default, the company, an admin's cap, or the company's contract when its remaining overdraft room is tighter.
      */
     @JsonProperty("limit_source")
     public CreditOverdraftLimitSource getLimitSource() {
@@ -142,11 +162,19 @@ public final class CompanyCreditOverdraftResponseData {
     }
 
     /**
-     * @return How far the balance may go below zero, in credits; null for no limit.
+     * @return How far the balance may go below zero, in credits, as draws are held to it: the lower of the credit's own limit and its debt plus the room left under the contract's overdraft limit; null for no limit. 0 while postpaid_enabled is false.
      */
     @JsonProperty("overdraft_limit")
     public Optional<Double> getOverdraftLimit() {
         return overdraftLimit;
+    }
+
+    /**
+     * @return The overdraft limit that applies while postpaid_enabled is true, in credits; null for no limit. Equal to overdraft_limit while it is on, and the limit that applies again once it is turned back on.
+     */
+    @JsonProperty("overdraft_limit_when_on")
+    public Optional<Double> getOverdraftLimitWhenOn() {
+        return overdraftLimitWhenOn;
     }
 
     /**
@@ -163,6 +191,14 @@ public final class CompanyCreditOverdraftResponseData {
     @JsonProperty("plan_max_limit")
     public Optional<Double> getPlanMaxLimit() {
         return planMaxLimit;
+    }
+
+    /**
+     * @return Whether usage may continue past a zero balance, billed in arrears. False when the company or an admin turned it off; charges accrued before that still invoice.
+     */
+    @JsonProperty("postpaid_enabled")
+    public boolean getPostpaidEnabled() {
+        return postpaidEnabled;
     }
 
     /**
@@ -196,6 +232,7 @@ public final class CompanyCreditOverdraftResponseData {
     private boolean equalTo(CompanyCreditOverdraftResponseData other) {
         return adminLimit.equals(other.adminLimit)
                 && canChangeLimit == other.canChangeLimit
+                && canDisablePostpaid == other.canDisablePostpaid
                 && companyLimit.equals(other.companyLimit)
                 && creditId.equals(other.creditId)
                 && currency.equals(other.currency)
@@ -203,8 +240,10 @@ public final class CompanyCreditOverdraftResponseData {
                 && limitSource.equals(other.limitSource)
                 && maxLimit.equals(other.maxLimit)
                 && overdraftLimit.equals(other.overdraftLimit)
+                && overdraftLimitWhenOn.equals(other.overdraftLimitWhenOn)
                 && planDefaultLimit.equals(other.planDefaultLimit)
                 && planMaxLimit.equals(other.planMaxLimit)
+                && postpaidEnabled == other.postpaidEnabled
                 && postpaidRatePerUnit.equals(other.postpaidRatePerUnit)
                 && postpaidRatePerUnitDecimal.equals(other.postpaidRatePerUnitDecimal);
     }
@@ -214,6 +253,7 @@ public final class CompanyCreditOverdraftResponseData {
         return Objects.hash(
                 this.adminLimit,
                 this.canChangeLimit,
+                this.canDisablePostpaid,
                 this.companyLimit,
                 this.creditId,
                 this.currency,
@@ -221,8 +261,10 @@ public final class CompanyCreditOverdraftResponseData {
                 this.limitSource,
                 this.maxLimit,
                 this.overdraftLimit,
+                this.overdraftLimitWhenOn,
                 this.planDefaultLimit,
                 this.planMaxLimit,
+                this.postpaidEnabled,
                 this.postpaidRatePerUnit,
                 this.postpaidRatePerUnitDecimal);
     }
@@ -240,9 +282,16 @@ public final class CompanyCreditOverdraftResponseData {
         /**
          * <p>Whether the company's plan lets it set its own overdraft limit for this credit.</p>
          */
-        CreditIdStage canChangeLimit(boolean canChangeLimit);
+        CanDisablePostpaidStage canChangeLimit(boolean canChangeLimit);
 
         Builder from(CompanyCreditOverdraftResponseData other);
+    }
+
+    public interface CanDisablePostpaidStage {
+        /**
+         * <p>Whether the company's plan lets it turn billing in arrears off for this credit. Turning it back on is always allowed while postpaid_enabled is false.</p>
+         */
+        CreditIdStage canDisablePostpaid(boolean canDisablePostpaid);
     }
 
     public interface CreditIdStage {
@@ -258,9 +307,16 @@ public final class CompanyCreditOverdraftResponseData {
 
     public interface LimitSourceStage {
         /**
-         * <p>Who set overdraft_limit: the plan's default, the company, or an admin's cap.</p>
+         * <p>Who set overdraft_limit: the plan's default, the company, an admin's cap, or the company's contract when its remaining overdraft room is tighter.</p>
          */
-        _FinalStage limitSource(@NotNull CreditOverdraftLimitSource limitSource);
+        PostpaidEnabledStage limitSource(@NotNull CreditOverdraftLimitSource limitSource);
+    }
+
+    public interface PostpaidEnabledStage {
+        /**
+         * <p>Whether usage may continue past a zero balance, billed in arrears. False when the company or an admin turned it off; charges accrued before that still invoice.</p>
+         */
+        _FinalStage postpaidEnabled(boolean postpaidEnabled);
     }
 
     public interface _FinalStage {
@@ -299,11 +355,18 @@ public final class CompanyCreditOverdraftResponseData {
         _FinalStage maxLimit(Double maxLimit);
 
         /**
-         * <p>How far the balance may go below zero, in credits; null for no limit.</p>
+         * <p>How far the balance may go below zero, in credits, as draws are held to it: the lower of the credit's own limit and its debt plus the room left under the contract's overdraft limit; null for no limit. 0 while postpaid_enabled is false.</p>
          */
         _FinalStage overdraftLimit(Optional<Double> overdraftLimit);
 
         _FinalStage overdraftLimit(Double overdraftLimit);
+
+        /**
+         * <p>The overdraft limit that applies while postpaid_enabled is true, in credits; null for no limit. Equal to overdraft_limit while it is on, and the limit that applies again once it is turned back on.</p>
+         */
+        _FinalStage overdraftLimitWhenOn(Optional<Double> overdraftLimitWhenOn);
+
+        _FinalStage overdraftLimitWhenOn(Double overdraftLimitWhenOn);
 
         /**
          * <p>The plan's overdraft limit for a company that has not set its own, in credits; null for no limit.</p>
@@ -336,14 +399,24 @@ public final class CompanyCreditOverdraftResponseData {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder
-            implements CanChangeLimitStage, CreditIdStage, DebtStage, LimitSourceStage, _FinalStage {
+            implements CanChangeLimitStage,
+                    CanDisablePostpaidStage,
+                    CreditIdStage,
+                    DebtStage,
+                    LimitSourceStage,
+                    PostpaidEnabledStage,
+                    _FinalStage {
         private boolean canChangeLimit;
+
+        private boolean canDisablePostpaid;
 
         private String creditId;
 
         private double debt;
 
         private CreditOverdraftLimitSource limitSource;
+
+        private boolean postpaidEnabled;
 
         private Optional<String> postpaidRatePerUnitDecimal = Optional.empty();
 
@@ -352,6 +425,8 @@ public final class CompanyCreditOverdraftResponseData {
         private Optional<Double> planMaxLimit = Optional.empty();
 
         private Optional<Double> planDefaultLimit = Optional.empty();
+
+        private Optional<Double> overdraftLimitWhenOn = Optional.empty();
 
         private Optional<Double> overdraftLimit = Optional.empty();
 
@@ -371,6 +446,7 @@ public final class CompanyCreditOverdraftResponseData {
         public Builder from(CompanyCreditOverdraftResponseData other) {
             adminLimit(other.getAdminLimit());
             canChangeLimit(other.getCanChangeLimit());
+            canDisablePostpaid(other.getCanDisablePostpaid());
             companyLimit(other.getCompanyLimit());
             creditId(other.getCreditId());
             currency(other.getCurrency());
@@ -378,8 +454,10 @@ public final class CompanyCreditOverdraftResponseData {
             limitSource(other.getLimitSource());
             maxLimit(other.getMaxLimit());
             overdraftLimit(other.getOverdraftLimit());
+            overdraftLimitWhenOn(other.getOverdraftLimitWhenOn());
             planDefaultLimit(other.getPlanDefaultLimit());
             planMaxLimit(other.getPlanMaxLimit());
+            postpaidEnabled(other.getPostpaidEnabled());
             postpaidRatePerUnit(other.getPostpaidRatePerUnit());
             postpaidRatePerUnitDecimal(other.getPostpaidRatePerUnitDecimal());
             return this;
@@ -391,8 +469,19 @@ public final class CompanyCreditOverdraftResponseData {
          */
         @java.lang.Override
         @JsonSetter("can_change_limit")
-        public CreditIdStage canChangeLimit(boolean canChangeLimit) {
+        public CanDisablePostpaidStage canChangeLimit(boolean canChangeLimit) {
             this.canChangeLimit = canChangeLimit;
+            return this;
+        }
+
+        /**
+         * <p>Whether the company's plan lets it turn billing in arrears off for this credit. Turning it back on is always allowed while postpaid_enabled is false.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("can_disable_postpaid")
+        public CreditIdStage canDisablePostpaid(boolean canDisablePostpaid) {
+            this.canDisablePostpaid = canDisablePostpaid;
             return this;
         }
 
@@ -415,13 +504,24 @@ public final class CompanyCreditOverdraftResponseData {
         }
 
         /**
-         * <p>Who set overdraft_limit: the plan's default, the company, or an admin's cap.</p>
+         * <p>Who set overdraft_limit: the plan's default, the company, an admin's cap, or the company's contract when its remaining overdraft room is tighter.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
         @JsonSetter("limit_source")
-        public _FinalStage limitSource(@NotNull CreditOverdraftLimitSource limitSource) {
+        public PostpaidEnabledStage limitSource(@NotNull CreditOverdraftLimitSource limitSource) {
             this.limitSource = Objects.requireNonNull(limitSource, "limitSource must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Whether usage may continue past a zero balance, billed in arrears. False when the company or an admin turned it off; charges accrued before that still invoice.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("postpaid_enabled")
+        public _FinalStage postpaidEnabled(boolean postpaidEnabled) {
+            this.postpaidEnabled = postpaidEnabled;
             return this;
         }
 
@@ -506,7 +606,27 @@ public final class CompanyCreditOverdraftResponseData {
         }
 
         /**
-         * <p>How far the balance may go below zero, in credits; null for no limit.</p>
+         * <p>The overdraft limit that applies while postpaid_enabled is true, in credits; null for no limit. Equal to overdraft_limit while it is on, and the limit that applies again once it is turned back on.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage overdraftLimitWhenOn(Double overdraftLimitWhenOn) {
+            this.overdraftLimitWhenOn = Optional.ofNullable(overdraftLimitWhenOn);
+            return this;
+        }
+
+        /**
+         * <p>The overdraft limit that applies while postpaid_enabled is true, in credits; null for no limit. Equal to overdraft_limit while it is on, and the limit that applies again once it is turned back on.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "overdraft_limit_when_on", nulls = Nulls.SKIP)
+        public _FinalStage overdraftLimitWhenOn(Optional<Double> overdraftLimitWhenOn) {
+            this.overdraftLimitWhenOn = overdraftLimitWhenOn;
+            return this;
+        }
+
+        /**
+         * <p>How far the balance may go below zero, in credits, as draws are held to it: the lower of the credit's own limit and its debt plus the room left under the contract's overdraft limit; null for no limit. 0 while postpaid_enabled is false.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -516,7 +636,7 @@ public final class CompanyCreditOverdraftResponseData {
         }
 
         /**
-         * <p>How far the balance may go below zero, in credits; null for no limit.</p>
+         * <p>How far the balance may go below zero, in credits, as draws are held to it: the lower of the credit's own limit and its debt plus the room left under the contract's overdraft limit; null for no limit. 0 while postpaid_enabled is false.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "overdraft_limit", nulls = Nulls.SKIP)
@@ -610,6 +730,7 @@ public final class CompanyCreditOverdraftResponseData {
             return new CompanyCreditOverdraftResponseData(
                     adminLimit,
                     canChangeLimit,
+                    canDisablePostpaid,
                     companyLimit,
                     creditId,
                     currency,
@@ -617,8 +738,10 @@ public final class CompanyCreditOverdraftResponseData {
                     limitSource,
                     maxLimit,
                     overdraftLimit,
+                    overdraftLimitWhenOn,
                     planDefaultLimit,
                     planMaxLimit,
+                    postpaidEnabled,
                     postpaidRatePerUnit,
                     postpaidRatePerUnitDecimal,
                     additionalProperties);
@@ -628,6 +751,7 @@ public final class CompanyCreditOverdraftResponseData {
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("admin_limit")
                     || key.equalsIgnoreCase("can_change_limit")
+                    || key.equalsIgnoreCase("can_disable_postpaid")
                     || key.equalsIgnoreCase("company_limit")
                     || key.equalsIgnoreCase("credit_id")
                     || key.equalsIgnoreCase("currency")
@@ -635,8 +759,10 @@ public final class CompanyCreditOverdraftResponseData {
                     || key.equalsIgnoreCase("limit_source")
                     || key.equalsIgnoreCase("max_limit")
                     || key.equalsIgnoreCase("overdraft_limit")
+                    || key.equalsIgnoreCase("overdraft_limit_when_on")
                     || key.equalsIgnoreCase("plan_default_limit")
                     || key.equalsIgnoreCase("plan_max_limit")
+                    || key.equalsIgnoreCase("postpaid_enabled")
                     || key.equalsIgnoreCase("postpaid_rate_per_unit")
                     || key.equalsIgnoreCase("postpaid_rate_per_unit_decimal")) {
                 return;

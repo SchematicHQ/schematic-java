@@ -20,6 +20,7 @@ import com.schematic.api.types.OrderedPlansInGroup;
 import com.schematic.api.types.PlanGroupBundleOrder;
 import com.schematic.api.types.ProrationBehavior;
 import com.schematic.api.types.ScheduledDowngradeConfigBehavior;
+import com.schematic.api.types.UpgradeActivation;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -111,6 +112,8 @@ public final class UpdatePlanGroupRequestBody {
 
     private final Optional<Boolean> trialPaymentMethodRequired;
 
+    private final Optional<UpgradeActivation> upgradeActivation;
+
     private final Map<String, Object> additionalProperties;
 
     private UpdatePlanGroupRequestBody(
@@ -154,6 +157,7 @@ public final class UpdatePlanGroupRequestBody {
             Optional<String> trialExpiryPlanId,
             Optional<String> trialExpiryPlanPriceId,
             Optional<Boolean> trialPaymentMethodRequired,
+            Optional<UpgradeActivation> upgradeActivation,
             Map<String, Object> additionalProperties) {
         this.addOnCompatibilities = addOnCompatibilities;
         this.addOnIds = addOnIds;
@@ -195,6 +199,7 @@ public final class UpdatePlanGroupRequestBody {
         this.trialExpiryPlanId = trialExpiryPlanId;
         this.trialExpiryPlanPriceId = trialExpiryPlanPriceId;
         this.trialPaymentMethodRequired = trialPaymentMethodRequired;
+        this.upgradeActivation = upgradeActivation;
         this.additionalProperties = additionalProperties;
     }
 
@@ -401,6 +406,11 @@ public final class UpdatePlanGroupRequestBody {
         return trialPaymentMethodRequired;
     }
 
+    @JsonProperty("upgrade_activation")
+    public Optional<UpgradeActivation> getUpgradeActivation() {
+        return upgradeActivation;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -452,7 +462,8 @@ public final class UpdatePlanGroupRequestBody {
                 && trialEligibilityPerPlan.equals(other.trialEligibilityPerPlan)
                 && trialExpiryPlanId.equals(other.trialExpiryPlanId)
                 && trialExpiryPlanPriceId.equals(other.trialExpiryPlanPriceId)
-                && trialPaymentMethodRequired.equals(other.trialPaymentMethodRequired);
+                && trialPaymentMethodRequired.equals(other.trialPaymentMethodRequired)
+                && upgradeActivation.equals(other.upgradeActivation);
     }
 
     @java.lang.Override
@@ -497,7 +508,8 @@ public final class UpdatePlanGroupRequestBody {
                 this.trialEligibilityPerPlan,
                 this.trialExpiryPlanId,
                 this.trialExpiryPlanPriceId,
-                this.trialPaymentMethodRequired);
+                this.trialPaymentMethodRequired,
+                this.upgradeActivation);
     }
 
     @java.lang.Override
@@ -689,6 +701,10 @@ public final class UpdatePlanGroupRequestBody {
         _FinalStage trialPaymentMethodRequired(Optional<Boolean> trialPaymentMethodRequired);
 
         _FinalStage trialPaymentMethodRequired(Boolean trialPaymentMethodRequired);
+
+        _FinalStage upgradeActivation(Optional<UpgradeActivation> upgradeActivation);
+
+        _FinalStage upgradeActivation(UpgradeActivation upgradeActivation);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -744,6 +760,8 @@ public final class UpdatePlanGroupRequestBody {
         private boolean showZeroPriceAsFree;
 
         private boolean syncCustomerBillingDetails;
+
+        private Optional<UpgradeActivation> upgradeActivation = Optional.empty();
 
         private Optional<Boolean> trialPaymentMethodRequired = Optional.empty();
 
@@ -837,6 +855,7 @@ public final class UpdatePlanGroupRequestBody {
             trialExpiryPlanId(other.getTrialExpiryPlanId());
             trialExpiryPlanPriceId(other.getTrialExpiryPlanPriceId());
             trialPaymentMethodRequired(other.getTrialPaymentMethodRequired());
+            upgradeActivation(other.getUpgradeActivation());
             return this;
         }
 
@@ -956,6 +975,19 @@ public final class UpdatePlanGroupRequestBody {
         @JsonSetter("sync_customer_billing_details")
         public _FinalStage syncCustomerBillingDetails(boolean syncCustomerBillingDetails) {
             this.syncCustomerBillingDetails = syncCustomerBillingDetails;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage upgradeActivation(UpgradeActivation upgradeActivation) {
+            this.upgradeActivation = Optional.ofNullable(upgradeActivation);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "upgrade_activation", nulls = Nulls.SKIP)
+        public _FinalStage upgradeActivation(Optional<UpgradeActivation> upgradeActivation) {
+            this.upgradeActivation = upgradeActivation;
             return this;
         }
 
@@ -1361,6 +1393,7 @@ public final class UpdatePlanGroupRequestBody {
                     trialExpiryPlanId,
                     trialExpiryPlanPriceId,
                     trialPaymentMethodRequired,
+                    upgradeActivation,
                     additionalProperties);
         }
 
@@ -1405,7 +1438,8 @@ public final class UpdatePlanGroupRequestBody {
                     || key.equalsIgnoreCase("trial_eligibility_per_plan")
                     || key.equalsIgnoreCase("trial_expiry_plan_id")
                     || key.equalsIgnoreCase("trial_expiry_plan_price_id")
-                    || key.equalsIgnoreCase("trial_payment_method_required")) {
+                    || key.equalsIgnoreCase("trial_payment_method_required")
+                    || key.equalsIgnoreCase("upgrade_activation")) {
                 return;
             }
             this.additionalProperties.put(key, value);

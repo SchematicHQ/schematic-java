@@ -14,6 +14,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.schematic.api.core.ObjectMappers;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -36,6 +37,8 @@ public final class TemporaryAccessTokenResponseData {
 
     private final String resourceType;
 
+    private final Map<String, Map<String, String>> scopes;
+
     private final OffsetDateTime updatedAt;
 
     private final Optional<String> userId;
@@ -50,6 +53,7 @@ public final class TemporaryAccessTokenResponseData {
             String id,
             TemporaryAccessTokenIssuerType issuerType,
             String resourceType,
+            Map<String, Map<String, String>> scopes,
             OffsetDateTime updatedAt,
             Optional<String> userId,
             Map<String, Object> additionalProperties) {
@@ -60,6 +64,7 @@ public final class TemporaryAccessTokenResponseData {
         this.id = id;
         this.issuerType = issuerType;
         this.resourceType = resourceType;
+        this.scopes = scopes;
         this.updatedAt = updatedAt;
         this.userId = userId;
         this.additionalProperties = additionalProperties;
@@ -100,6 +105,14 @@ public final class TemporaryAccessTokenResponseData {
         return resourceType;
     }
 
+    /**
+     * @return The scopes that limit what the token can reach, as named in the request's scopes.
+     */
+    @JsonProperty("scopes")
+    public Map<String, Map<String, String>> getScopes() {
+        return scopes;
+    }
+
     @JsonProperty("updated_at")
     public OffsetDateTime getUpdatedAt() {
         return updatedAt;
@@ -132,6 +145,7 @@ public final class TemporaryAccessTokenResponseData {
                 && id.equals(other.id)
                 && issuerType.equals(other.issuerType)
                 && resourceType.equals(other.resourceType)
+                && scopes.equals(other.scopes)
                 && updatedAt.equals(other.updatedAt)
                 && userId.equals(other.userId);
     }
@@ -146,6 +160,7 @@ public final class TemporaryAccessTokenResponseData {
                 this.id,
                 this.issuerType,
                 this.resourceType,
+                this.scopes,
                 this.updatedAt,
                 this.userId);
     }
@@ -201,6 +216,15 @@ public final class TemporaryAccessTokenResponseData {
         _FinalStage apiKeyId(String apiKeyId);
 
         /**
+         * <p>The scopes that limit what the token can reach, as named in the request's scopes.</p>
+         */
+        _FinalStage scopes(Map<String, Map<String, String>> scopes);
+
+        _FinalStage putAllScopes(Map<String, Map<String, String>> scopes);
+
+        _FinalStage scopes(String key, Map<String, String> value);
+
+        /**
          * <p>The user the token was issued for, when the request named one in user_lookup.</p>
          */
         _FinalStage userId(Optional<String> userId);
@@ -234,6 +258,8 @@ public final class TemporaryAccessTokenResponseData {
 
         private Optional<String> userId = Optional.empty();
 
+        private Map<String, Map<String, String>> scopes = new LinkedHashMap<>();
+
         private Optional<String> apiKeyId = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -249,6 +275,7 @@ public final class TemporaryAccessTokenResponseData {
             id(other.getId());
             issuerType(other.getIssuerType());
             resourceType(other.getResourceType());
+            scopes(other.getScopes());
             updatedAt(other.getUpdatedAt());
             userId(other.getUserId());
             return this;
@@ -323,6 +350,41 @@ public final class TemporaryAccessTokenResponseData {
             return this;
         }
 
+        /**
+         * <p>The scopes that limit what the token can reach, as named in the request's scopes.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage scopes(String key, Map<String, String> value) {
+            this.scopes.put(key, value);
+            return this;
+        }
+
+        /**
+         * <p>The scopes that limit what the token can reach, as named in the request's scopes.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage putAllScopes(Map<String, Map<String, String>> scopes) {
+            if (scopes != null) {
+                this.scopes.putAll(scopes);
+            }
+            return this;
+        }
+
+        /**
+         * <p>The scopes that limit what the token can reach, as named in the request's scopes.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "scopes", nulls = Nulls.SKIP)
+        public _FinalStage scopes(Map<String, Map<String, String>> scopes) {
+            this.scopes.clear();
+            if (scopes != null) {
+                this.scopes.putAll(scopes);
+            }
+            return this;
+        }
+
         @java.lang.Override
         public _FinalStage apiKeyId(String apiKeyId) {
             this.apiKeyId = Optional.ofNullable(apiKeyId);
@@ -346,6 +408,7 @@ public final class TemporaryAccessTokenResponseData {
                     id,
                     issuerType,
                     resourceType,
+                    scopes,
                     updatedAt,
                     userId,
                     additionalProperties);
@@ -360,6 +423,7 @@ public final class TemporaryAccessTokenResponseData {
                     || key.equalsIgnoreCase("id")
                     || key.equalsIgnoreCase("issuer_type")
                     || key.equalsIgnoreCase("resource_type")
+                    || key.equalsIgnoreCase("scopes")
                     || key.equalsIgnoreCase("updated_at")
                     || key.equalsIgnoreCase("user_id")) {
                 return;
