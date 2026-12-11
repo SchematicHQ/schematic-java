@@ -4,9 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
-import com.fasterxml.jackson.databind.JsonNode;
 import com.schematic.api.cache.LocalCache;
-import com.schematic.api.core.ObjectMappers;
 import com.schematic.api.credits.CheckOptions;
 import com.schematic.api.credits.CheckResult;
 import com.schematic.api.credits.CreditLeaseConfig;
@@ -45,10 +43,10 @@ class SchematicReadmeTest {
         Map<String, String> keys = new HashMap<>();
         keys.put("id", "your-company-id");
 
-        Map<String, JsonNode> traits = new HashMap<>();
-        traits.put("city", ObjectMappers.JSON_MAPPER.valueToTree("Atlanta"));
-        traits.put("high_score", ObjectMappers.JSON_MAPPER.valueToTree(25));
-        traits.put("is_active", ObjectMappers.JSON_MAPPER.valueToTree(true));
+        Map<String, Object> traits = new HashMap<>();
+        traits.put("city", "Atlanta");
+        traits.put("high_score", 25);
+        traits.put("is_active", true);
 
         UpsertCompanyRequestBody request = UpsertCompanyRequestBody.builder()
                 .keys(keys)

@@ -1,6 +1,5 @@
 package com.schematic.api;
 
-import com.fasterxml.jackson.databind.JsonNode;
 import com.schematic.api.cache.CacheProvider;
 import com.schematic.api.cache.LocalCache;
 import com.schematic.api.core.ClientOptions;
@@ -1210,7 +1209,7 @@ public final class Schematic extends BaseSchematic implements AutoCloseable {
      * collapse to one billed event server-side.
      */
     static CreateEventRequestBody buildReservationSettleEvent(
-            EventBodyTrack track, Map<String, JsonNode> traits, String reservationId) {
+            EventBodyTrack track, Map<String, Object> traits, String reservationId) {
         EventBodyTrack body =
                 EventBodyTrack.builder().from(track).traits(traits).build();
         return buildTrackEvent(
@@ -1475,11 +1474,11 @@ public final class Schematic extends BaseSchematic implements AutoCloseable {
         return key.toString();
     }
 
-    private static Map<String, JsonNode> objectMapToJsonNode(Map<String, Object> map) {
+    private static Map<String, Object> objectMapToJsonNode(Map<String, Object> map) {
         if (map == null) {
             return null;
         }
-        Map<String, JsonNode> result = new HashMap<>();
+        Map<String, Object> result = new HashMap<>();
         for (Map.Entry<String, Object> entry : map.entrySet()) {
             result.put(entry.getKey(), ObjectMappers.JSON_MAPPER.valueToTree(entry.getValue()));
         }
