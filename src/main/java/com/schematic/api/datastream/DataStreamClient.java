@@ -20,11 +20,14 @@ import com.schematic.api.types.RulesengineUser;
 import java.io.Closeable;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
@@ -54,6 +57,14 @@ public class DataStreamClient implements Closeable {
     // Timeout for waiting on entity responses from WebSocket
     private static final long RESOURCE_TIMEOUT_MS = 2_000;
 
+    // The server resolves keys of exactly {"id": "comp_..."} by company id, with no entity-key
+    // lookup, so a parent is subscribed to and read from the cache this way.
+    private static final String COMPANY_ID_KEY = "id";
+    private static final String COMPANY_ID_PREFIX = "comp_";
+    // The generated company model has no parent_id yet, so it rides in additionalProperties.
+    // Regeneration should add the field.
+    private static final String PARENT_ID_PROPERTY = "parent_id";
+
     private final DatastreamOptions options;
     private final String apiKey;
     private final String apiUrl;
@@ -78,6 +89,13 @@ public class DataStreamClient implements Closeable {
             new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, List<CompletableFuture<RulesengineUser>>> pendingUserRequests =
             new ConcurrentHashMap<>();
+    // Parent ids with a subscription in flight, so a burst of siblings starts one fetch.
+    private final ConcurrentHashMap<String, Boolean> pendingParentFetches = new ConcurrentHashMap<>();
+    private final ExecutorService parentFetcher = Executors.newCachedThreadPool(r -> {
+        Thread t = new Thread(r, "schematic-ds-parent");
+        t.setDaemon(true);
+        return t;
+    });
 
     // WebSocket client (direct mode only)
     private volatile DataStreamWebSocketClient wsClient;
@@ -262,7 +280,7 @@ public class DataStreamClient implements Closeable {
 
         try {
             if (needsCompany) {
-                cachedCompany = getCachedCompany(company);
+                cachedCompany = getCachedCompanyWithoutParent(company);
                 log("debug", "Company " + (cachedCompany != null ? "found in cache" : "not found in cache"));
             }
             if (needsUser) {
@@ -282,13 +300,13 @@ public class DataStreamClient implements Closeable {
 
         // Step 3: Replicator mode - evaluate with whatever we have
         if (options.isReplicatorMode()) {
-            return evaluateFlag(flag, cachedCompany, cachedUser, preflight);
+            return evaluateFlag(flag, cachedCompany, cachedUser, preflight, parentFor(cachedCompany));
         }
 
         // Step 4: Direct mode - if all needed data is cached, evaluate immediately
         if ((!needsCompany || cachedCompany != null) && (!needsUser || cachedUser != null)) {
             log("debug", "All required resources found in cache for flag " + flagKey);
-            return evaluateFlag(flag, cachedCompany, cachedUser, preflight);
+            return evaluateFlag(flag, cachedCompany, cachedUser, preflight, parentFor(cachedCompany));
         }
 
         // Step 5: Direct mode - fetch missing entities via datastream and wait for response
@@ -299,7 +317,7 @@ public class DataStreamClient implements Closeable {
         // Evaluating without an entity the caller named would skip its targeted rules and report
         // the result as authoritative, so a failed fetch throws and the caller falls back to the API.
         if (needsCompany && cachedCompany == null) {
-            cachedCompany = getCompany(company);
+            cachedCompany = getCompanyWithoutParent(company);
             if (cachedCompany == null) {
                 throw new DataStreamException("Company could not be fetched from datastream");
             }
@@ -311,17 +329,41 @@ public class DataStreamClient implements Closeable {
             }
         }
 
-        return evaluateFlag(flag, cachedCompany, cachedUser, preflight);
+        return evaluateFlag(flag, cachedCompany, cachedUser, preflight, parentFor(cachedCompany));
     }
 
     /**
      * Fetches a company via the datastream WebSocket, waiting for the response with a timeout.
      * Deduplicates concurrent requests for the same entity. Returns null when the entity never
      * arrives.
+     *
+     * <p>A child company comes back with its parent's credits pooled in, fetching the parent if it
+     * is not cached. In replicator mode a parent the cache lacks leaves the child with its own
+     * figures.
+     *
+     * @throws DataStreamException if the child names a parent that cannot be fetched or pooled
      */
     public RulesengineCompany getCompany(Map<String, String> keys) {
+        RulesengineCompany company = getCompanyWithoutParent(keys);
+        RulesengineCompany parent = parentFor(company);
+        if (parent == null) {
+            return company;
+        }
+        try {
+            return rulesEngine.mergeParent(company, parent);
+        } catch (Exception e) {
+            throw new DataStreamException("Failed to pool parent company " + parent.getId() + " into " + company.getId()
+                    + ": " + e.getMessage());
+        }
+    }
+
+    /**
+     * Fetches a company the way {@link #getCompany} does but returns a child with its own credit
+     * figures, so it never waits on or fails with the child's parent.
+     */
+    public RulesengineCompany getCompanyWithoutParent(Map<String, String> keys) {
         // Check cache first
-        RulesengineCompany cached = getCachedCompany(keys);
+        RulesengineCompany cached = getCachedCompanyWithoutParent(keys);
         if (cached != null) {
             return cached;
         }
@@ -429,9 +471,17 @@ public class DataStreamClient implements Closeable {
      * Notifies all pending futures waiting for a company with the given keys.
      */
     private void notifyPendingCompanyRequests(Map<String, String> keys, RulesengineCompany company) {
+        List<String> cacheKeys = new ArrayList<>();
+        for (Map.Entry<String, String> entry : keys.entrySet()) {
+            cacheKeys.add(companyCacheKey(entry.getKey(), entry.getValue()));
+        }
+        // A company's keys never include its id, so a request made by id would otherwise wait
+        // out its timeout.
+        if (company != null) {
+            cacheKeys.add(companyCacheKey(COMPANY_ID_KEY, company.getId()));
+        }
         synchronized (pendingCompanyRequests) {
-            for (Map.Entry<String, String> entry : keys.entrySet()) {
-                String cacheKey = companyCacheKey(entry.getKey(), entry.getValue());
+            for (String cacheKey : cacheKeys) {
                 List<CompletableFuture<RulesengineCompany>> futures = pendingCompanyRequests.remove(cacheKey);
                 if (futures != null) {
                     for (CompletableFuture<RulesengineCompany> future : futures) {
@@ -502,7 +552,7 @@ public class DataStreamClient implements Closeable {
         if (rulesEngine == null || !rulesEngine.isInitialized()) {
             throw new DataStreamException("Rules engine not available for flag " + flag.getKey());
         }
-        RulesengineCheckFlagResult result = evaluate(flag, company, user, preflight);
+        RulesengineCheckFlagResult result = evaluate(flag, company, user, preflight, parentFor(company));
         return RulesengineCheckFlagResult.builder()
                 .from(result)
                 .companyId(result.getCompanyId().orElse(company != null ? company.getId() : null))
@@ -515,8 +565,15 @@ public class DataStreamClient implements Closeable {
      * an engine that implements only that one still answers.
      */
     private RulesengineCheckFlagResult evaluate(
-            RulesengineFlag flag, RulesengineCompany company, RulesengineUser user, CheckFlagOptions preflight)
+            RulesengineFlag flag,
+            RulesengineCompany company,
+            RulesengineUser user,
+            CheckFlagOptions preflight,
+            RulesengineCompany parent)
             throws Exception {
+        if (parent != null) {
+            return rulesEngine.checkFlag(flag, company, user, preflight, parent);
+        }
         if (preflight == null) {
             return rulesEngine.checkFlag(flag, company, user);
         }
@@ -533,6 +590,15 @@ public class DataStreamClient implements Closeable {
 
     RulesengineCheckFlagResult evaluateFlag(
             RulesengineFlag flag, RulesengineCompany company, RulesengineUser user, CheckFlagOptions preflight) {
+        return evaluateFlag(flag, company, user, preflight, null);
+    }
+
+    private RulesengineCheckFlagResult evaluateFlag(
+            RulesengineFlag flag,
+            RulesengineCompany company,
+            RulesengineUser user,
+            CheckFlagOptions preflight,
+            RulesengineCompany parent) {
         boolean defaultValue = flag.getDefaultValue();
         String flagKey = flag.getKey();
         String flagId = flag.getId();
@@ -541,7 +607,7 @@ public class DataStreamClient implements Closeable {
 
         if (rulesEngine != null && rulesEngine.isInitialized()) {
             try {
-                RulesengineCheckFlagResult result = evaluate(flag, company, user, preflight);
+                RulesengineCheckFlagResult result = evaluate(flag, company, user, preflight, parent);
                 // The WASM engine returns a complete result — use it directly,
                 // enriching with IDs from context if the engine didn't set them
                 return RulesengineCheckFlagResult.builder()
@@ -593,7 +659,7 @@ public class DataStreamClient implements Closeable {
             return;
         }
 
-        RulesengineCompany company = getCachedCompany(keys);
+        RulesengineCompany company = getCachedCompanyWithoutParent(keys);
         if (company == null) {
             return;
         }
@@ -621,6 +687,7 @@ public class DataStreamClient implements Closeable {
         RulesengineCompany updated = RulesengineCompany.builder()
                 .from(company)
                 .metrics(updatedMetrics)
+                .additionalProperties(company.getAdditionalProperties())
                 .build();
 
         // The replicator owns these keys and sets their lifetime (no expiry by default), so the
@@ -636,11 +703,38 @@ public class DataStreamClient implements Closeable {
     }
 
     /**
-     * Retrieves a cached company by its lookup keys.
+     * Retrieves a cached company by its lookup keys, never over the wire. A child company comes
+     * back with its parent's credits pooled in only when the parent is cached too and the rules
+     * engine can pool it; otherwise it comes back with its own figures.
      */
     public RulesengineCompany getCachedCompany(Map<String, String> keys) {
+        RulesengineCompany company = getCachedCompanyWithoutParent(keys);
+        String parentId = parentId(company);
+        if (parentId == null || !canMergeParent()) {
+            return company;
+        }
+        RulesengineCompany parent = getCachedCompanyById(parentId);
+        if (parent == null) {
+            return company;
+        }
+        try {
+            return rulesEngine.mergeParent(company, parent);
+        } catch (Exception e) {
+            log(
+                    "warn",
+                    "Failed to pool parent company " + parentId + " into " + company.getId() + ": " + e.getMessage());
+            return company;
+        }
+    }
+
+    /** Retrieves a cached company by its lookup keys, with a child's own credit figures. */
+    public RulesengineCompany getCachedCompanyWithoutParent(Map<String, String> keys) {
         if (keys == null || keys.isEmpty()) {
             return null;
+        }
+        String idFromKeys = companyIdFromKeys(keys);
+        if (idFromKeys != null) {
+            return getCachedCompanyById(idFromKeys);
         }
         String matchedId = null;
         for (Map.Entry<String, String> entry : keys.entrySet()) {
@@ -723,6 +817,7 @@ public class DataStreamClient implements Closeable {
         if (wsClient != null) {
             wsClient.close();
         }
+        parentFetcher.shutdownNow();
 
         httpClient.dispatcher().executorService().shutdownNow();
         httpClient.connectionPool().evictAll();
@@ -1036,10 +1131,28 @@ public class DataStreamClient implements Closeable {
 
     private void handleErrorMessage(DataStreamResp message) {
         JsonNode data = message.getData();
-        if (data != null) {
-            log("error", "DataStream error for entity " + message.getEntityType() + ": " + data.toString());
-        } else {
+        if (data == null) {
             log("error", "DataStream error for entity " + message.getEntityType());
+            return;
+        }
+        log("error", "DataStream error for entity " + message.getEntityType() + ": " + data.toString());
+
+        DataStreamMessages.DataStreamError error;
+        try {
+            error = objectMapper.treeToValue(data, DataStreamMessages.DataStreamError.class);
+        } catch (Exception e) {
+            return;
+        }
+        Map<String, String> keys = error.getKeys();
+        if (keys == null || keys.isEmpty() || error.getEntityType() == null) {
+            return;
+        }
+        // Fail the requests waiting on this entity now rather than at their timeout.
+        EntityType entityType = EntityType.fromString(error.getEntityType());
+        if (entityType == EntityType.COMPANY) {
+            notifyPendingCompanyRequests(keys, null);
+        } else if (entityType == EntityType.USER) {
+            notifyPendingUserRequests(keys, null);
         }
     }
 
@@ -1084,6 +1197,105 @@ public class DataStreamClient implements Closeable {
         }
         // Notify any pending requests waiting for this company
         notifyPendingCompanyRequests(company.getKeys(), company);
+        subscribeToParent(company);
+    }
+
+    /**
+     * Requests a child's parent by id so the next check finds it cached. The fetch runs on its own
+     * thread because the message worker calling this is the one that delivers the parent.
+     */
+    private void subscribeToParent(RulesengineCompany company) {
+        if (options.isReplicatorMode() || closed.get()) {
+            return;
+        }
+        String parentId = parentId(company);
+        if (parentId == null || getCachedCompanyById(parentId) != null) {
+            return;
+        }
+        if (pendingParentFetches.putIfAbsent(parentId, Boolean.TRUE) != null) {
+            return;
+        }
+        try {
+            parentFetcher.execute(() -> {
+                try {
+                    if (getCompanyWithoutParent(companyIdKeys(parentId)) == null) {
+                        log("debug", "Parent company " + parentId + " did not arrive");
+                    }
+                } catch (RuntimeException e) {
+                    log("debug", "Failed to subscribe to parent company " + parentId + ": " + e.getMessage());
+                } finally {
+                    pendingParentFetches.remove(parentId);
+                }
+            });
+        } catch (RejectedExecutionException e) {
+            pendingParentFetches.remove(parentId);
+        }
+    }
+
+    /**
+     * The parent to pool into a company's evaluation, or null to evaluate the company on its own:
+     * it names no parent, or in replicator mode the shared cache lacks the parent.
+     *
+     * @throws DataStreamException if the parent cannot be fetched or the rules engine cannot pool it,
+     *     so the caller falls back to the API, which serves the pooled view
+     */
+    private RulesengineCompany parentFor(RulesengineCompany company) {
+        String parentId = parentId(company);
+        if (parentId == null) {
+            return null;
+        }
+
+        RulesengineCompany parent = getCachedCompanyById(parentId);
+        if (parent == null && options.isReplicatorMode()) {
+            log(
+                    "debug",
+                    "Parent company " + parentId + " is not cached; evaluating company " + company.getId()
+                            + " with its own credits");
+            return null;
+        }
+        if (!canMergeParent()) {
+            throw new DataStreamException("Company " + company.getId() + " has parent company " + parentId
+                    + ", which this rules engine cannot pool");
+        }
+        if (parent == null) {
+            if (!isConnected()) {
+                throw new DataStreamException(
+                        "Parent company " + parentId + " is not cached and datastream is not connected");
+            }
+            parent = getCompanyWithoutParent(companyIdKeys(parentId));
+        }
+        if (parent == null || !parentId.equals(parent.getId())) {
+            throw new DataStreamException("Parent company " + parentId + " could not be fetched from datastream");
+        }
+        return parent;
+    }
+
+    private boolean canMergeParent() {
+        return rulesEngine != null && rulesEngine.isInitialized() && rulesEngine.canMergeParent();
+    }
+
+    private RulesengineCompany getCachedCompanyById(String id) {
+        return companyCache.get(companyIdCacheKey(id));
+    }
+
+    static String parentId(RulesengineCompany company) {
+        if (company == null) {
+            return null;
+        }
+        Object parentId = company.getAdditionalProperties().get(PARENT_ID_PROPERTY);
+        return parentId instanceof String && !((String) parentId).isEmpty() ? (String) parentId : null;
+    }
+
+    private static String companyIdFromKeys(Map<String, String> keys) {
+        if (keys.size() != 1) {
+            return null;
+        }
+        String id = keys.get(COMPANY_ID_KEY);
+        return id != null && id.startsWith(COMPANY_ID_PREFIX) ? id : null;
+    }
+
+    private static Map<String, String> companyIdKeys(String id) {
+        return Collections.singletonMap(COMPANY_ID_KEY, id);
     }
 
     private void cacheUser(JsonNode data) {

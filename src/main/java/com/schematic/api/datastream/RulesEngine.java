@@ -48,4 +48,43 @@ public interface RulesEngine {
             throws Exception {
         return checkFlag(flag, company, user);
     }
+
+    /**
+     * Whether the engine can pool a parent company's credits into its child, through
+     * {@link #checkFlag(RulesengineFlag, RulesengineCompany, RulesengineUser, CheckFlagOptions,
+     * RulesengineCompany)} and {@link #mergeParent}.
+     */
+    default boolean canMergeParent() {
+        return false;
+    }
+
+    /**
+     * Evaluates a flag for a child company with its parent's credits pooled in. The child is not
+     * changed. A null parent evaluates the company on its own.
+     *
+     * @param parent the company's parent, or null for none
+     * @throws UnsupportedOperationException if a parent is given and the engine cannot pool it
+     */
+    default RulesengineCheckFlagResult checkFlag(
+            RulesengineFlag flag,
+            RulesengineCompany company,
+            RulesengineUser user,
+            CheckFlagOptions options,
+            RulesengineCompany parent)
+            throws Exception {
+        if (parent != null) {
+            throw new UnsupportedOperationException("This rules engine cannot pool parent company credits");
+        }
+        return options == null ? checkFlag(flag, company, user) : checkFlag(flag, company, user, options);
+    }
+
+    /**
+     * Returns a copy of the child with its parent's credits pooled in and no parent id, so
+     * merging it again changes nothing.
+     *
+     * @throws UnsupportedOperationException if the engine cannot pool a parent
+     */
+    default RulesengineCompany mergeParent(RulesengineCompany company, RulesengineCompany parent) throws Exception {
+        throw new UnsupportedOperationException("This rules engine cannot pool parent company credits");
+    }
 }
