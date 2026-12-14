@@ -33,6 +33,8 @@ public final class FeatureEntitlement {
 
     private final Optional<Double> creditReserved;
 
+    private final Optional<OffsetDateTime> creditResetAt;
+
     private final Optional<Double> creditSettled;
 
     private final Optional<Double> creditTotal;
@@ -71,6 +73,7 @@ public final class FeatureEntitlement {
             Optional<String> creditId,
             Optional<Double> creditRemaining,
             Optional<Double> creditReserved,
+            Optional<OffsetDateTime> creditResetAt,
             Optional<Double> creditSettled,
             Optional<Double> creditTotal,
             Optional<Double> creditUsed,
@@ -92,6 +95,7 @@ public final class FeatureEntitlement {
         this.creditId = creditId;
         this.creditRemaining = creditRemaining;
         this.creditReserved = creditReserved;
+        this.creditResetAt = creditResetAt;
         this.creditSettled = creditSettled;
         this.creditTotal = creditTotal;
         this.creditUsed = creditUsed;
@@ -151,6 +155,14 @@ public final class FeatureEntitlement {
     }
 
     /**
+     * @return If the company has a credit-based entitlement for this feature, when a plan or add-on grant next replenishes the credit. Null when no plan or add-on grant for the credit renews
+     */
+    @JsonProperty("credit_reset_at")
+    public Optional<OffsetDateTime> getCreditResetAt() {
+        return creditResetAt;
+    }
+
+    /**
      * @return If the company has a credit-based entitlement for this feature, the balance net of actual consumption, unaffected by open lease holds (credit_remaining plus credit_reserved). The number to display to end users
      */
     @JsonProperty("credit_settled")
@@ -207,7 +219,7 @@ public final class FeatureEntitlement {
     }
 
     /**
-     * @return For event-based feature entitlements, the period over which usage is tracked
+     * @return For event-based feature entitlements, the period over which usage is tracked. Deprecated for credit-based entitlements, whose period is not tied to the credit grant; use credit_reset_at instead
      */
     @JsonProperty("metric_period")
     public Optional<MetricPeriod> getMetricPeriod() {
@@ -215,7 +227,7 @@ public final class FeatureEntitlement {
     }
 
     /**
-     * @return For event-based feature entitlements, when the usage period will reset
+     * @return For event-based feature entitlements, when the usage period will reset. Not meaningful for credit-based entitlements, whose period is not tied to the credit grant; use credit_reset_at instead
      */
     @JsonProperty("metric_reset_at")
     public Optional<OffsetDateTime> getMetricResetAt() {
@@ -223,7 +235,7 @@ public final class FeatureEntitlement {
     }
 
     /**
-     * @return For event-based feature entitlements that have a monthly period, whether that monthly reset is based on the calendar month or a billing cycle
+     * @return For event-based feature entitlements that have a monthly period, whether that monthly reset is based on the calendar month or a billing cycle. Deprecated for credit-based entitlements, whose period is not tied to the credit grant; use credit_reset_at instead
      */
     @JsonProperty("month_reset")
     public Optional<MetricPeriodMonthReset> getMonthReset() {
@@ -247,7 +259,7 @@ public final class FeatureEntitlement {
     }
 
     /**
-     * @return If the company has a numeric entitlement for this feature, the current usage amount
+     * @return If the company has a numeric entitlement for this feature, the current usage amount. Deprecated for credit-based entitlements, where it counts events over metric_period rather than credits; use credit_used instead
      */
     @JsonProperty("usage")
     public Optional<Long> getUsage() {
@@ -287,6 +299,7 @@ public final class FeatureEntitlement {
                 && creditId.equals(other.creditId)
                 && creditRemaining.equals(other.creditRemaining)
                 && creditReserved.equals(other.creditReserved)
+                && creditResetAt.equals(other.creditResetAt)
                 && creditSettled.equals(other.creditSettled)
                 && creditTotal.equals(other.creditTotal)
                 && creditUsed.equals(other.creditUsed)
@@ -312,6 +325,7 @@ public final class FeatureEntitlement {
                 this.creditId,
                 this.creditRemaining,
                 this.creditReserved,
+                this.creditResetAt,
                 this.creditSettled,
                 this.creditTotal,
                 this.creditUsed,
@@ -404,6 +418,13 @@ public final class FeatureEntitlement {
         _FinalStage creditReserved(Double creditReserved);
 
         /**
+         * <p>If the company has a credit-based entitlement for this feature, when a plan or add-on grant next replenishes the credit. Null when no plan or add-on grant for the credit renews</p>
+         */
+        _FinalStage creditResetAt(Optional<OffsetDateTime> creditResetAt);
+
+        _FinalStage creditResetAt(OffsetDateTime creditResetAt);
+
+        /**
          * <p>If the company has a credit-based entitlement for this feature, the balance net of actual consumption, unaffected by open lease holds (credit_remaining plus credit_reserved). The number to display to end users</p>
          */
         _FinalStage creditSettled(Optional<Double> creditSettled);
@@ -439,21 +460,21 @@ public final class FeatureEntitlement {
         _FinalStage eventSubtype(String eventSubtype);
 
         /**
-         * <p>For event-based feature entitlements, the period over which usage is tracked</p>
+         * <p>For event-based feature entitlements, the period over which usage is tracked. Deprecated for credit-based entitlements, whose period is not tied to the credit grant; use credit_reset_at instead</p>
          */
         _FinalStage metricPeriod(Optional<MetricPeriod> metricPeriod);
 
         _FinalStage metricPeriod(MetricPeriod metricPeriod);
 
         /**
-         * <p>For event-based feature entitlements, when the usage period will reset</p>
+         * <p>For event-based feature entitlements, when the usage period will reset. Not meaningful for credit-based entitlements, whose period is not tied to the credit grant; use credit_reset_at instead</p>
          */
         _FinalStage metricResetAt(Optional<OffsetDateTime> metricResetAt);
 
         _FinalStage metricResetAt(OffsetDateTime metricResetAt);
 
         /**
-         * <p>For event-based feature entitlements that have a monthly period, whether that monthly reset is based on the calendar month or a billing cycle</p>
+         * <p>For event-based feature entitlements that have a monthly period, whether that monthly reset is based on the calendar month or a billing cycle. Deprecated for credit-based entitlements, whose period is not tied to the credit grant; use credit_reset_at instead</p>
          */
         _FinalStage monthReset(Optional<MetricPeriodMonthReset> monthReset);
 
@@ -474,7 +495,7 @@ public final class FeatureEntitlement {
         _FinalStage softLimit(Long softLimit);
 
         /**
-         * <p>If the company has a numeric entitlement for this feature, the current usage amount</p>
+         * <p>If the company has a numeric entitlement for this feature, the current usage amount. Deprecated for credit-based entitlements, where it counts events over metric_period rather than credits; use credit_used instead</p>
          */
         _FinalStage usage(Optional<Long> usage);
 
@@ -520,6 +541,8 @@ public final class FeatureEntitlement {
 
         private Optional<Double> creditSettled = Optional.empty();
 
+        private Optional<OffsetDateTime> creditResetAt = Optional.empty();
+
         private Optional<Double> creditReserved = Optional.empty();
 
         private Optional<Double> creditRemaining = Optional.empty();
@@ -541,6 +564,7 @@ public final class FeatureEntitlement {
             creditId(other.getCreditId());
             creditRemaining(other.getCreditRemaining());
             creditReserved(other.getCreditReserved());
+            creditResetAt(other.getCreditResetAt());
             creditSettled(other.getCreditSettled());
             creditTotal(other.getCreditTotal());
             creditUsed(other.getCreditUsed());
@@ -613,7 +637,7 @@ public final class FeatureEntitlement {
         }
 
         /**
-         * <p>If the company has a numeric entitlement for this feature, the current usage amount</p>
+         * <p>If the company has a numeric entitlement for this feature, the current usage amount. Deprecated for credit-based entitlements, where it counts events over metric_period rather than credits; use credit_used instead</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -623,7 +647,7 @@ public final class FeatureEntitlement {
         }
 
         /**
-         * <p>If the company has a numeric entitlement for this feature, the current usage amount</p>
+         * <p>If the company has a numeric entitlement for this feature, the current usage amount. Deprecated for credit-based entitlements, where it counts events over metric_period rather than credits; use credit_used instead</p>
          */
         @java.lang.Override
         @JsonSetter(value = "usage", nulls = Nulls.SKIP)
@@ -673,7 +697,7 @@ public final class FeatureEntitlement {
         }
 
         /**
-         * <p>For event-based feature entitlements that have a monthly period, whether that monthly reset is based on the calendar month or a billing cycle</p>
+         * <p>For event-based feature entitlements that have a monthly period, whether that monthly reset is based on the calendar month or a billing cycle. Deprecated for credit-based entitlements, whose period is not tied to the credit grant; use credit_reset_at instead</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -683,7 +707,7 @@ public final class FeatureEntitlement {
         }
 
         /**
-         * <p>For event-based feature entitlements that have a monthly period, whether that monthly reset is based on the calendar month or a billing cycle</p>
+         * <p>For event-based feature entitlements that have a monthly period, whether that monthly reset is based on the calendar month or a billing cycle. Deprecated for credit-based entitlements, whose period is not tied to the credit grant; use credit_reset_at instead</p>
          */
         @java.lang.Override
         @JsonSetter(value = "month_reset", nulls = Nulls.SKIP)
@@ -693,7 +717,7 @@ public final class FeatureEntitlement {
         }
 
         /**
-         * <p>For event-based feature entitlements, when the usage period will reset</p>
+         * <p>For event-based feature entitlements, when the usage period will reset. Not meaningful for credit-based entitlements, whose period is not tied to the credit grant; use credit_reset_at instead</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -703,7 +727,7 @@ public final class FeatureEntitlement {
         }
 
         /**
-         * <p>For event-based feature entitlements, when the usage period will reset</p>
+         * <p>For event-based feature entitlements, when the usage period will reset. Not meaningful for credit-based entitlements, whose period is not tied to the credit grant; use credit_reset_at instead</p>
          */
         @java.lang.Override
         @JsonSetter(value = "metric_reset_at", nulls = Nulls.SKIP)
@@ -713,7 +737,7 @@ public final class FeatureEntitlement {
         }
 
         /**
-         * <p>For event-based feature entitlements, the period over which usage is tracked</p>
+         * <p>For event-based feature entitlements, the period over which usage is tracked. Deprecated for credit-based entitlements, whose period is not tied to the credit grant; use credit_reset_at instead</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -723,7 +747,7 @@ public final class FeatureEntitlement {
         }
 
         /**
-         * <p>For event-based feature entitlements, the period over which usage is tracked</p>
+         * <p>For event-based feature entitlements, the period over which usage is tracked. Deprecated for credit-based entitlements, whose period is not tied to the credit grant; use credit_reset_at instead</p>
          */
         @java.lang.Override
         @JsonSetter(value = "metric_period", nulls = Nulls.SKIP)
@@ -829,6 +853,26 @@ public final class FeatureEntitlement {
         @JsonSetter(value = "credit_settled", nulls = Nulls.SKIP)
         public _FinalStage creditSettled(Optional<Double> creditSettled) {
             this.creditSettled = creditSettled;
+            return this;
+        }
+
+        /**
+         * <p>If the company has a credit-based entitlement for this feature, when a plan or add-on grant next replenishes the credit. Null when no plan or add-on grant for the credit renews</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage creditResetAt(OffsetDateTime creditResetAt) {
+            this.creditResetAt = Optional.ofNullable(creditResetAt);
+            return this;
+        }
+
+        /**
+         * <p>If the company has a credit-based entitlement for this feature, when a plan or add-on grant next replenishes the credit. Null when no plan or add-on grant for the credit renews</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "credit_reset_at", nulls = Nulls.SKIP)
+        public _FinalStage creditResetAt(Optional<OffsetDateTime> creditResetAt) {
+            this.creditResetAt = creditResetAt;
             return this;
         }
 
@@ -940,6 +984,7 @@ public final class FeatureEntitlement {
                     creditId,
                     creditRemaining,
                     creditReserved,
+                    creditResetAt,
                     creditSettled,
                     creditTotal,
                     creditUsed,
@@ -965,6 +1010,7 @@ public final class FeatureEntitlement {
                     || key.equalsIgnoreCase("credit_id")
                     || key.equalsIgnoreCase("credit_remaining")
                     || key.equalsIgnoreCase("credit_reserved")
+                    || key.equalsIgnoreCase("credit_reset_at")
                     || key.equalsIgnoreCase("credit_settled")
                     || key.equalsIgnoreCase("credit_total")
                     || key.equalsIgnoreCase("credit_used")

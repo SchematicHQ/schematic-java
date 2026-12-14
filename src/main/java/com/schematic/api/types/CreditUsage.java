@@ -12,6 +12,7 @@ import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.schematic.api.core.ObjectMappers;
+import java.time.OffsetDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -28,6 +29,8 @@ public final class CreditUsage {
     private final Optional<List<CreditGrantDetail>> creditGrantDetails;
 
     private final Optional<Double> creditRemaining;
+
+    private final Optional<OffsetDateTime> creditResetAt;
 
     private final Optional<Double> creditTotal;
 
@@ -46,6 +49,7 @@ public final class CreditUsage {
             Optional<Map<String, Double>> creditGrantCounts,
             Optional<List<CreditGrantDetail>> creditGrantDetails,
             Optional<Double> creditRemaining,
+            Optional<OffsetDateTime> creditResetAt,
             Optional<Double> creditTotal,
             Optional<String> creditTypeIcon,
             Optional<String> creditTypeName,
@@ -56,6 +60,7 @@ public final class CreditUsage {
         this.creditGrantCounts = creditGrantCounts;
         this.creditGrantDetails = creditGrantDetails;
         this.creditRemaining = creditRemaining;
+        this.creditResetAt = creditResetAt;
         this.creditTotal = creditTotal;
         this.creditTypeIcon = creditTypeIcon;
         this.creditTypeName = creditTypeName;
@@ -82,6 +87,11 @@ public final class CreditUsage {
     @JsonProperty("credit_remaining")
     public Optional<Double> getCreditRemaining() {
         return creditRemaining;
+    }
+
+    @JsonProperty("credit_reset_at")
+    public Optional<OffsetDateTime> getCreditResetAt() {
+        return creditResetAt;
     }
 
     @JsonProperty("credit_total")
@@ -125,6 +135,7 @@ public final class CreditUsage {
                 && creditGrantCounts.equals(other.creditGrantCounts)
                 && creditGrantDetails.equals(other.creditGrantDetails)
                 && creditRemaining.equals(other.creditRemaining)
+                && creditResetAt.equals(other.creditResetAt)
                 && creditTotal.equals(other.creditTotal)
                 && creditTypeIcon.equals(other.creditTypeIcon)
                 && creditTypeName.equals(other.creditTypeName)
@@ -139,6 +150,7 @@ public final class CreditUsage {
                 this.creditGrantCounts,
                 this.creditGrantDetails,
                 this.creditRemaining,
+                this.creditResetAt,
                 this.creditTotal,
                 this.creditTypeIcon,
                 this.creditTypeName,
@@ -165,6 +177,8 @@ public final class CreditUsage {
 
         private Optional<Double> creditRemaining = Optional.empty();
 
+        private Optional<OffsetDateTime> creditResetAt = Optional.empty();
+
         private Optional<Double> creditTotal = Optional.empty();
 
         private Optional<String> creditTypeIcon = Optional.empty();
@@ -184,6 +198,7 @@ public final class CreditUsage {
             creditGrantCounts(other.getCreditGrantCounts());
             creditGrantDetails(other.getCreditGrantDetails());
             creditRemaining(other.getCreditRemaining());
+            creditResetAt(other.getCreditResetAt());
             creditTotal(other.getCreditTotal());
             creditTypeIcon(other.getCreditTypeIcon());
             creditTypeName(other.getCreditTypeName());
@@ -233,6 +248,17 @@ public final class CreditUsage {
 
         public Builder creditRemaining(Double creditRemaining) {
             this.creditRemaining = Optional.ofNullable(creditRemaining);
+            return this;
+        }
+
+        @JsonSetter(value = "credit_reset_at", nulls = Nulls.SKIP)
+        public Builder creditResetAt(Optional<OffsetDateTime> creditResetAt) {
+            this.creditResetAt = creditResetAt;
+            return this;
+        }
+
+        public Builder creditResetAt(OffsetDateTime creditResetAt) {
+            this.creditResetAt = Optional.ofNullable(creditResetAt);
             return this;
         }
 
@@ -297,6 +323,7 @@ public final class CreditUsage {
                     creditGrantCounts,
                     creditGrantDetails,
                     creditRemaining,
+                    creditResetAt,
                     creditTotal,
                     creditTypeIcon,
                     creditTypeName,
@@ -311,6 +338,7 @@ public final class CreditUsage {
                     || key.equalsIgnoreCase("credit_grant_counts")
                     || key.equalsIgnoreCase("credit_grant_details")
                     || key.equalsIgnoreCase("credit_remaining")
+                    || key.equalsIgnoreCase("credit_reset_at")
                     || key.equalsIgnoreCase("credit_total")
                     || key.equalsIgnoreCase("credit_type_icon")
                     || key.equalsIgnoreCase("credit_type_name")

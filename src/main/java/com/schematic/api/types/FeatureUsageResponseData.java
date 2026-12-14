@@ -41,6 +41,8 @@ public final class FeatureUsageResponseData {
 
     private final Optional<Double> creditRemaining;
 
+    private final Optional<OffsetDateTime> creditResetAt;
+
     private final Optional<Double> creditTotal;
 
     private final Optional<String> creditTypeIcon;
@@ -107,6 +109,7 @@ public final class FeatureUsageResponseData {
             Optional<List<CreditGrantDetail>> creditGrantDetails,
             Optional<BillingCreditGrantReason> creditGrantReason,
             Optional<Double> creditRemaining,
+            Optional<OffsetDateTime> creditResetAt,
             Optional<Double> creditTotal,
             Optional<String> creditTypeIcon,
             Optional<CreditUsageAggregation> creditUsageAggregation,
@@ -144,6 +147,7 @@ public final class FeatureUsageResponseData {
         this.creditGrantDetails = creditGrantDetails;
         this.creditGrantReason = creditGrantReason;
         this.creditRemaining = creditRemaining;
+        this.creditResetAt = creditResetAt;
         this.creditTotal = creditTotal;
         this.creditTypeIcon = creditTypeIcon;
         this.creditUsageAggregation = creditUsageAggregation;
@@ -232,6 +236,14 @@ public final class FeatureUsageResponseData {
     @JsonProperty("credit_remaining")
     public Optional<Double> getCreditRemaining() {
         return creditRemaining;
+    }
+
+    /**
+     * @return For credit-based entitlements, when a plan or add-on grant next replenishes the credit. Null when no plan or add-on grant for the credit renews.
+     */
+    @JsonProperty("credit_reset_at")
+    public Optional<OffsetDateTime> getCreditResetAt() {
+        return creditResetAt;
     }
 
     /**
@@ -332,7 +344,7 @@ public final class FeatureUsageResponseData {
     }
 
     /**
-     * @return The time at which the metric will reset.
+     * @return The time at which the metric will reset. Not meaningful for credit-based entitlements, whose metric period is not tied to the credit grant; use credit_reset_at instead.
      */
     @JsonProperty("metric_reset_at")
     public Optional<OffsetDateTime> getMetricResetAt() {
@@ -340,7 +352,7 @@ public final class FeatureUsageResponseData {
     }
 
     /**
-     * @return If the period is current_month, when the month resets.
+     * @return If the period is current_month, when the month resets. Deprecated for credit-based entitlements, whose metric period is not tied to the credit grant; use credit_reset_at instead.
      */
     @JsonProperty("month_reset")
     public Optional<MetricPeriodMonthReset> getMonthReset() {
@@ -369,7 +381,7 @@ public final class FeatureUsageResponseData {
     }
 
     /**
-     * @return The period over which usage is measured.
+     * @return The period over which usage is measured. Deprecated for credit-based entitlements, whose metric period is not tied to the credit grant; use credit_reset_at instead.
      */
     @JsonProperty("period")
     public Optional<MetricPeriod> getPeriod() {
@@ -438,6 +450,7 @@ public final class FeatureUsageResponseData {
                 && creditGrantDetails.equals(other.creditGrantDetails)
                 && creditGrantReason.equals(other.creditGrantReason)
                 && creditRemaining.equals(other.creditRemaining)
+                && creditResetAt.equals(other.creditResetAt)
                 && creditTotal.equals(other.creditTotal)
                 && creditTypeIcon.equals(other.creditTypeIcon)
                 && creditUsageAggregation.equals(other.creditUsageAggregation)
@@ -479,6 +492,7 @@ public final class FeatureUsageResponseData {
                 this.creditGrantDetails,
                 this.creditGrantReason,
                 this.creditRemaining,
+                this.creditResetAt,
                 this.creditTotal,
                 this.creditTypeIcon,
                 this.creditUsageAggregation,
@@ -586,6 +600,13 @@ public final class FeatureUsageResponseData {
         _FinalStage creditRemaining(Double creditRemaining);
 
         /**
+         * <p>For credit-based entitlements, when a plan or add-on grant next replenishes the credit. Null when no plan or add-on grant for the credit renews.</p>
+         */
+        _FinalStage creditResetAt(Optional<OffsetDateTime> creditResetAt);
+
+        _FinalStage creditResetAt(OffsetDateTime creditResetAt);
+
+        /**
          * <p>Deprecated: Use credit_remaining instead.</p>
          */
         _FinalStage creditTotal(Optional<Double> creditTotal);
@@ -661,14 +682,14 @@ public final class FeatureUsageResponseData {
         _FinalStage isUnlimited(Boolean isUnlimited);
 
         /**
-         * <p>The time at which the metric will reset.</p>
+         * <p>The time at which the metric will reset. Not meaningful for credit-based entitlements, whose metric period is not tied to the credit grant; use credit_reset_at instead.</p>
          */
         _FinalStage metricResetAt(Optional<OffsetDateTime> metricResetAt);
 
         _FinalStage metricResetAt(OffsetDateTime metricResetAt);
 
         /**
-         * <p>If the period is current_month, when the month resets.</p>
+         * <p>If the period is current_month, when the month resets. Deprecated for credit-based entitlements, whose metric period is not tied to the credit grant; use credit_reset_at instead.</p>
          */
         _FinalStage monthReset(Optional<MetricPeriodMonthReset> monthReset);
 
@@ -693,7 +714,7 @@ public final class FeatureUsageResponseData {
         _FinalStage percentUsed(Double percentUsed);
 
         /**
-         * <p>The period over which usage is measured.</p>
+         * <p>The period over which usage is measured. Deprecated for credit-based entitlements, whose metric period is not tied to the credit grant; use credit_reset_at instead.</p>
          */
         _FinalStage period(Optional<MetricPeriod> period);
 
@@ -795,6 +816,8 @@ public final class FeatureUsageResponseData {
 
         private Optional<Double> creditTotal = Optional.empty();
 
+        private Optional<OffsetDateTime> creditResetAt = Optional.empty();
+
         private Optional<Double> creditRemaining = Optional.empty();
 
         private Optional<BillingCreditGrantReason> creditGrantReason = Optional.empty();
@@ -824,6 +847,7 @@ public final class FeatureUsageResponseData {
             creditGrantDetails(other.getCreditGrantDetails());
             creditGrantReason(other.getCreditGrantReason());
             creditRemaining(other.getCreditRemaining());
+            creditResetAt(other.getCreditResetAt());
             creditTotal(other.getCreditTotal());
             creditTypeIcon(other.getCreditTypeIcon());
             creditUsageAggregation(other.getCreditUsageAggregation());
@@ -996,7 +1020,7 @@ public final class FeatureUsageResponseData {
         }
 
         /**
-         * <p>The period over which usage is measured.</p>
+         * <p>The period over which usage is measured. Deprecated for credit-based entitlements, whose metric period is not tied to the credit grant; use credit_reset_at instead.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1006,7 +1030,7 @@ public final class FeatureUsageResponseData {
         }
 
         /**
-         * <p>The period over which usage is measured.</p>
+         * <p>The period over which usage is measured. Deprecated for credit-based entitlements, whose metric period is not tied to the credit grant; use credit_reset_at instead.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "period", nulls = Nulls.SKIP)
@@ -1069,7 +1093,7 @@ public final class FeatureUsageResponseData {
         }
 
         /**
-         * <p>If the period is current_month, when the month resets.</p>
+         * <p>If the period is current_month, when the month resets. Deprecated for credit-based entitlements, whose metric period is not tied to the credit grant; use credit_reset_at instead.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1079,7 +1103,7 @@ public final class FeatureUsageResponseData {
         }
 
         /**
-         * <p>If the period is current_month, when the month resets.</p>
+         * <p>If the period is current_month, when the month resets. Deprecated for credit-based entitlements, whose metric period is not tied to the credit grant; use credit_reset_at instead.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "month_reset", nulls = Nulls.SKIP)
@@ -1089,7 +1113,7 @@ public final class FeatureUsageResponseData {
         }
 
         /**
-         * <p>The time at which the metric will reset.</p>
+         * <p>The time at which the metric will reset. Not meaningful for credit-based entitlements, whose metric period is not tied to the credit grant; use credit_reset_at instead.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1099,7 +1123,7 @@ public final class FeatureUsageResponseData {
         }
 
         /**
-         * <p>The time at which the metric will reset.</p>
+         * <p>The time at which the metric will reset. Not meaningful for credit-based entitlements, whose metric period is not tied to the credit grant; use credit_reset_at instead.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "metric_reset_at", nulls = Nulls.SKIP)
@@ -1327,6 +1351,26 @@ public final class FeatureUsageResponseData {
             return this;
         }
 
+        /**
+         * <p>For credit-based entitlements, when a plan or add-on grant next replenishes the credit. Null when no plan or add-on grant for the credit renews.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage creditResetAt(OffsetDateTime creditResetAt) {
+            this.creditResetAt = Optional.ofNullable(creditResetAt);
+            return this;
+        }
+
+        /**
+         * <p>For credit-based entitlements, when a plan or add-on grant next replenishes the credit. Null when no plan or add-on grant for the credit renews.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "credit_reset_at", nulls = Nulls.SKIP)
+        public _FinalStage creditResetAt(Optional<OffsetDateTime> creditResetAt) {
+            this.creditResetAt = creditResetAt;
+            return this;
+        }
+
         @java.lang.Override
         public _FinalStage creditRemaining(Double creditRemaining) {
             this.creditRemaining = Optional.ofNullable(creditRemaining);
@@ -1451,6 +1495,7 @@ public final class FeatureUsageResponseData {
                     creditGrantDetails,
                     creditGrantReason,
                     creditRemaining,
+                    creditResetAt,
                     creditTotal,
                     creditTypeIcon,
                     creditUsageAggregation,
@@ -1492,6 +1537,7 @@ public final class FeatureUsageResponseData {
                     || key.equalsIgnoreCase("credit_grant_details")
                     || key.equalsIgnoreCase("credit_grant_reason")
                     || key.equalsIgnoreCase("credit_remaining")
+                    || key.equalsIgnoreCase("credit_reset_at")
                     || key.equalsIgnoreCase("credit_total")
                     || key.equalsIgnoreCase("credit_type_icon")
                     || key.equalsIgnoreCase("credit_usage_aggregation")
