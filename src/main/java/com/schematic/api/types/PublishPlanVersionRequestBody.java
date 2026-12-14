@@ -177,7 +177,7 @@ public final class PublishPlanVersionRequestBody {
     }
 
     /**
-     * @return The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date, and requires billing_cycle_anchor. A future date, at most a year away, holds the publish: the company stays on its current plan, and the subscription starts on that date, renews one billing period later and sends its first invoice then. A future date takes no billing_cycle_anchor, prorate_first_period, trial or charge_automatically, and needs a company with no subscription. Only honored on a first publish that starts a subscription.
+     * @return The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date, and requires billing_cycle_anchor. A future date, at most a year away, holds the publish: the company stays on its current plan, and the subscription starts on that date, renews one billing period later and sends its first invoice then. A future date takes no billing_cycle_anchor, prorate_first_period, trial or charge_automatically, and needs a company with no subscription. For a plan billed by Schematic a future date is moved to 00:00 UTC on its day and takes no discounts. Only honored on a first publish that starts a subscription.
      */
     @JsonProperty("billing_start_date")
     public Optional<OffsetDateTime> getBillingStartDate() {
@@ -462,7 +462,7 @@ public final class PublishPlanVersionRequestBody {
         _FinalStage billingEntityId(String billingEntityId);
 
         /**
-         * <p>The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date, and requires billing_cycle_anchor. A future date, at most a year away, holds the publish: the company stays on its current plan, and the subscription starts on that date, renews one billing period later and sends its first invoice then. A future date takes no billing_cycle_anchor, prorate_first_period, trial or charge_automatically, and needs a company with no subscription. Only honored on a first publish that starts a subscription.</p>
+         * <p>The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date, and requires billing_cycle_anchor. A future date, at most a year away, holds the publish: the company stays on its current plan, and the subscription starts on that date, renews one billing period later and sends its first invoice then. A future date takes no billing_cycle_anchor, prorate_first_period, trial or charge_automatically, and needs a company with no subscription. For a plan billed by Schematic a future date is moved to 00:00 UTC on its day and takes no discounts. Only honored on a first publish that starts a subscription.</p>
          */
         _FinalStage billingStartDate(Optional<OffsetDateTime> billingStartDate);
 
@@ -1072,7 +1072,7 @@ public final class PublishPlanVersionRequestBody {
         }
 
         /**
-         * <p>The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date, and requires billing_cycle_anchor. A future date, at most a year away, holds the publish: the company stays on its current plan, and the subscription starts on that date, renews one billing period later and sends its first invoice then. A future date takes no billing_cycle_anchor, prorate_first_period, trial or charge_automatically, and needs a company with no subscription. Only honored on a first publish that starts a subscription.</p>
+         * <p>The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date, and requires billing_cycle_anchor. A future date, at most a year away, holds the publish: the company stays on its current plan, and the subscription starts on that date, renews one billing period later and sends its first invoice then. A future date takes no billing_cycle_anchor, prorate_first_period, trial or charge_automatically, and needs a company with no subscription. For a plan billed by Schematic a future date is moved to 00:00 UTC on its day and takes no discounts. Only honored on a first publish that starts a subscription.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1082,7 +1082,7 @@ public final class PublishPlanVersionRequestBody {
         }
 
         /**
-         * <p>The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date, and requires billing_cycle_anchor. A future date, at most a year away, holds the publish: the company stays on its current plan, and the subscription starts on that date, renews one billing period later and sends its first invoice then. A future date takes no billing_cycle_anchor, prorate_first_period, trial or charge_automatically, and needs a company with no subscription. Only honored on a first publish that starts a subscription.</p>
+         * <p>The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date, and requires billing_cycle_anchor. A future date, at most a year away, holds the publish: the company stays on its current plan, and the subscription starts on that date, renews one billing period later and sends its first invoice then. A future date takes no billing_cycle_anchor, prorate_first_period, trial or charge_automatically, and needs a company with no subscription. For a plan billed by Schematic a future date is moved to 00:00 UTC on its day and takes no discounts. Only honored on a first publish that starts a subscription.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "billing_start_date", nulls = Nulls.SKIP)
