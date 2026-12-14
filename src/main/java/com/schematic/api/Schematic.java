@@ -1136,8 +1136,8 @@ public final class Schematic extends BaseSchematic implements AutoCloseable {
         }
         return PrewarmCompanyResolver.resolve(
                 company,
-                dataStreamClient::getCachedCompany,
-                dataStreamClient::getCompany,
+                dataStreamClient::getCachedCompanyWithoutParent,
+                dataStreamClient::getCompanyWithoutParent,
                 prewarmResolveTimeout,
                 CreditLeaseDefaults.PREWARM_POLL_INTERVAL,
                 () -> closing,

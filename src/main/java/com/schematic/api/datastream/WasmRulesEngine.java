@@ -52,6 +52,7 @@ public class WasmRulesEngine implements RulesEngine {
     private ExportFunction allocFn;
     private ExportFunction deallocFn;
     private ExportFunction checkFlagFn;
+    private ExportFunction mergeParentFn;
     private ExportFunction setTimeFn;
     private ExportFunction getResultJsonFn;
     private ExportFunction getResultJsonLengthFn;
@@ -116,6 +117,13 @@ public class WasmRulesEngine implements RulesEngine {
             } catch (Exception e) {
                 setTimeFn = null;
             }
+            // Optional: engines before 0.12.0 lack it and silently ignore a "parent" in the
+            // check envelope, so a child must not be evaluated against them.
+            try {
+                mergeParentFn = instance.export("mergeParentCombined");
+            } catch (Exception e) {
+                mergeParentFn = null;
+            }
             getResultJsonFn = instance.export("getResultJson");
             getResultJsonLengthFn = instance.export("getResultJsonLength");
 
@@ -165,8 +173,24 @@ public class WasmRulesEngine implements RulesEngine {
     }
 
     @Override
+    public boolean canMergeParent() {
+        return initialized && mergeParentFn != null;
+    }
+
+    @Override
     public RulesengineCheckFlagResult checkFlag(
             RulesengineFlag flag, RulesengineCompany company, RulesengineUser user, CheckFlagOptions options)
+            throws Exception {
+        return checkFlag(flag, company, user, options, null);
+    }
+
+    @Override
+    public RulesengineCheckFlagResult checkFlag(
+            RulesengineFlag flag,
+            RulesengineCompany company,
+            RulesengineUser user,
+            CheckFlagOptions options,
+            RulesengineCompany parent)
             throws Exception {
         if (!initialized) {
             throw new IllegalStateException("WASM rules engine not initialized");
@@ -191,9 +215,16 @@ public class WasmRulesEngine implements RulesEngine {
         if (preflight != null) {
             envelope.set("options", preflight);
         }
+        if (parent != null) {
+            if (mergeParentFn == null) {
+                throw new UnsupportedOperationException(
+                        "The rules engine predates parent companies and cannot pool parent credits");
+            }
+            envelope.set("parent", sanitize(mapper.valueToTree(parent), "company"));
+        }
 
         String inputJson = mapper.writeValueAsString(envelope);
-        String resultJson = callWasm(inputJson);
+        String resultJson = callWasm(checkFlagFn, "checkFlagCombined", inputJson);
 
         // WASM returns camelCase JSON; generated types expect snake_case.
         // Convert keys before deserializing.
@@ -201,6 +232,25 @@ public class WasmRulesEngine implements RulesEngine {
         JsonNode snakeNode = camelToSnakeKeys(camelNode);
 
         return mapper.treeToValue(snakeNode, RulesengineCheckFlagResult.class);
+    }
+
+    @Override
+    public RulesengineCompany mergeParent(RulesengineCompany company, RulesengineCompany parent) throws Exception {
+        if (!initialized) {
+            throw new IllegalStateException("WASM rules engine not initialized");
+        }
+        if (mergeParentFn == null) {
+            throw new UnsupportedOperationException(
+                    "The rules engine predates parent companies and cannot pool parent credits");
+        }
+
+        ObjectMapper mapper = ObjectMappers.JSON_MAPPER;
+        ObjectNode envelope = mapper.createObjectNode();
+        envelope.set("company", sanitize(mapper.valueToTree(company), "company"));
+        envelope.set("parent", sanitize(mapper.valueToTree(parent), "company"));
+
+        String resultJson = callWasm(mergeParentFn, "mergeParentCombined", mapper.writeValueAsString(envelope));
+        return mapper.readValue(resultJson, RulesengineCompany.class);
     }
 
     /**
@@ -256,7 +306,7 @@ public class WasmRulesEngine implements RulesEngine {
      * uses shared linear memory — concurrent calls would corrupt each other's data.
      * Under high concurrency, flag evaluations are serialized through this lock.
      */
-    private synchronized String callWasm(String inputJson) {
+    private synchronized String callWasm(ExportFunction fn, String name, String inputJson) {
         byte[] data = inputJson.getBytes(StandardCharsets.UTF_8);
         int length = data.length;
 
@@ -272,11 +322,11 @@ public class WasmRulesEngine implements RulesEngine {
                 setTimeFn.apply(System.currentTimeMillis());
             }
 
-            long[] checkResult = checkFlagFn.apply(ptr, length);
-            int resultLen = (int) checkResult[0];
+            long[] callResult = fn.apply(ptr, length);
+            int resultLen = (int) callResult[0];
 
             if (resultLen < 0) {
-                throw new RuntimeException("WASM checkFlagCombined returned error code: " + resultLen);
+                throw new RuntimeException("WASM " + name + " returned error code: " + resultLen);
             }
 
             long[] resultPtrArr = getResultJsonFn.apply();
