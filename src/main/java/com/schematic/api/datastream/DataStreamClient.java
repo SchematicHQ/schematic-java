@@ -61,9 +61,6 @@ public class DataStreamClient implements Closeable {
     // lookup, so a parent is subscribed to and read from the cache this way.
     private static final String COMPANY_ID_KEY = "id";
     private static final String COMPANY_ID_PREFIX = "comp_";
-    // The generated company model has no parent_id yet, so it rides in additionalProperties.
-    // Regeneration should add the field.
-    private static final String PARENT_ID_PROPERTY = "parent_id";
 
     private final DatastreamOptions options;
     private final String apiKey;
@@ -1282,8 +1279,7 @@ public class DataStreamClient implements Closeable {
         if (company == null) {
             return null;
         }
-        Object parentId = company.getAdditionalProperties().get(PARENT_ID_PROPERTY);
-        return parentId instanceof String && !((String) parentId).isEmpty() ? (String) parentId : null;
+        return company.getParentId().filter(id -> !id.isEmpty()).orElse(null);
     }
 
     private static String companyIdFromKeys(Map<String, String> keys) {
