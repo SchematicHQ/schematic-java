@@ -1,7 +1,7 @@
 {
   "cliVersion": "5.215.1",
   "generatorName": "fernapi/fern-java-sdk",
-  "generatorVersion": "4.39.0",
+  "generatorVersion": "4.39.1",
   "generatorConfig": {
     "client-class-name": "BaseSchematic",
     "generate-unknown-as-json-node": true,
@@ -15,10 +15,10 @@
       "testImplementation com.github.codemonstur:embedded-redis:1.4.3"
     ]
   },
-  "originGitCommit": "f598fba154713c346f72d16e2bbc32e2b4e8b8f1",
+  "originGitCommit": "5d9e22eb8ea4ef9ca60de9000c833771615b8cf7",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
-  "requestedVersion": "1.6.13",
+  "requestedVersion": "1.6.14",
   "ciProvider": "github",
-  "sdkVersion": "1.6.13"
+  "sdkVersion": "1.6.14"
 }

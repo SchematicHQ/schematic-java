@@ -64,6 +64,8 @@ public final class BillingCreditView {
 
     private final Optional<String> singularName;
 
+    private final boolean unpriced;
+
     private final OffsetDateTime updatedAt;
 
     private final Map<String, Object> additionalProperties;
@@ -89,6 +91,7 @@ public final class BillingCreditView {
             Optional<String> pricePerUnitDecimal,
             Optional<BillingProductRecordResponseData> product,
             Optional<String> singularName,
+            boolean unpriced,
             OffsetDateTime updatedAt,
             Map<String, Object> additionalProperties) {
         this.accountId = accountId;
@@ -111,6 +114,7 @@ public final class BillingCreditView {
         this.pricePerUnitDecimal = pricePerUnitDecimal;
         this.product = product;
         this.singularName = singularName;
+        this.unpriced = unpriced;
         this.updatedAt = updatedAt;
         this.additionalProperties = additionalProperties;
     }
@@ -215,6 +219,11 @@ public final class BillingCreditView {
         return singularName;
     }
 
+    @JsonProperty("unpriced")
+    public boolean getUnpriced() {
+        return unpriced;
+    }
+
     @JsonProperty("updated_at")
     public OffsetDateTime getUpdatedAt() {
         return updatedAt;
@@ -252,6 +261,7 @@ public final class BillingCreditView {
                 && pricePerUnitDecimal.equals(other.pricePerUnitDecimal)
                 && product.equals(other.product)
                 && singularName.equals(other.singularName)
+                && unpriced == other.unpriced
                 && updatedAt.equals(other.updatedAt);
     }
 
@@ -278,6 +288,7 @@ public final class BillingCreditView {
                 this.pricePerUnitDecimal,
                 this.product,
                 this.singularName,
+                this.unpriced,
                 this.updatedAt);
     }
 
@@ -333,7 +344,11 @@ public final class BillingCreditView {
     }
 
     public interface NameStage {
-        UpdatedAtStage name(@NotNull String name);
+        UnpricedStage name(@NotNull String name);
+    }
+
+    public interface UnpricedStage {
+        UpdatedAtStage unpriced(boolean unpriced);
     }
 
     public interface UpdatedAtStage {
@@ -399,6 +414,7 @@ public final class BillingCreditView {
                     IdStage,
                     LedgerAuthorityStage,
                     NameStage,
+                    UnpricedStage,
                     UpdatedAtStage,
                     _FinalStage {
         private String accountId;
@@ -422,6 +438,8 @@ public final class BillingCreditView {
         private BillingCreditLedgerAuthority ledgerAuthority;
 
         private String name;
+
+        private boolean unpriced;
 
         private OffsetDateTime updatedAt;
 
@@ -469,6 +487,7 @@ public final class BillingCreditView {
             pricePerUnitDecimal(other.getPricePerUnitDecimal());
             product(other.getProduct());
             singularName(other.getSingularName());
+            unpriced(other.getUnpriced());
             updatedAt(other.getUpdatedAt());
             return this;
         }
@@ -546,8 +565,15 @@ public final class BillingCreditView {
 
         @java.lang.Override
         @JsonSetter("name")
-        public UpdatedAtStage name(@NotNull String name) {
+        public UnpricedStage name(@NotNull String name) {
             this.name = Objects.requireNonNull(name, "name must not be null");
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter("unpriced")
+        public UpdatedAtStage unpriced(boolean unpriced) {
+            this.unpriced = unpriced;
             return this;
         }
 
@@ -709,6 +735,7 @@ public final class BillingCreditView {
                     pricePerUnitDecimal,
                     product,
                     singularName,
+                    unpriced,
                     updatedAt,
                     additionalProperties);
         }
@@ -735,6 +762,7 @@ public final class BillingCreditView {
                     || key.equalsIgnoreCase("price_per_unit_decimal")
                     || key.equalsIgnoreCase("product")
                     || key.equalsIgnoreCase("singular_name")
+                    || key.equalsIgnoreCase("unpriced")
                     || key.equalsIgnoreCase("updated_at")) {
                 return;
             }

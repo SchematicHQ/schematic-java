@@ -9,36 +9,58 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.schematic.api.core.ObjectMappers;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = ZuoraNotification.Builder.class)
 public final class ZuoraNotification {
-    private final OffsetDateTime createdAt;
+    private final Optional<OffsetDateTime> createdAt;
+
+    private final String event;
 
     private final String name;
 
-    private final String zuoraId;
+    private final boolean recorded;
+
+    private final boolean retired;
+
+    private final Optional<String> zuoraId;
 
     private final Map<String, Object> additionalProperties;
 
     private ZuoraNotification(
-            OffsetDateTime createdAt, String name, String zuoraId, Map<String, Object> additionalProperties) {
+            Optional<OffsetDateTime> createdAt,
+            String event,
+            String name,
+            boolean recorded,
+            boolean retired,
+            Optional<String> zuoraId,
+            Map<String, Object> additionalProperties) {
         this.createdAt = createdAt;
+        this.event = event;
         this.name = name;
+        this.recorded = recorded;
+        this.retired = retired;
         this.zuoraId = zuoraId;
         this.additionalProperties = additionalProperties;
     }
 
     @JsonProperty("created_at")
-    public OffsetDateTime getCreatedAt() {
+    public Optional<OffsetDateTime> getCreatedAt() {
         return createdAt;
+    }
+
+    @JsonProperty("event")
+    public String getEvent() {
+        return event;
     }
 
     @JsonProperty("name")
@@ -46,8 +68,18 @@ public final class ZuoraNotification {
         return name;
     }
 
+    @JsonProperty("recorded")
+    public boolean getRecorded() {
+        return recorded;
+    }
+
+    @JsonProperty("retired")
+    public boolean getRetired() {
+        return retired;
+    }
+
     @JsonProperty("zuora_id")
-    public String getZuoraId() {
+    public Optional<String> getZuoraId() {
         return zuoraId;
     }
 
@@ -63,12 +95,17 @@ public final class ZuoraNotification {
     }
 
     private boolean equalTo(ZuoraNotification other) {
-        return createdAt.equals(other.createdAt) && name.equals(other.name) && zuoraId.equals(other.zuoraId);
+        return createdAt.equals(other.createdAt)
+                && event.equals(other.event)
+                && name.equals(other.name)
+                && recorded == other.recorded
+                && retired == other.retired
+                && zuoraId.equals(other.zuoraId);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.createdAt, this.name, this.zuoraId);
+        return Objects.hash(this.createdAt, this.event, this.name, this.recorded, this.retired, this.zuoraId);
     }
 
     @java.lang.Override
@@ -76,22 +113,26 @@ public final class ZuoraNotification {
         return ObjectMappers.stringify(this);
     }
 
-    public static CreatedAtStage builder() {
+    public static EventStage builder() {
         return new Builder();
     }
 
-    public interface CreatedAtStage {
-        NameStage createdAt(@NotNull OffsetDateTime createdAt);
+    public interface EventStage {
+        NameStage event(@NotNull String event);
 
         Builder from(ZuoraNotification other);
     }
 
     public interface NameStage {
-        ZuoraIdStage name(@NotNull String name);
+        RecordedStage name(@NotNull String name);
     }
 
-    public interface ZuoraIdStage {
-        _FinalStage zuoraId(@NotNull String zuoraId);
+    public interface RecordedStage {
+        RetiredStage recorded(boolean recorded);
+    }
+
+    public interface RetiredStage {
+        _FinalStage retired(boolean retired);
     }
 
     public interface _FinalStage {
@@ -100,15 +141,29 @@ public final class ZuoraNotification {
         _FinalStage additionalProperty(String key, Object value);
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+        _FinalStage createdAt(Optional<OffsetDateTime> createdAt);
+
+        _FinalStage createdAt(OffsetDateTime createdAt);
+
+        _FinalStage zuoraId(Optional<String> zuoraId);
+
+        _FinalStage zuoraId(String zuoraId);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements CreatedAtStage, NameStage, ZuoraIdStage, _FinalStage {
-        private OffsetDateTime createdAt;
+    public static final class Builder implements EventStage, NameStage, RecordedStage, RetiredStage, _FinalStage {
+        private String event;
 
         private String name;
 
-        private String zuoraId;
+        private boolean recorded;
+
+        private boolean retired;
+
+        private Optional<String> zuoraId = Optional.empty();
+
+        private Optional<OffsetDateTime> createdAt = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -117,41 +172,80 @@ public final class ZuoraNotification {
         @java.lang.Override
         public Builder from(ZuoraNotification other) {
             createdAt(other.getCreatedAt());
+            event(other.getEvent());
             name(other.getName());
+            recorded(other.getRecorded());
+            retired(other.getRetired());
             zuoraId(other.getZuoraId());
             return this;
         }
 
         @java.lang.Override
-        @JsonSetter("created_at")
-        public NameStage createdAt(@NotNull OffsetDateTime createdAt) {
-            this.createdAt = Objects.requireNonNull(createdAt, "createdAt must not be null");
+        @JsonSetter("event")
+        public NameStage event(@NotNull String event) {
+            this.event = Objects.requireNonNull(event, "event must not be null");
             return this;
         }
 
         @java.lang.Override
         @JsonSetter("name")
-        public ZuoraIdStage name(@NotNull String name) {
+        public RecordedStage name(@NotNull String name) {
             this.name = Objects.requireNonNull(name, "name must not be null");
             return this;
         }
 
         @java.lang.Override
-        @JsonSetter("zuora_id")
-        public _FinalStage zuoraId(@NotNull String zuoraId) {
-            this.zuoraId = Objects.requireNonNull(zuoraId, "zuoraId must not be null");
+        @JsonSetter("recorded")
+        public RetiredStage recorded(boolean recorded) {
+            this.recorded = recorded;
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter("retired")
+        public _FinalStage retired(boolean retired) {
+            this.retired = retired;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage zuoraId(String zuoraId) {
+            this.zuoraId = Optional.ofNullable(zuoraId);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "zuora_id", nulls = Nulls.SKIP)
+        public _FinalStage zuoraId(Optional<String> zuoraId) {
+            this.zuoraId = zuoraId;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage createdAt(OffsetDateTime createdAt) {
+            this.createdAt = Optional.ofNullable(createdAt);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "created_at", nulls = Nulls.SKIP)
+        public _FinalStage createdAt(Optional<OffsetDateTime> createdAt) {
+            this.createdAt = createdAt;
             return this;
         }
 
         @java.lang.Override
         public ZuoraNotification build() {
-            return new ZuoraNotification(createdAt, name, zuoraId, additionalProperties);
+            return new ZuoraNotification(createdAt, event, name, recorded, retired, zuoraId, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("created_at")
+                    || key.equalsIgnoreCase("event")
                     || key.equalsIgnoreCase("name")
+                    || key.equalsIgnoreCase("recorded")
+                    || key.equalsIgnoreCase("retired")
                     || key.equalsIgnoreCase("zuora_id")) {
                 return;
             }

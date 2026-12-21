@@ -17,6 +17,7 @@ import com.schematic.api.resources.credits.requests.CreateBillingCreditRequestBo
 import com.schematic.api.resources.credits.requests.CreateCompanyCreditGrant;
 import com.schematic.api.resources.credits.requests.CreateCreditBundleRequestBody;
 import com.schematic.api.resources.credits.requests.CreateCreditSpendPolicyRequestBody;
+import com.schematic.api.resources.credits.requests.DeductCompanyCreditsRequestBody;
 import com.schematic.api.resources.credits.requests.DeleteBillingPlanCreditGrantRequest;
 import com.schematic.api.resources.credits.requests.ExtendCreditLeaseRequestBody;
 import com.schematic.api.resources.credits.requests.GetCreditBalanceTimeSeriesRequest;
@@ -48,6 +49,7 @@ import com.schematic.api.resources.credits.types.CreateBillingCreditResponse;
 import com.schematic.api.resources.credits.types.CreateBillingPlanCreditGrantResponse;
 import com.schematic.api.resources.credits.types.CreateCreditBundleResponse;
 import com.schematic.api.resources.credits.types.CreateCreditSpendPolicyResponse;
+import com.schematic.api.resources.credits.types.DeductCompanyCreditsResponse;
 import com.schematic.api.resources.credits.types.DeleteBillingPlanCreditGrantResponse;
 import com.schematic.api.resources.credits.types.DeleteCreditBundleResponse;
 import com.schematic.api.resources.credits.types.DeleteCreditSpendPolicyResponse;
@@ -291,6 +293,15 @@ public class CreditsClient {
     public CountBillingCreditsResponse countBillingCredits(
             CountBillingCreditsRequest request, RequestOptions requestOptions) {
         return this.rawClient.countBillingCredits(request, requestOptions).body();
+    }
+
+    public DeductCompanyCreditsResponse deductCompanyCredits(DeductCompanyCreditsRequestBody request) {
+        return this.rawClient.deductCompanyCredits(request).body();
+    }
+
+    public DeductCompanyCreditsResponse deductCompanyCredits(
+            DeductCompanyCreditsRequestBody request, RequestOptions requestOptions) {
+        return this.rawClient.deductCompanyCredits(request, requestOptions).body();
     }
 
     public ZeroOutGrantResponse zeroOutGrant(String grantId) {

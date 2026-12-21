@@ -25,6 +25,8 @@ public final class ZuoraIntegrationConfig {
 
     private final Optional<String> baseUrl;
 
+    private final Optional<ZuoraIntegrationConfigCalloutSetupError> calloutSetupError;
+
     private final Optional<String> calloutSigningSecretMasked;
 
     private final Optional<OffsetDateTime> calloutSigningSecretSetAt;
@@ -44,6 +46,7 @@ public final class ZuoraIntegrationConfig {
     private ZuoraIntegrationConfig(
             Optional<String> accountCompanyType,
             Optional<String> baseUrl,
+            Optional<ZuoraIntegrationConfigCalloutSetupError> calloutSetupError,
             Optional<String> calloutSigningSecretMasked,
             Optional<OffsetDateTime> calloutSigningSecretSetAt,
             Optional<String> childCompanyType,
@@ -54,6 +57,7 @@ public final class ZuoraIntegrationConfig {
             Map<String, Object> additionalProperties) {
         this.accountCompanyType = accountCompanyType;
         this.baseUrl = baseUrl;
+        this.calloutSetupError = calloutSetupError;
         this.calloutSigningSecretMasked = calloutSigningSecretMasked;
         this.calloutSigningSecretSetAt = calloutSigningSecretSetAt;
         this.childCompanyType = childCompanyType;
@@ -78,6 +82,14 @@ public final class ZuoraIntegrationConfig {
     @JsonProperty("base_url")
     public Optional<String> getBaseUrl() {
         return baseUrl;
+    }
+
+    /**
+     * @return Why the last attempt to create the payment and order callouts in Zuora failed; absent once one succeeds
+     */
+    @JsonProperty("callout_setup_error")
+    public Optional<ZuoraIntegrationConfigCalloutSetupError> getCalloutSetupError() {
+        return calloutSetupError;
     }
 
     /**
@@ -150,6 +162,7 @@ public final class ZuoraIntegrationConfig {
     private boolean equalTo(ZuoraIntegrationConfig other) {
         return accountCompanyType.equals(other.accountCompanyType)
                 && baseUrl.equals(other.baseUrl)
+                && calloutSetupError.equals(other.calloutSetupError)
                 && calloutSigningSecretMasked.equals(other.calloutSigningSecretMasked)
                 && calloutSigningSecretSetAt.equals(other.calloutSigningSecretSetAt)
                 && childCompanyType.equals(other.childCompanyType)
@@ -164,6 +177,7 @@ public final class ZuoraIntegrationConfig {
         return Objects.hash(
                 this.accountCompanyType,
                 this.baseUrl,
+                this.calloutSetupError,
                 this.calloutSigningSecretMasked,
                 this.calloutSigningSecretSetAt,
                 this.childCompanyType,
@@ -211,6 +225,13 @@ public final class ZuoraIntegrationConfig {
         _FinalStage baseUrl(Optional<String> baseUrl);
 
         _FinalStage baseUrl(String baseUrl);
+
+        /**
+         * <p>Why the last attempt to create the payment and order callouts in Zuora failed; absent once one succeeds</p>
+         */
+        _FinalStage calloutSetupError(Optional<ZuoraIntegrationConfigCalloutSetupError> calloutSetupError);
+
+        _FinalStage calloutSetupError(ZuoraIntegrationConfigCalloutSetupError calloutSetupError);
 
         /**
          * <p>The callout signing secret's first three characters followed by ten asterisks; absent when no secret is set</p>
@@ -271,6 +292,8 @@ public final class ZuoraIntegrationConfig {
 
         private Optional<String> calloutSigningSecretMasked = Optional.empty();
 
+        private Optional<ZuoraIntegrationConfigCalloutSetupError> calloutSetupError = Optional.empty();
+
         private Optional<String> baseUrl = Optional.empty();
 
         private Optional<String> accountCompanyType = Optional.empty();
@@ -283,6 +306,7 @@ public final class ZuoraIntegrationConfig {
         public Builder from(ZuoraIntegrationConfig other) {
             accountCompanyType(other.getAccountCompanyType());
             baseUrl(other.getBaseUrl());
+            calloutSetupError(other.getCalloutSetupError());
             calloutSigningSecretMasked(other.getCalloutSigningSecretMasked());
             calloutSigningSecretSetAt(other.getCalloutSigningSecretSetAt());
             childCompanyType(other.getChildCompanyType());
@@ -425,6 +449,26 @@ public final class ZuoraIntegrationConfig {
         }
 
         /**
+         * <p>Why the last attempt to create the payment and order callouts in Zuora failed; absent once one succeeds</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage calloutSetupError(ZuoraIntegrationConfigCalloutSetupError calloutSetupError) {
+            this.calloutSetupError = Optional.ofNullable(calloutSetupError);
+            return this;
+        }
+
+        /**
+         * <p>Why the last attempt to create the payment and order callouts in Zuora failed; absent once one succeeds</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "callout_setup_error", nulls = Nulls.SKIP)
+        public _FinalStage calloutSetupError(Optional<ZuoraIntegrationConfigCalloutSetupError> calloutSetupError) {
+            this.calloutSetupError = calloutSetupError;
+            return this;
+        }
+
+        /**
          * <p>REST endpoint of the connected Zuora tenant, such as https://rest.zuora.com</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -469,6 +513,7 @@ public final class ZuoraIntegrationConfig {
             return new ZuoraIntegrationConfig(
                     accountCompanyType,
                     baseUrl,
+                    calloutSetupError,
                     calloutSigningSecretMasked,
                     calloutSigningSecretSetAt,
                     childCompanyType,
@@ -483,6 +528,7 @@ public final class ZuoraIntegrationConfig {
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("account_company_type")
                     || key.equalsIgnoreCase("base_url")
+                    || key.equalsIgnoreCase("callout_setup_error")
                     || key.equalsIgnoreCase("callout_signing_secret_masked")
                     || key.equalsIgnoreCase("callout_signing_secret_set_at")
                     || key.equalsIgnoreCase("child_company_type")

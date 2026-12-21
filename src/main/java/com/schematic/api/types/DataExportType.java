@@ -18,6 +18,8 @@ public final class DataExportType {
 
     public static final DataExportType EVENT = new DataExportType(Value.EVENT, "event");
 
+    public static final DataExportType CONFIGURATION = new DataExportType(Value.CONFIGURATION, "configuration");
+
     public static final DataExportType CREDIT_LEDGER = new DataExportType(Value.CREDIT_LEDGER, "credit-ledger");
 
     private final Value value;
@@ -62,6 +64,8 @@ public final class DataExportType {
                 return visitor.visitAuditLog();
             case EVENT:
                 return visitor.visitEvent();
+            case CONFIGURATION:
+                return visitor.visitConfiguration();
             case CREDIT_LEDGER:
                 return visitor.visitCreditLedger();
             case UNKNOWN:
@@ -83,6 +87,8 @@ public final class DataExportType {
                 return AUDIT_LOG;
             case "event":
                 return EVENT;
+            case "configuration":
+                return CONFIGURATION;
             case "credit-ledger":
                 return CREDIT_LEDGER;
             default:
@@ -94,6 +100,8 @@ public final class DataExportType {
         AUDIT_LOG,
 
         COMPANY_FEATURE_USAGE,
+
+        CONFIGURATION,
 
         CREDIT_BALANCE,
 
@@ -110,6 +118,8 @@ public final class DataExportType {
         T visitAuditLog();
 
         T visitCompanyFeatureUsage();
+
+        T visitConfiguration();
 
         T visitCreditBalance();
 

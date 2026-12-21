@@ -30,6 +30,8 @@ public final class BillingInvoiceDetailResponseData {
 
     private final long amountRemaining;
 
+    private final Optional<String> billingProfileId;
+
     private final Optional<InvoiceCollectionState> collectionState;
 
     private final Optional<Collector> collector;
@@ -70,6 +72,10 @@ public final class BillingInvoiceDetailResponseData {
 
     private final BillingProviderType providerType;
 
+    private final Optional<BillingInvoiceReferenceResponseData> replacedBy;
+
+    private final Optional<BillingInvoiceReferenceResponseData> replaces;
+
     private final List<BillingInvoiceSettlementResponseData> settlements;
 
     private final long startingBalance;
@@ -96,6 +102,7 @@ public final class BillingInvoiceDetailResponseData {
             long amountDue,
             long amountPaid,
             long amountRemaining,
+            Optional<String> billingProfileId,
             Optional<InvoiceCollectionState> collectionState,
             Optional<Collector> collector,
             String companyId,
@@ -116,6 +123,8 @@ public final class BillingInvoiceDetailResponseData {
             Optional<OffsetDateTime> periodEnd,
             Optional<OffsetDateTime> periodStart,
             BillingProviderType providerType,
+            Optional<BillingInvoiceReferenceResponseData> replacedBy,
+            Optional<BillingInvoiceReferenceResponseData> replaces,
             List<BillingInvoiceSettlementResponseData> settlements,
             long startingBalance,
             InvoiceStatus status,
@@ -130,6 +139,7 @@ public final class BillingInvoiceDetailResponseData {
         this.amountDue = amountDue;
         this.amountPaid = amountPaid;
         this.amountRemaining = amountRemaining;
+        this.billingProfileId = billingProfileId;
         this.collectionState = collectionState;
         this.collector = collector;
         this.companyId = companyId;
@@ -150,6 +160,8 @@ public final class BillingInvoiceDetailResponseData {
         this.periodEnd = periodEnd;
         this.periodStart = periodStart;
         this.providerType = providerType;
+        this.replacedBy = replacedBy;
+        this.replaces = replaces;
         this.settlements = settlements;
         this.startingBalance = startingBalance;
         this.status = status;
@@ -179,6 +191,14 @@ public final class BillingInvoiceDetailResponseData {
     @JsonProperty("amount_remaining")
     public long getAmountRemaining() {
         return amountRemaining;
+    }
+
+    /**
+     * @return The company's billing profile that holds the invoice's contract. Null on a Stripe invoice.
+     */
+    @JsonProperty("billing_profile_id")
+    public Optional<String> getBillingProfileId() {
+        return billingProfileId;
     }
 
     /**
@@ -311,6 +331,22 @@ public final class BillingInvoiceDetailResponseData {
         return providerType;
     }
 
+    /**
+     * @return The invoice issued in place of this one when it was voided and reissued.
+     */
+    @JsonProperty("replaced_by")
+    public Optional<BillingInvoiceReferenceResponseData> getReplacedBy() {
+        return replacedBy;
+    }
+
+    /**
+     * @return The voided invoice this one was issued in place of.
+     */
+    @JsonProperty("replaces")
+    public Optional<BillingInvoiceReferenceResponseData> getReplaces() {
+        return replaces;
+    }
+
     @JsonProperty("settlements")
     public List<BillingInvoiceSettlementResponseData> getSettlements() {
         return settlements;
@@ -394,6 +430,7 @@ public final class BillingInvoiceDetailResponseData {
         return amountDue == other.amountDue
                 && amountPaid == other.amountPaid
                 && amountRemaining == other.amountRemaining
+                && billingProfileId.equals(other.billingProfileId)
                 && collectionState.equals(other.collectionState)
                 && collector.equals(other.collector)
                 && companyId.equals(other.companyId)
@@ -414,6 +451,8 @@ public final class BillingInvoiceDetailResponseData {
                 && periodEnd.equals(other.periodEnd)
                 && periodStart.equals(other.periodStart)
                 && providerType.equals(other.providerType)
+                && replacedBy.equals(other.replacedBy)
+                && replaces.equals(other.replaces)
                 && settlements.equals(other.settlements)
                 && startingBalance == other.startingBalance
                 && status.equals(other.status)
@@ -432,6 +471,7 @@ public final class BillingInvoiceDetailResponseData {
                 this.amountDue,
                 this.amountPaid,
                 this.amountRemaining,
+                this.billingProfileId,
                 this.collectionState,
                 this.collector,
                 this.companyId,
@@ -452,6 +492,8 @@ public final class BillingInvoiceDetailResponseData {
                 this.periodEnd,
                 this.periodStart,
                 this.providerType,
+                this.replacedBy,
+                this.replaces,
                 this.settlements,
                 this.startingBalance,
                 this.status,
@@ -558,6 +600,13 @@ public final class BillingInvoiceDetailResponseData {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
+         * <p>The company's billing profile that holds the invoice's contract. Null on a Stripe invoice.</p>
+         */
+        _FinalStage billingProfileId(Optional<String> billingProfileId);
+
+        _FinalStage billingProfileId(String billingProfileId);
+
+        /**
          * <p>The collector's report on payment. Null on a draft and on a Stripe invoice.</p>
          */
         _FinalStage collectionState(Optional<InvoiceCollectionState> collectionState);
@@ -634,6 +683,20 @@ public final class BillingInvoiceDetailResponseData {
         _FinalStage periodStart(Optional<OffsetDateTime> periodStart);
 
         _FinalStage periodStart(OffsetDateTime periodStart);
+
+        /**
+         * <p>The invoice issued in place of this one when it was voided and reissued.</p>
+         */
+        _FinalStage replacedBy(Optional<BillingInvoiceReferenceResponseData> replacedBy);
+
+        _FinalStage replacedBy(BillingInvoiceReferenceResponseData replacedBy);
+
+        /**
+         * <p>The voided invoice this one was issued in place of.</p>
+         */
+        _FinalStage replaces(Optional<BillingInvoiceReferenceResponseData> replaces);
+
+        _FinalStage replaces(BillingInvoiceReferenceResponseData replaces);
 
         _FinalStage settlements(List<BillingInvoiceSettlementResponseData> settlements);
 
@@ -728,6 +791,10 @@ public final class BillingInvoiceDetailResponseData {
 
         private List<BillingInvoiceSettlementResponseData> settlements = new ArrayList<>();
 
+        private Optional<BillingInvoiceReferenceResponseData> replaces = Optional.empty();
+
+        private Optional<BillingInvoiceReferenceResponseData> replacedBy = Optional.empty();
+
         private Optional<OffsetDateTime> periodStart = Optional.empty();
 
         private Optional<OffsetDateTime> periodEnd = Optional.empty();
@@ -754,6 +821,8 @@ public final class BillingInvoiceDetailResponseData {
 
         private Optional<InvoiceCollectionState> collectionState = Optional.empty();
 
+        private Optional<String> billingProfileId = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
@@ -763,6 +832,7 @@ public final class BillingInvoiceDetailResponseData {
             amountDue(other.getAmountDue());
             amountPaid(other.getAmountPaid());
             amountRemaining(other.getAmountRemaining());
+            billingProfileId(other.getBillingProfileId());
             collectionState(other.getCollectionState());
             collector(other.getCollector());
             companyId(other.getCompanyId());
@@ -783,6 +853,8 @@ public final class BillingInvoiceDetailResponseData {
             periodEnd(other.getPeriodEnd());
             periodStart(other.getPeriodStart());
             providerType(other.getProviderType());
+            replacedBy(other.getReplacedBy());
+            replaces(other.getReplaces());
             settlements(other.getSettlements());
             startingBalance(other.getStartingBalance());
             status(other.getStatus());
@@ -1026,6 +1098,46 @@ public final class BillingInvoiceDetailResponseData {
         }
 
         /**
+         * <p>The voided invoice this one was issued in place of.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage replaces(BillingInvoiceReferenceResponseData replaces) {
+            this.replaces = Optional.ofNullable(replaces);
+            return this;
+        }
+
+        /**
+         * <p>The voided invoice this one was issued in place of.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "replaces", nulls = Nulls.SKIP)
+        public _FinalStage replaces(Optional<BillingInvoiceReferenceResponseData> replaces) {
+            this.replaces = replaces;
+            return this;
+        }
+
+        /**
+         * <p>The invoice issued in place of this one when it was voided and reissued.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage replacedBy(BillingInvoiceReferenceResponseData replacedBy) {
+            this.replacedBy = Optional.ofNullable(replacedBy);
+            return this;
+        }
+
+        /**
+         * <p>The invoice issued in place of this one when it was voided and reissued.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "replaced_by", nulls = Nulls.SKIP)
+        public _FinalStage replacedBy(Optional<BillingInvoiceReferenceResponseData> replacedBy) {
+            this.replacedBy = replacedBy;
+            return this;
+        }
+
+        /**
          * <p>Null on a Stripe invoice.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -1261,12 +1373,33 @@ public final class BillingInvoiceDetailResponseData {
             return this;
         }
 
+        /**
+         * <p>The company's billing profile that holds the invoice's contract. Null on a Stripe invoice.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage billingProfileId(String billingProfileId) {
+            this.billingProfileId = Optional.ofNullable(billingProfileId);
+            return this;
+        }
+
+        /**
+         * <p>The company's billing profile that holds the invoice's contract. Null on a Stripe invoice.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "billing_profile_id", nulls = Nulls.SKIP)
+        public _FinalStage billingProfileId(Optional<String> billingProfileId) {
+            this.billingProfileId = billingProfileId;
+            return this;
+        }
+
         @java.lang.Override
         public BillingInvoiceDetailResponseData build() {
             return new BillingInvoiceDetailResponseData(
                     amountDue,
                     amountPaid,
                     amountRemaining,
+                    billingProfileId,
                     collectionState,
                     collector,
                     companyId,
@@ -1287,6 +1420,8 @@ public final class BillingInvoiceDetailResponseData {
                     periodEnd,
                     periodStart,
                     providerType,
+                    replacedBy,
+                    replaces,
                     settlements,
                     startingBalance,
                     status,
@@ -1305,6 +1440,7 @@ public final class BillingInvoiceDetailResponseData {
             if (key.equalsIgnoreCase("amount_due")
                     || key.equalsIgnoreCase("amount_paid")
                     || key.equalsIgnoreCase("amount_remaining")
+                    || key.equalsIgnoreCase("billing_profile_id")
                     || key.equalsIgnoreCase("collection_state")
                     || key.equalsIgnoreCase("collector")
                     || key.equalsIgnoreCase("company_id")
@@ -1325,6 +1461,8 @@ public final class BillingInvoiceDetailResponseData {
                     || key.equalsIgnoreCase("period_end")
                     || key.equalsIgnoreCase("period_start")
                     || key.equalsIgnoreCase("provider_type")
+                    || key.equalsIgnoreCase("replaced_by")
+                    || key.equalsIgnoreCase("replaces")
                     || key.equalsIgnoreCase("settlements")
                     || key.equalsIgnoreCase("starting_balance")
                     || key.equalsIgnoreCase("status")

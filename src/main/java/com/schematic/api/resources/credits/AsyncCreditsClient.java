@@ -18,6 +18,7 @@ import com.schematic.api.resources.credits.requests.CreateBillingCreditRequestBo
 import com.schematic.api.resources.credits.requests.CreateCompanyCreditGrant;
 import com.schematic.api.resources.credits.requests.CreateCreditBundleRequestBody;
 import com.schematic.api.resources.credits.requests.CreateCreditSpendPolicyRequestBody;
+import com.schematic.api.resources.credits.requests.DeductCompanyCreditsRequestBody;
 import com.schematic.api.resources.credits.requests.DeleteBillingPlanCreditGrantRequest;
 import com.schematic.api.resources.credits.requests.ExtendCreditLeaseRequestBody;
 import com.schematic.api.resources.credits.requests.GetCreditBalanceTimeSeriesRequest;
@@ -49,6 +50,7 @@ import com.schematic.api.resources.credits.types.CreateBillingCreditResponse;
 import com.schematic.api.resources.credits.types.CreateBillingPlanCreditGrantResponse;
 import com.schematic.api.resources.credits.types.CreateCreditBundleResponse;
 import com.schematic.api.resources.credits.types.CreateCreditSpendPolicyResponse;
+import com.schematic.api.resources.credits.types.DeductCompanyCreditsResponse;
 import com.schematic.api.resources.credits.types.DeleteBillingPlanCreditGrantResponse;
 import com.schematic.api.resources.credits.types.DeleteCreditBundleResponse;
 import com.schematic.api.resources.credits.types.DeleteCreditSpendPolicyResponse;
@@ -621,6 +623,32 @@ public class AsyncCreditsClient {
         CompletableFuture<BaseSchematicHttpResponse<CountBillingCreditsResponse>> rawFuture =
                 this.rawClient.countBillingCredits(request, requestOptions);
         CompletableFuture<CountBillingCreditsResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<DeductCompanyCreditsResponse> deductCompanyCredits(
+            DeductCompanyCreditsRequestBody request) {
+        CompletableFuture<BaseSchematicHttpResponse<DeductCompanyCreditsResponse>> rawFuture =
+                this.rawClient.deductCompanyCredits(request);
+        CompletableFuture<DeductCompanyCreditsResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<DeductCompanyCreditsResponse> deductCompanyCredits(
+            DeductCompanyCreditsRequestBody request, RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<DeductCompanyCreditsResponse>> rawFuture =
+                this.rawClient.deductCompanyCredits(request, requestOptions);
+        CompletableFuture<DeductCompanyCreditsResponse> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);

@@ -5380,6 +5380,60 @@ client.billing().markBillingInvoicePaid(
 </dl>
 </details>
 
+<details><summary><code>client.billing.updateInvoicePaymentOptions(invoiceId, request) -> UpdateInvoicePaymentOptionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.billing().updateInvoicePaymentOptions(
+    "invoice_id",
+    UpdateInvoicePaymentOptionsRequestBody
+        .builder()
+        .collector(Collector.EXTERNAL)
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**invoiceId:** `String` — invoice_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**collector:** `Collector` — Who collects the invoice: external, when you collect it yourself, or stripe_payments, which lets the customer pay by card from the invoice page and charges the card on the billing profile when there is one.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.billing.downloadNativeInvoicePdf(invoiceId) -> InputStream</code></summary>
 <dl>
 <dd>
@@ -5449,6 +5503,59 @@ client.billing().voidNativeInvoice("invoice_id");
 <dd>
 
 **invoiceId:** `String` — invoice_id
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.billing.voidAndReissueInvoice(invoiceId, request) -> VoidAndReissueInvoiceResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.billing().voidAndReissueInvoice(
+    "invoice_id",
+    VoidAndReissueInvoiceRequestBody
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**invoiceId:** `String` — invoice_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sendEmail:** `Optional<Boolean>` — Whether to email the new invoice to the billing email. Defaults to true.
     
 </dd>
 </dl>
@@ -6896,6 +7003,77 @@ client.credits().countBillingCredits(
 <dd>
 
 **offset:** `Optional<Long>` — Page offset (default 0)
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.credits.deductCompanyCredits(request) -> DeductCompanyCreditsResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.credits().deductCompanyCredits(
+    DeductCompanyCreditsRequestBody
+        .builder()
+        .companyId("company_id")
+        .creditId("credit_id")
+        .quantity(1.1)
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**companyId:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**creditId:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**idempotencyKey:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**quantity:** `Double` 
     
 </dd>
 </dl>
@@ -15776,7 +15954,7 @@ client.entitlements().createPlanEntitlement(
 <dl>
 <dd>
 
-**overageBillingCadence:** `Optional<BillingArrearsCadence>` — How often overage charges are assessed and invoiced. Defaults to end_of_billing_period, where the billing provider aggregates usage over the subscription's own period and bills it at period end. A monthly allowance on a plan with a quarterly or yearly price is billed monthly instead, because the provider would apply one allowance to the whole period; an allowance that resets daily or weekly is refused when Stripe bills the overage. Set to monthly or quarterly to have overage assessed each month or quarter and billed on its own invoice, which is the point of the setting on annual plans. A quarter charges each month's usage against that month's allowance. Only applies to overage price behavior.
+**overageBillingCadence:** `Optional<BillingArrearsCadence>` — How often overage charges are assessed and invoiced. Defaults to end_of_billing_period, where the billing provider aggregates usage over the subscription's own period and bills it at period end. A monthly allowance on a plan with a quarterly or yearly price is billed monthly instead, because the provider would apply one allowance to the whole period; an allowance that resets daily or weekly is refused when Stripe bills the overage. Set to monthly or quarterly to have overage assessed each month or quarter and billed on its own invoice, so an annual plan bills overage before renewal. A quarter charges each month's usage against that month's allowance. Only applies to overage price behavior.
     
 </dd>
 </dl>
@@ -16158,7 +16336,7 @@ client.entitlements().updatePlanEntitlement(
 <dl>
 <dd>
 
-**overageBillingCadence:** `Optional<BillingArrearsCadence>` — How often overage charges are assessed and invoiced. Defaults to end_of_billing_period, where the billing provider aggregates usage over the subscription's own period and bills it at period end. A monthly allowance on a plan with a quarterly or yearly price is billed monthly instead, because the provider would apply one allowance to the whole period; an allowance that resets daily or weekly is refused when Stripe bills the overage. Set to monthly or quarterly to have overage assessed each month or quarter and billed on its own invoice, which is the point of the setting on annual plans. A quarter charges each month's usage against that month's allowance. Only applies to overage price behavior.
+**overageBillingCadence:** `Optional<BillingArrearsCadence>` — How often overage charges are assessed and invoiced. Defaults to end_of_billing_period, where the billing provider aggregates usage over the subscription's own period and bills it at period end. A monthly allowance on a plan with a quarterly or yearly price is billed monthly instead, because the provider would apply one allowance to the whole period; an allowance that resets daily or weekly is refused when Stripe bills the overage. Set to monthly or quarterly to have overage assessed each month or quarter and billed on its own invoice, so an annual plan bills overage before renewal. A quarter charges each month's usage against that month's allowance. Only applies to overage price behavior.
     
 </dd>
 </dl>
@@ -16543,7 +16721,7 @@ client.entitlements().upsertPlanEntitlementForBillingProduct(
 <dl>
 <dd>
 
-**overageBillingCadence:** `Optional<BillingArrearsCadence>` — How often overage charges are assessed and invoiced. Defaults to end_of_billing_period, where the billing provider aggregates usage over the subscription's own period and bills it at period end. A monthly allowance on a plan with a quarterly or yearly price is billed monthly instead, because the provider would apply one allowance to the whole period; an allowance that resets daily or weekly is refused when Stripe bills the overage. Set to monthly or quarterly to have overage assessed each month or quarter and billed on its own invoice, which is the point of the setting on annual plans. A quarter charges each month's usage against that month's allowance. Only applies to overage price behavior.
+**overageBillingCadence:** `Optional<BillingArrearsCadence>` — How often overage charges are assessed and invoiced. Defaults to end_of_billing_period, where the billing provider aggregates usage over the subscription's own period and bills it at period end. A monthly allowance on a plan with a quarterly or yearly price is billed monthly instead, because the provider would apply one allowance to the whole period; an allowance that resets daily or weekly is refused when Stripe bills the overage. Set to monthly or quarterly to have overage assessed each month or quarter and billed on its own invoice, so an annual plan bills overage before renewal. A quarter charges each month's usage against that month's allowance. Only applies to overage price behavior.
     
 </dd>
 </dl>
@@ -23133,6 +23311,70 @@ client.integrationsapi().runIntegration("integration_id");
 </dl>
 </details>
 
+<details><summary><code>client.integrationsapi.runIntegrationPartial(integrationId, request) -> RunIntegrationPartialResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.integrationsapi().runIntegrationPartial(
+    "integration_id",
+    RunIntegrationPartialRequestBody
+        .builder()
+        .resourceTypes(
+            Arrays.asList("resource_types")
+        )
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**integrationId:** `String` — integration_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**resourceTypes:** `List<String>` — The resource types to import, such as products, customers or subscriptions.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**since:** `Optional<OffsetDateTime>` — Import only records updated on or after this time. Zuora applies it to accounts and subscriptions; other integrations and catalogs ignore it. When omitted, everything is imported.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.integrationsapi.listIntegrations() -> ListIntegrationsResponse</code></summary>
 <dl>
 <dd>
@@ -23793,6 +24035,90 @@ client.integrationsapi().getZuoraCalloutSigningSecret();
 </dl>
 </details>
 
+<details><summary><code>client.integrationsapi.deleteZuoraCallout(event) -> DeleteZuoraCalloutResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.integrationsapi().deleteZuoraCallout("event");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**event:** `String` — event
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.integrationsapi.retryZuoraCalloutSetup(request) -> RetryZuoraCalloutSetupResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.integrationsapi().retryZuoraCalloutSetup(
+    RetryZuoraCalloutSetupRequestBody
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**event:** `Optional<String>` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.integrationsapi.listZuoraCreditBundleMappings() -> ListZuoraCreditBundleMappingsResponse</code></summary>
 <dl>
 <dd>
@@ -23889,7 +24215,7 @@ client.integrationsapi().upsertZuoraCreditBundleMapping(
 <dl>
 <dd>
 
-**ratePlanId:** `String` — ID of the Zuora product rate plan the credit pack is sold as
+**ratePlanId:** `String` — ID of the Zuora product rate plan the credit bundle is sold as
     
 </dd>
 </dl>

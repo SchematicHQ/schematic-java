@@ -35,6 +35,8 @@ public final class BillingInvoiceTermsResponseData {
 
     private final Optional<String> purchaseOrder;
 
+    private final Optional<BusinessDetailsResponseData> seller;
+
     private final Map<String, Object> additionalProperties;
 
     private BillingInvoiceTermsResponseData(
@@ -45,6 +47,7 @@ public final class BillingInvoiceTermsResponseData {
             Optional<Long> daysUntilDue,
             PaymentGating paymentGating,
             Optional<String> purchaseOrder,
+            Optional<BusinessDetailsResponseData> seller,
             Map<String, Object> additionalProperties) {
         this.billingDetails = billingDetails;
         this.collectionMethod = collectionMethod;
@@ -53,6 +56,7 @@ public final class BillingInvoiceTermsResponseData {
         this.daysUntilDue = daysUntilDue;
         this.paymentGating = paymentGating;
         this.purchaseOrder = purchaseOrder;
+        this.seller = seller;
         this.additionalProperties = additionalProperties;
     }
 
@@ -94,6 +98,14 @@ public final class BillingInvoiceTermsResponseData {
         return purchaseOrder;
     }
 
+    /**
+     * @return Who invoices come from. On an invoice, these are the business details copied when it was finalized. Null when the billing settings hold none.
+     */
+    @JsonProperty("seller")
+    public Optional<BusinessDetailsResponseData> getSeller() {
+        return seller;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -112,7 +124,8 @@ public final class BillingInvoiceTermsResponseData {
                 && currency.equals(other.currency)
                 && daysUntilDue.equals(other.daysUntilDue)
                 && paymentGating.equals(other.paymentGating)
-                && purchaseOrder.equals(other.purchaseOrder);
+                && purchaseOrder.equals(other.purchaseOrder)
+                && seller.equals(other.seller);
     }
 
     @java.lang.Override
@@ -124,7 +137,8 @@ public final class BillingInvoiceTermsResponseData {
                 this.currency,
                 this.daysUntilDue,
                 this.paymentGating,
-                this.purchaseOrder);
+                this.purchaseOrder,
+                this.seller);
     }
 
     @java.lang.Override
@@ -175,6 +189,13 @@ public final class BillingInvoiceTermsResponseData {
         _FinalStage purchaseOrder(Optional<String> purchaseOrder);
 
         _FinalStage purchaseOrder(String purchaseOrder);
+
+        /**
+         * <p>Who invoices come from. On an invoice, these are the business details copied when it was finalized. Null when the billing settings hold none.</p>
+         */
+        _FinalStage seller(Optional<BusinessDetailsResponseData> seller);
+
+        _FinalStage seller(BusinessDetailsResponseData seller);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -185,6 +206,8 @@ public final class BillingInvoiceTermsResponseData {
         private Collector collector;
 
         private PaymentGating paymentGating;
+
+        private Optional<BusinessDetailsResponseData> seller = Optional.empty();
 
         private Optional<String> purchaseOrder = Optional.empty();
 
@@ -207,6 +230,7 @@ public final class BillingInvoiceTermsResponseData {
             daysUntilDue(other.getDaysUntilDue());
             paymentGating(other.getPaymentGating());
             purchaseOrder(other.getPurchaseOrder());
+            seller(other.getSeller());
             return this;
         }
 
@@ -228,6 +252,26 @@ public final class BillingInvoiceTermsResponseData {
         @JsonSetter("payment_gating")
         public _FinalStage paymentGating(@NotNull PaymentGating paymentGating) {
             this.paymentGating = Objects.requireNonNull(paymentGating, "paymentGating must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Who invoices come from. On an invoice, these are the business details copied when it was finalized. Null when the billing settings hold none.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage seller(BusinessDetailsResponseData seller) {
+            this.seller = Optional.ofNullable(seller);
+            return this;
+        }
+
+        /**
+         * <p>Who invoices come from. On an invoice, these are the business details copied when it was finalized. Null when the billing settings hold none.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "seller", nulls = Nulls.SKIP)
+        public _FinalStage seller(Optional<BusinessDetailsResponseData> seller) {
+            this.seller = seller;
             return this;
         }
 
@@ -300,6 +344,7 @@ public final class BillingInvoiceTermsResponseData {
                     daysUntilDue,
                     paymentGating,
                     purchaseOrder,
+                    seller,
                     additionalProperties);
         }
 
@@ -311,7 +356,8 @@ public final class BillingInvoiceTermsResponseData {
                     || key.equalsIgnoreCase("currency")
                     || key.equalsIgnoreCase("days_until_due")
                     || key.equalsIgnoreCase("payment_gating")
-                    || key.equalsIgnoreCase("purchase_order")) {
+                    || key.equalsIgnoreCase("purchase_order")
+                    || key.equalsIgnoreCase("seller")) {
                 return;
             }
             this.additionalProperties.put(key, value);
