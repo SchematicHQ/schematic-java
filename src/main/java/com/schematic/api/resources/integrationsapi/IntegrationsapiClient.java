@@ -9,11 +9,14 @@ import com.schematic.api.resources.integrationsapi.requests.ClaimStripeSandboxKe
 import com.schematic.api.resources.integrationsapi.requests.InstallStripeSandboxRequestBody;
 import com.schematic.api.resources.integrationsapi.requests.ListIntegrationsRequest;
 import com.schematic.api.resources.integrationsapi.requests.ListZuoraCreditBundleMappingsRequest;
+import com.schematic.api.resources.integrationsapi.requests.RetryZuoraCalloutSetupRequestBody;
+import com.schematic.api.resources.integrationsapi.requests.RunIntegrationPartialRequestBody;
 import com.schematic.api.resources.integrationsapi.requests.SetStripePaymentsOnlyRequestBody;
 import com.schematic.api.resources.integrationsapi.requests.StartDataImportRequestBody;
 import com.schematic.api.resources.integrationsapi.requests.UpsertZuoraCreditBundleMappingRequestBody;
 import com.schematic.api.resources.integrationsapi.types.AssumeStripeInstalledResponse;
 import com.schematic.api.resources.integrationsapi.types.ClaimStripeSandboxKeysResponse;
+import com.schematic.api.resources.integrationsapi.types.DeleteZuoraCalloutResponse;
 import com.schematic.api.resources.integrationsapi.types.DeleteZuoraCreditBundleMappingResponse;
 import com.schematic.api.resources.integrationsapi.types.GetIntegrationWebhookUrlResponse;
 import com.schematic.api.resources.integrationsapi.types.GetStripeSandboxClaimLinkResponse;
@@ -28,6 +31,8 @@ import com.schematic.api.resources.integrationsapi.types.ListIntegrationsRespons
 import com.schematic.api.resources.integrationsapi.types.ListStripeSandboxCountriesResponse;
 import com.schematic.api.resources.integrationsapi.types.ListZuoraCreditBundleMappingsResponse;
 import com.schematic.api.resources.integrationsapi.types.LoadSampleDataSetResponse;
+import com.schematic.api.resources.integrationsapi.types.RetryZuoraCalloutSetupResponse;
+import com.schematic.api.resources.integrationsapi.types.RunIntegrationPartialResponse;
 import com.schematic.api.resources.integrationsapi.types.RunIntegrationResponse;
 import com.schematic.api.resources.integrationsapi.types.SetStripePaymentsOnlyResponse;
 import com.schematic.api.resources.integrationsapi.types.StartDataImportResponse;
@@ -58,6 +63,18 @@ public class IntegrationsapiClient {
 
     public RunIntegrationResponse runIntegration(String integrationId, RequestOptions requestOptions) {
         return this.rawClient.runIntegration(integrationId, requestOptions).body();
+    }
+
+    public RunIntegrationPartialResponse runIntegrationPartial(
+            String integrationId, RunIntegrationPartialRequestBody request) {
+        return this.rawClient.runIntegrationPartial(integrationId, request).body();
+    }
+
+    public RunIntegrationPartialResponse runIntegrationPartial(
+            String integrationId, RunIntegrationPartialRequestBody request, RequestOptions requestOptions) {
+        return this.rawClient
+                .runIntegrationPartial(integrationId, request, requestOptions)
+                .body();
     }
 
     public ListIntegrationsResponse listIntegrations() {
@@ -204,6 +221,31 @@ public class IntegrationsapiClient {
 
     public GetZuoraCalloutSigningSecretResponse getZuoraCalloutSigningSecret(RequestOptions requestOptions) {
         return this.rawClient.getZuoraCalloutSigningSecret(requestOptions).body();
+    }
+
+    public DeleteZuoraCalloutResponse deleteZuoraCallout(String event) {
+        return this.rawClient.deleteZuoraCallout(event).body();
+    }
+
+    public DeleteZuoraCalloutResponse deleteZuoraCallout(String event, RequestOptions requestOptions) {
+        return this.rawClient.deleteZuoraCallout(event, requestOptions).body();
+    }
+
+    public RetryZuoraCalloutSetupResponse retryZuoraCalloutSetup() {
+        return this.rawClient.retryZuoraCalloutSetup().body();
+    }
+
+    public RetryZuoraCalloutSetupResponse retryZuoraCalloutSetup(RequestOptions requestOptions) {
+        return this.rawClient.retryZuoraCalloutSetup(requestOptions).body();
+    }
+
+    public RetryZuoraCalloutSetupResponse retryZuoraCalloutSetup(RetryZuoraCalloutSetupRequestBody request) {
+        return this.rawClient.retryZuoraCalloutSetup(request).body();
+    }
+
+    public RetryZuoraCalloutSetupResponse retryZuoraCalloutSetup(
+            RetryZuoraCalloutSetupRequestBody request, RequestOptions requestOptions) {
+        return this.rawClient.retryZuoraCalloutSetup(request, requestOptions).body();
     }
 
     public ListZuoraCreditBundleMappingsResponse listZuoraCreditBundleMappings() {

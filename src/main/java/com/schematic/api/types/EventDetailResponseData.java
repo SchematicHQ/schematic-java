@@ -185,7 +185,7 @@ public final class EventDetailResponseData {
     }
 
     /**
-     * @return What the inference call cost, as a decimal amount in currency (dollars, not cents, for usd). Absent when the call has no price, for other event types, and when listing events.
+     * @return What the event cost, as a decimal amount in currency (dollars, not cents, for usd). Set on inference events that have a price and on track events sent with a cost. Absent when listing events.
      */
     @JsonProperty("cost")
     public Optional<String> getCost() {
@@ -193,7 +193,7 @@ public final class EventDetailResponseData {
     }
 
     /**
-     * @return Where the inference call's cost came from: provided when the request reported it, list_price when Schematic priced it from the model's list price, unpriced when neither applied. Absent for other event types and when listing events.
+     * @return Where the cost came from: provided when the request reported it, list_price when Schematic priced an inference call from the model's list price, unpriced when an inference call has no price. Absent on track events sent without a cost, for other event types, and when listing events.
      */
     @JsonProperty("cost_source")
     public Optional<InferenceCostSource> getCostSource() {
@@ -201,7 +201,7 @@ public final class EventDetailResponseData {
     }
 
     /**
-     * @return Lowercase ISO currency code for cost. Absent for other event types and when listing events.
+     * @return Lowercase ISO currency code for cost. Absent on track events sent without a cost, for other event types, and when listing events.
      */
     @JsonProperty("currency")
     public Optional<String> getCurrency() {
@@ -445,21 +445,21 @@ public final class EventDetailResponseData {
         _FinalStage companyId(String companyId);
 
         /**
-         * <p>What the inference call cost, as a decimal amount in currency (dollars, not cents, for usd). Absent when the call has no price, for other event types, and when listing events.</p>
+         * <p>What the event cost, as a decimal amount in currency (dollars, not cents, for usd). Set on inference events that have a price and on track events sent with a cost. Absent when listing events.</p>
          */
         _FinalStage cost(Optional<String> cost);
 
         _FinalStage cost(String cost);
 
         /**
-         * <p>Where the inference call's cost came from: provided when the request reported it, list_price when Schematic priced it from the model's list price, unpriced when neither applied. Absent for other event types and when listing events.</p>
+         * <p>Where the cost came from: provided when the request reported it, list_price when Schematic priced an inference call from the model's list price, unpriced when an inference call has no price. Absent on track events sent without a cost, for other event types, and when listing events.</p>
          */
         _FinalStage costSource(Optional<InferenceCostSource> costSource);
 
         _FinalStage costSource(InferenceCostSource costSource);
 
         /**
-         * <p>Lowercase ISO currency code for cost. Absent for other event types and when listing events.</p>
+         * <p>Lowercase ISO currency code for cost. Absent on track events sent without a cost, for other event types, and when listing events.</p>
          */
         _FinalStage currency(Optional<String> currency);
 
@@ -889,7 +889,7 @@ public final class EventDetailResponseData {
         }
 
         /**
-         * <p>Lowercase ISO currency code for cost. Absent for other event types and when listing events.</p>
+         * <p>Lowercase ISO currency code for cost. Absent on track events sent without a cost, for other event types, and when listing events.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -899,7 +899,7 @@ public final class EventDetailResponseData {
         }
 
         /**
-         * <p>Lowercase ISO currency code for cost. Absent for other event types and when listing events.</p>
+         * <p>Lowercase ISO currency code for cost. Absent on track events sent without a cost, for other event types, and when listing events.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "currency", nulls = Nulls.SKIP)
@@ -909,7 +909,7 @@ public final class EventDetailResponseData {
         }
 
         /**
-         * <p>Where the inference call's cost came from: provided when the request reported it, list_price when Schematic priced it from the model's list price, unpriced when neither applied. Absent for other event types and when listing events.</p>
+         * <p>Where the cost came from: provided when the request reported it, list_price when Schematic priced an inference call from the model's list price, unpriced when an inference call has no price. Absent on track events sent without a cost, for other event types, and when listing events.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -919,7 +919,7 @@ public final class EventDetailResponseData {
         }
 
         /**
-         * <p>Where the inference call's cost came from: provided when the request reported it, list_price when Schematic priced it from the model's list price, unpriced when neither applied. Absent for other event types and when listing events.</p>
+         * <p>Where the cost came from: provided when the request reported it, list_price when Schematic priced an inference call from the model's list price, unpriced when an inference call has no price. Absent on track events sent without a cost, for other event types, and when listing events.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "cost_source", nulls = Nulls.SKIP)
@@ -929,7 +929,7 @@ public final class EventDetailResponseData {
         }
 
         /**
-         * <p>What the inference call cost, as a decimal amount in currency (dollars, not cents, for usd). Absent when the call has no price, for other event types, and when listing events.</p>
+         * <p>What the event cost, as a decimal amount in currency (dollars, not cents, for usd). Set on inference events that have a price and on track events sent with a cost. Absent when listing events.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -939,7 +939,7 @@ public final class EventDetailResponseData {
         }
 
         /**
-         * <p>What the inference call cost, as a decimal amount in currency (dollars, not cents, for usd). Absent when the call has no price, for other event types, and when listing events.</p>
+         * <p>What the event cost, as a decimal amount in currency (dollars, not cents, for usd). Set on inference events that have a price and on track events sent with a cost. Absent when listing events.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "cost", nulls = Nulls.SKIP)

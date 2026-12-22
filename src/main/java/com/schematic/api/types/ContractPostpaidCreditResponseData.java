@@ -23,7 +23,11 @@ import org.jetbrains.annotations.NotNull;
 public final class ContractPostpaidCreditResponseData {
     private final boolean countsTowardLimit;
 
+    private final boolean creditDeleted;
+
     private final String creditId;
+
+    private final String creditName;
 
     private final Optional<Currency> currency;
 
@@ -35,24 +39,32 @@ public final class ContractPostpaidCreditResponseData {
 
     private final Optional<String> ratePerUnit;
 
+    private final Optional<ContractPostpaidZuoraResponseData> zuora;
+
     private final Map<String, Object> additionalProperties;
 
     private ContractPostpaidCreditResponseData(
             boolean countsTowardLimit,
+            boolean creditDeleted,
             String creditId,
+            String creditName,
             Optional<Currency> currency,
             double debt,
             Optional<Double> grantCap,
             Optional<Long> owed,
             Optional<String> ratePerUnit,
+            Optional<ContractPostpaidZuoraResponseData> zuora,
             Map<String, Object> additionalProperties) {
         this.countsTowardLimit = countsTowardLimit;
+        this.creditDeleted = creditDeleted;
         this.creditId = creditId;
+        this.creditName = creditName;
         this.currency = currency;
         this.debt = debt;
         this.grantCap = grantCap;
         this.owed = owed;
         this.ratePerUnit = ratePerUnit;
+        this.zuora = zuora;
         this.additionalProperties = additionalProperties;
     }
 
@@ -64,9 +76,22 @@ public final class ContractPostpaidCreditResponseData {
         return countsTowardLimit;
     }
 
+    /**
+     * @return Whether the credit has been deleted. Its overage is still owed.
+     */
+    @JsonProperty("credit_deleted")
+    public boolean getCreditDeleted() {
+        return creditDeleted;
+    }
+
     @JsonProperty("credit_id")
     public String getCreditId() {
         return creditId;
+    }
+
+    @JsonProperty("credit_name")
+    public String getCreditName() {
+        return creditName;
     }
 
     @JsonProperty("currency")
@@ -106,6 +131,14 @@ public final class ContractPostpaidCreditResponseData {
         return ratePerUnit;
     }
 
+    /**
+     * @return Set when the credit's overage bills on a Zuora usage charge.
+     */
+    @JsonProperty("zuora")
+    public Optional<ContractPostpaidZuoraResponseData> getZuora() {
+        return zuora;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -120,24 +153,30 @@ public final class ContractPostpaidCreditResponseData {
 
     private boolean equalTo(ContractPostpaidCreditResponseData other) {
         return countsTowardLimit == other.countsTowardLimit
+                && creditDeleted == other.creditDeleted
                 && creditId.equals(other.creditId)
+                && creditName.equals(other.creditName)
                 && currency.equals(other.currency)
                 && debt == other.debt
                 && grantCap.equals(other.grantCap)
                 && owed.equals(other.owed)
-                && ratePerUnit.equals(other.ratePerUnit);
+                && ratePerUnit.equals(other.ratePerUnit)
+                && zuora.equals(other.zuora);
     }
 
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
                 this.countsTowardLimit,
+                this.creditDeleted,
                 this.creditId,
+                this.creditName,
                 this.currency,
                 this.debt,
                 this.grantCap,
                 this.owed,
-                this.ratePerUnit);
+                this.ratePerUnit,
+                this.zuora);
     }
 
     @java.lang.Override
@@ -153,13 +192,24 @@ public final class ContractPostpaidCreditResponseData {
         /**
          * <p>Whether owed counts against the contract's overdraft limit: only a credit priced in the contract's currency does.</p>
          */
-        CreditIdStage countsTowardLimit(boolean countsTowardLimit);
+        CreditDeletedStage countsTowardLimit(boolean countsTowardLimit);
 
         Builder from(ContractPostpaidCreditResponseData other);
     }
 
+    public interface CreditDeletedStage {
+        /**
+         * <p>Whether the credit has been deleted. Its overage is still owed.</p>
+         */
+        CreditIdStage creditDeleted(boolean creditDeleted);
+    }
+
     public interface CreditIdStage {
-        DebtStage creditId(@NotNull String creditId);
+        CreditNameStage creditId(@NotNull String creditId);
+    }
+
+    public interface CreditNameStage {
+        DebtStage creditName(@NotNull String creditName);
     }
 
     public interface DebtStage {
@@ -200,15 +250,34 @@ public final class ContractPostpaidCreditResponseData {
         _FinalStage ratePerUnit(Optional<String> ratePerUnit);
 
         _FinalStage ratePerUnit(String ratePerUnit);
+
+        /**
+         * <p>Set when the credit's overage bills on a Zuora usage charge.</p>
+         */
+        _FinalStage zuora(Optional<ContractPostpaidZuoraResponseData> zuora);
+
+        _FinalStage zuora(ContractPostpaidZuoraResponseData zuora);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements CountsTowardLimitStage, CreditIdStage, DebtStage, _FinalStage {
+    public static final class Builder
+            implements CountsTowardLimitStage,
+                    CreditDeletedStage,
+                    CreditIdStage,
+                    CreditNameStage,
+                    DebtStage,
+                    _FinalStage {
         private boolean countsTowardLimit;
+
+        private boolean creditDeleted;
 
         private String creditId;
 
+        private String creditName;
+
         private double debt;
+
+        private Optional<ContractPostpaidZuoraResponseData> zuora = Optional.empty();
 
         private Optional<String> ratePerUnit = Optional.empty();
 
@@ -225,12 +294,15 @@ public final class ContractPostpaidCreditResponseData {
         @java.lang.Override
         public Builder from(ContractPostpaidCreditResponseData other) {
             countsTowardLimit(other.getCountsTowardLimit());
+            creditDeleted(other.getCreditDeleted());
             creditId(other.getCreditId());
+            creditName(other.getCreditName());
             currency(other.getCurrency());
             debt(other.getDebt());
             grantCap(other.getGrantCap());
             owed(other.getOwed());
             ratePerUnit(other.getRatePerUnit());
+            zuora(other.getZuora());
             return this;
         }
 
@@ -240,15 +312,33 @@ public final class ContractPostpaidCreditResponseData {
          */
         @java.lang.Override
         @JsonSetter("counts_toward_limit")
-        public CreditIdStage countsTowardLimit(boolean countsTowardLimit) {
+        public CreditDeletedStage countsTowardLimit(boolean countsTowardLimit) {
             this.countsTowardLimit = countsTowardLimit;
+            return this;
+        }
+
+        /**
+         * <p>Whether the credit has been deleted. Its overage is still owed.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("credit_deleted")
+        public CreditIdStage creditDeleted(boolean creditDeleted) {
+            this.creditDeleted = creditDeleted;
             return this;
         }
 
         @java.lang.Override
         @JsonSetter("credit_id")
-        public DebtStage creditId(@NotNull String creditId) {
+        public CreditNameStage creditId(@NotNull String creditId) {
             this.creditId = Objects.requireNonNull(creditId, "creditId must not be null");
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter("credit_name")
+        public DebtStage creditName(@NotNull String creditName) {
+            this.creditName = Objects.requireNonNull(creditName, "creditName must not be null");
             return this;
         }
 
@@ -260,6 +350,26 @@ public final class ContractPostpaidCreditResponseData {
         @JsonSetter("debt")
         public _FinalStage debt(double debt) {
             this.debt = debt;
+            return this;
+        }
+
+        /**
+         * <p>Set when the credit's overage bills on a Zuora usage charge.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage zuora(ContractPostpaidZuoraResponseData zuora) {
+            this.zuora = Optional.ofNullable(zuora);
+            return this;
+        }
+
+        /**
+         * <p>Set when the credit's overage bills on a Zuora usage charge.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "zuora", nulls = Nulls.SKIP)
+        public _FinalStage zuora(Optional<ContractPostpaidZuoraResponseData> zuora) {
+            this.zuora = zuora;
             return this;
         }
 
@@ -339,18 +449,31 @@ public final class ContractPostpaidCreditResponseData {
         @java.lang.Override
         public ContractPostpaidCreditResponseData build() {
             return new ContractPostpaidCreditResponseData(
-                    countsTowardLimit, creditId, currency, debt, grantCap, owed, ratePerUnit, additionalProperties);
+                    countsTowardLimit,
+                    creditDeleted,
+                    creditId,
+                    creditName,
+                    currency,
+                    debt,
+                    grantCap,
+                    owed,
+                    ratePerUnit,
+                    zuora,
+                    additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("counts_toward_limit")
+                    || key.equalsIgnoreCase("credit_deleted")
                     || key.equalsIgnoreCase("credit_id")
+                    || key.equalsIgnoreCase("credit_name")
                     || key.equalsIgnoreCase("currency")
                     || key.equalsIgnoreCase("debt")
                     || key.equalsIgnoreCase("grant_cap")
                     || key.equalsIgnoreCase("owed")
-                    || key.equalsIgnoreCase("rate_per_unit")) {
+                    || key.equalsIgnoreCase("rate_per_unit")
+                    || key.equalsIgnoreCase("zuora")) {
                 return;
             }
             this.additionalProperties.put(key, value);

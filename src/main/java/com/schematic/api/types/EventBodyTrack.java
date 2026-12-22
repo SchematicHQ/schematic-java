@@ -24,6 +24,8 @@ import org.jetbrains.annotations.NotNull;
 public final class EventBodyTrack {
     private final Optional<Map<String, String>> company;
 
+    private final Optional<EventBodyTrackCost> cost;
+
     private final String event;
 
     private final Optional<String> leaseId;
@@ -40,6 +42,7 @@ public final class EventBodyTrack {
 
     private EventBodyTrack(
             Optional<Map<String, String>> company,
+            Optional<EventBodyTrackCost> cost,
             String event,
             Optional<String> leaseId,
             Optional<Long> quantity,
@@ -48,6 +51,7 @@ public final class EventBodyTrack {
             Optional<Map<String, String>> user,
             Map<String, Object> additionalProperties) {
         this.company = company;
+        this.cost = cost;
         this.event = event;
         this.leaseId = leaseId;
         this.quantity = quantity;
@@ -63,6 +67,14 @@ public final class EventBodyTrack {
     @JsonProperty("company")
     public Optional<Map<String, String>> getCompany() {
         return company;
+    }
+
+    /**
+     * @return What the work behind this event cost you. Requires a secret API key
+     */
+    @JsonProperty("cost")
+    public Optional<EventBodyTrackCost> getCost() {
+        return cost;
     }
 
     /**
@@ -126,6 +138,7 @@ public final class EventBodyTrack {
 
     private boolean equalTo(EventBodyTrack other) {
         return company.equals(other.company)
+                && cost.equals(other.cost)
                 && event.equals(other.event)
                 && leaseId.equals(other.leaseId)
                 && quantity.equals(other.quantity)
@@ -137,7 +150,14 @@ public final class EventBodyTrack {
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
-                this.company, this.event, this.leaseId, this.quantity, this.reservationId, this.traits, this.user);
+                this.company,
+                this.cost,
+                this.event,
+                this.leaseId,
+                this.quantity,
+                this.reservationId,
+                this.traits,
+                this.user);
     }
 
     @java.lang.Override
@@ -171,6 +191,13 @@ public final class EventBodyTrack {
         _FinalStage company(Optional<Map<String, String>> company);
 
         _FinalStage company(Map<String, String> company);
+
+        /**
+         * <p>What the work behind this event cost you. Requires a secret API key</p>
+         */
+        _FinalStage cost(Optional<EventBodyTrackCost> cost);
+
+        _FinalStage cost(EventBodyTrackCost cost);
 
         /**
          * <p>Credit lease ID this track event is redeeming against</p>
@@ -222,6 +249,8 @@ public final class EventBodyTrack {
 
         private Optional<String> leaseId = Optional.empty();
 
+        private Optional<EventBodyTrackCost> cost = Optional.empty();
+
         private Optional<Map<String, String>> company = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -231,6 +260,7 @@ public final class EventBodyTrack {
         @java.lang.Override
         public Builder from(EventBodyTrack other) {
             company(other.getCompany());
+            cost(other.getCost());
             event(other.getEvent());
             leaseId(other.getLeaseId());
             quantity(other.getQuantity());
@@ -352,6 +382,26 @@ public final class EventBodyTrack {
         }
 
         /**
+         * <p>What the work behind this event cost you. Requires a secret API key</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage cost(EventBodyTrackCost cost) {
+            this.cost = Optional.ofNullable(cost);
+            return this;
+        }
+
+        /**
+         * <p>What the work behind this event cost you. Requires a secret API key</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "cost", nulls = Nulls.SKIP)
+        public _FinalStage cost(Optional<EventBodyTrackCost> cost) {
+            this.cost = cost;
+            return this;
+        }
+
+        /**
          * <p>Key-value pairs to identify company associated with track event</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -374,12 +424,13 @@ public final class EventBodyTrack {
         @java.lang.Override
         public EventBodyTrack build() {
             return new EventBodyTrack(
-                    company, event, leaseId, quantity, reservationId, traits, user, additionalProperties);
+                    company, cost, event, leaseId, quantity, reservationId, traits, user, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("company")
+                    || key.equalsIgnoreCase("cost")
                     || key.equalsIgnoreCase("event")
                     || key.equalsIgnoreCase("lease_id")
                     || key.equalsIgnoreCase("quantity")

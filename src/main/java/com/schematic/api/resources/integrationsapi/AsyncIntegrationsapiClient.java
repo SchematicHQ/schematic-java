@@ -10,11 +10,14 @@ import com.schematic.api.resources.integrationsapi.requests.ClaimStripeSandboxKe
 import com.schematic.api.resources.integrationsapi.requests.InstallStripeSandboxRequestBody;
 import com.schematic.api.resources.integrationsapi.requests.ListIntegrationsRequest;
 import com.schematic.api.resources.integrationsapi.requests.ListZuoraCreditBundleMappingsRequest;
+import com.schematic.api.resources.integrationsapi.requests.RetryZuoraCalloutSetupRequestBody;
+import com.schematic.api.resources.integrationsapi.requests.RunIntegrationPartialRequestBody;
 import com.schematic.api.resources.integrationsapi.requests.SetStripePaymentsOnlyRequestBody;
 import com.schematic.api.resources.integrationsapi.requests.StartDataImportRequestBody;
 import com.schematic.api.resources.integrationsapi.requests.UpsertZuoraCreditBundleMappingRequestBody;
 import com.schematic.api.resources.integrationsapi.types.AssumeStripeInstalledResponse;
 import com.schematic.api.resources.integrationsapi.types.ClaimStripeSandboxKeysResponse;
+import com.schematic.api.resources.integrationsapi.types.DeleteZuoraCalloutResponse;
 import com.schematic.api.resources.integrationsapi.types.DeleteZuoraCreditBundleMappingResponse;
 import com.schematic.api.resources.integrationsapi.types.GetIntegrationWebhookUrlResponse;
 import com.schematic.api.resources.integrationsapi.types.GetStripeSandboxClaimLinkResponse;
@@ -29,6 +32,8 @@ import com.schematic.api.resources.integrationsapi.types.ListIntegrationsRespons
 import com.schematic.api.resources.integrationsapi.types.ListStripeSandboxCountriesResponse;
 import com.schematic.api.resources.integrationsapi.types.ListZuoraCreditBundleMappingsResponse;
 import com.schematic.api.resources.integrationsapi.types.LoadSampleDataSetResponse;
+import com.schematic.api.resources.integrationsapi.types.RetryZuoraCalloutSetupResponse;
+import com.schematic.api.resources.integrationsapi.types.RunIntegrationPartialResponse;
 import com.schematic.api.resources.integrationsapi.types.RunIntegrationResponse;
 import com.schematic.api.resources.integrationsapi.types.SetStripePaymentsOnlyResponse;
 import com.schematic.api.resources.integrationsapi.types.StartDataImportResponse;
@@ -71,6 +76,32 @@ public class AsyncIntegrationsapiClient {
         CompletableFuture<BaseSchematicHttpResponse<RunIntegrationResponse>> rawFuture =
                 this.rawClient.runIntegration(integrationId, requestOptions);
         CompletableFuture<RunIntegrationResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<RunIntegrationPartialResponse> runIntegrationPartial(
+            String integrationId, RunIntegrationPartialRequestBody request) {
+        CompletableFuture<BaseSchematicHttpResponse<RunIntegrationPartialResponse>> rawFuture =
+                this.rawClient.runIntegrationPartial(integrationId, request);
+        CompletableFuture<RunIntegrationPartialResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<RunIntegrationPartialResponse> runIntegrationPartial(
+            String integrationId, RunIntegrationPartialRequestBody request, RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<RunIntegrationPartialResponse>> rawFuture =
+                this.rawClient.runIntegrationPartial(integrationId, request, requestOptions);
+        CompletableFuture<RunIntegrationPartialResponse> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);
@@ -500,6 +531,81 @@ public class AsyncIntegrationsapiClient {
                 this.rawClient.getZuoraCalloutSigningSecret(requestOptions);
         CompletableFuture<GetZuoraCalloutSigningSecretResponse> future =
                 rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<DeleteZuoraCalloutResponse> deleteZuoraCallout(String event) {
+        CompletableFuture<BaseSchematicHttpResponse<DeleteZuoraCalloutResponse>> rawFuture =
+                this.rawClient.deleteZuoraCallout(event);
+        CompletableFuture<DeleteZuoraCalloutResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<DeleteZuoraCalloutResponse> deleteZuoraCallout(
+            String event, RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<DeleteZuoraCalloutResponse>> rawFuture =
+                this.rawClient.deleteZuoraCallout(event, requestOptions);
+        CompletableFuture<DeleteZuoraCalloutResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<RetryZuoraCalloutSetupResponse> retryZuoraCalloutSetup() {
+        CompletableFuture<BaseSchematicHttpResponse<RetryZuoraCalloutSetupResponse>> rawFuture =
+                this.rawClient.retryZuoraCalloutSetup();
+        CompletableFuture<RetryZuoraCalloutSetupResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<RetryZuoraCalloutSetupResponse> retryZuoraCalloutSetup(RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<RetryZuoraCalloutSetupResponse>> rawFuture =
+                this.rawClient.retryZuoraCalloutSetup(requestOptions);
+        CompletableFuture<RetryZuoraCalloutSetupResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<RetryZuoraCalloutSetupResponse> retryZuoraCalloutSetup(
+            RetryZuoraCalloutSetupRequestBody request) {
+        CompletableFuture<BaseSchematicHttpResponse<RetryZuoraCalloutSetupResponse>> rawFuture =
+                this.rawClient.retryZuoraCalloutSetup(request);
+        CompletableFuture<RetryZuoraCalloutSetupResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<RetryZuoraCalloutSetupResponse> retryZuoraCalloutSetup(
+            RetryZuoraCalloutSetupRequestBody request, RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<RetryZuoraCalloutSetupResponse>> rawFuture =
+                this.rawClient.retryZuoraCalloutSetup(request, requestOptions);
+        CompletableFuture<RetryZuoraCalloutSetupResponse> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);

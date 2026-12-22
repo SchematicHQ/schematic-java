@@ -23,13 +23,19 @@ import java.util.Optional;
 public final class ZuoraCalloutHealth {
     private final Optional<OffsetDateTime> lastReceivedAt;
 
+    private final Optional<ZuoraCalloutSetupError> setupError;
+
     private final boolean stale;
 
     private final Map<String, Object> additionalProperties;
 
     private ZuoraCalloutHealth(
-            Optional<OffsetDateTime> lastReceivedAt, boolean stale, Map<String, Object> additionalProperties) {
+            Optional<OffsetDateTime> lastReceivedAt,
+            Optional<ZuoraCalloutSetupError> setupError,
+            boolean stale,
+            Map<String, Object> additionalProperties) {
         this.lastReceivedAt = lastReceivedAt;
+        this.setupError = setupError;
         this.stale = stale;
         this.additionalProperties = additionalProperties;
     }
@@ -37,6 +43,11 @@ public final class ZuoraCalloutHealth {
     @JsonProperty("last_received_at")
     public Optional<OffsetDateTime> getLastReceivedAt() {
         return lastReceivedAt;
+    }
+
+    @JsonProperty("setup_error")
+    public Optional<ZuoraCalloutSetupError> getSetupError() {
+        return setupError;
     }
 
     @JsonProperty("stale")
@@ -56,12 +67,14 @@ public final class ZuoraCalloutHealth {
     }
 
     private boolean equalTo(ZuoraCalloutHealth other) {
-        return lastReceivedAt.equals(other.lastReceivedAt) && stale == other.stale;
+        return lastReceivedAt.equals(other.lastReceivedAt)
+                && setupError.equals(other.setupError)
+                && stale == other.stale;
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.lastReceivedAt, this.stale);
+        return Objects.hash(this.lastReceivedAt, this.setupError, this.stale);
     }
 
     @java.lang.Override
@@ -89,11 +102,17 @@ public final class ZuoraCalloutHealth {
         _FinalStage lastReceivedAt(Optional<OffsetDateTime> lastReceivedAt);
 
         _FinalStage lastReceivedAt(OffsetDateTime lastReceivedAt);
+
+        _FinalStage setupError(Optional<ZuoraCalloutSetupError> setupError);
+
+        _FinalStage setupError(ZuoraCalloutSetupError setupError);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder implements StaleStage, _FinalStage {
         private boolean stale;
+
+        private Optional<ZuoraCalloutSetupError> setupError = Optional.empty();
 
         private Optional<OffsetDateTime> lastReceivedAt = Optional.empty();
 
@@ -104,6 +123,7 @@ public final class ZuoraCalloutHealth {
         @java.lang.Override
         public Builder from(ZuoraCalloutHealth other) {
             lastReceivedAt(other.getLastReceivedAt());
+            setupError(other.getSetupError());
             stale(other.getStale());
             return this;
         }
@@ -112,6 +132,19 @@ public final class ZuoraCalloutHealth {
         @JsonSetter("stale")
         public _FinalStage stale(boolean stale) {
             this.stale = stale;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage setupError(ZuoraCalloutSetupError setupError) {
+            this.setupError = Optional.ofNullable(setupError);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "setup_error", nulls = Nulls.SKIP)
+        public _FinalStage setupError(Optional<ZuoraCalloutSetupError> setupError) {
+            this.setupError = setupError;
             return this;
         }
 
@@ -130,12 +163,14 @@ public final class ZuoraCalloutHealth {
 
         @java.lang.Override
         public ZuoraCalloutHealth build() {
-            return new ZuoraCalloutHealth(lastReceivedAt, stale, additionalProperties);
+            return new ZuoraCalloutHealth(lastReceivedAt, setupError, stale, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("last_received_at") || key.equalsIgnoreCase("stale")) {
+            if (key.equalsIgnoreCase("last_received_at")
+                    || key.equalsIgnoreCase("setup_error")
+                    || key.equalsIgnoreCase("stale")) {
                 return;
             }
             this.additionalProperties.put(key, value);

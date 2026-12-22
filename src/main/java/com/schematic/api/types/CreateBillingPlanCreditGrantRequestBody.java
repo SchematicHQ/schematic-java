@@ -322,7 +322,7 @@ public final class CreateBillingPlanCreditGrantRequestBody {
     }
 
     /**
-     * @return Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it the flag check denies the same way an exhausted balance does with postpaid off. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Omit for no limit.
+     * @return Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it, usage is blocked just as it would be at zero without postpaid. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Omit for no limit.
      */
     @JsonProperty("overdraft_limit")
     public Optional<Double> getOverdraftLimit() {
@@ -356,7 +356,7 @@ public final class CreateBillingPlanCreditGrantRequestBody {
     }
 
     /**
-     * @return Whether consumption may continue past a zero balance. When false (the default) the flag check denies once the balance is exhausted, which is the existing behavior. When true, consumption continues and accrues at postpaid_rate_per_unit, settled on arrears_cadence. Intended for invoice-billed customers on net terms, who have no card for auto top-up to charge.
+     * @return Whether consumption may continue past a zero balance. When false (the default), usage is blocked once the balance runs out. When true, consumption continues and accrues at postpaid_rate_per_unit, settled on arrears_cadence. Intended for invoice-billed customers on net terms, who have no card for auto top-up to charge.
      */
     @JsonProperty("postpaid_enabled")
     public Optional<Boolean> getPostpaidEnabled() {
@@ -697,7 +697,7 @@ public final class CreateBillingPlanCreditGrantRequestBody {
         _FinalStage licenseId(String licenseId);
 
         /**
-         * <p>Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it the flag check denies the same way an exhausted balance does with postpaid off. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Omit for no limit.</p>
+         * <p>Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it, usage is blocked just as it would be at zero without postpaid. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Omit for no limit.</p>
          */
         _FinalStage overdraftLimit(Optional<Double> overdraftLimit);
 
@@ -722,7 +722,7 @@ public final class CreateBillingPlanCreditGrantRequestBody {
         _FinalStage planVersionId(String planVersionId);
 
         /**
-         * <p>Whether consumption may continue past a zero balance. When false (the default) the flag check denies once the balance is exhausted, which is the existing behavior. When true, consumption continues and accrues at postpaid_rate_per_unit, settled on arrears_cadence. Intended for invoice-billed customers on net terms, who have no card for auto top-up to charge.</p>
+         * <p>Whether consumption may continue past a zero balance. When false (the default), usage is blocked once the balance runs out. When true, consumption continues and accrues at postpaid_rate_per_unit, settled on arrears_cadence. Intended for invoice-billed customers on net terms, who have no card for auto top-up to charge.</p>
          */
         _FinalStage postpaidEnabled(Optional<Boolean> postpaidEnabled);
 
@@ -1187,7 +1187,7 @@ public final class CreateBillingPlanCreditGrantRequestBody {
         }
 
         /**
-         * <p>Whether consumption may continue past a zero balance. When false (the default) the flag check denies once the balance is exhausted, which is the existing behavior. When true, consumption continues and accrues at postpaid_rate_per_unit, settled on arrears_cadence. Intended for invoice-billed customers on net terms, who have no card for auto top-up to charge.</p>
+         * <p>Whether consumption may continue past a zero balance. When false (the default), usage is blocked once the balance runs out. When true, consumption continues and accrues at postpaid_rate_per_unit, settled on arrears_cadence. Intended for invoice-billed customers on net terms, who have no card for auto top-up to charge.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1197,7 +1197,7 @@ public final class CreateBillingPlanCreditGrantRequestBody {
         }
 
         /**
-         * <p>Whether consumption may continue past a zero balance. When false (the default) the flag check denies once the balance is exhausted, which is the existing behavior. When true, consumption continues and accrues at postpaid_rate_per_unit, settled on arrears_cadence. Intended for invoice-billed customers on net terms, who have no card for auto top-up to charge.</p>
+         * <p>Whether consumption may continue past a zero balance. When false (the default), usage is blocked once the balance runs out. When true, consumption continues and accrues at postpaid_rate_per_unit, settled on arrears_cadence. Intended for invoice-billed customers on net terms, who have no card for auto top-up to charge.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "postpaid_enabled", nulls = Nulls.SKIP)
@@ -1260,7 +1260,7 @@ public final class CreateBillingPlanCreditGrantRequestBody {
         }
 
         /**
-         * <p>Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it the flag check denies the same way an exhausted balance does with postpaid off. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Omit for no limit.</p>
+         * <p>Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it, usage is blocked just as it would be at zero without postpaid. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Omit for no limit.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1270,7 +1270,7 @@ public final class CreateBillingPlanCreditGrantRequestBody {
         }
 
         /**
-         * <p>Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it the flag check denies the same way an exhausted balance does with postpaid off. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Omit for no limit.</p>
+         * <p>Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it, usage is blocked just as it would be at zero without postpaid. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Omit for no limit.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "overdraft_limit", nulls = Nulls.SKIP)

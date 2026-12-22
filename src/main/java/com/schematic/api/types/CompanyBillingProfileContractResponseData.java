@@ -258,7 +258,7 @@ public final class CompanyBillingProfileContractResponseData {
     }
 
     /**
-     * @return What the company owes on postpaid usage, which the contract's overdraft_limit caps. Set only when reading the company's default contract that Schematic bills, and the company has postpaid credits.
+     * @return What the company owes on postpaid usage, which the contract's overdraft_limit caps. Set only when reading the company's default contract that Schematic or Zuora bills, and the company has postpaid credits or Zuora-billed overage.
      */
     @JsonProperty("postpaid")
     public Optional<ContractPostpaidResponseData> getPostpaid() {
@@ -493,7 +493,7 @@ public final class CompanyBillingProfileContractResponseData {
         _FinalStage paymentMethodId(String paymentMethodId);
 
         /**
-         * <p>What the company owes on postpaid usage, which the contract's overdraft_limit caps. Set only when reading the company's default contract that Schematic bills, and the company has postpaid credits.</p>
+         * <p>What the company owes on postpaid usage, which the contract's overdraft_limit caps. Set only when reading the company's default contract that Schematic or Zuora bills, and the company has postpaid credits or Zuora-billed overage.</p>
          */
         _FinalStage postpaid(Optional<ContractPostpaidResponseData> postpaid);
 
@@ -743,7 +743,7 @@ public final class CompanyBillingProfileContractResponseData {
         }
 
         /**
-         * <p>What the company owes on postpaid usage, which the contract's overdraft_limit caps. Set only when reading the company's default contract that Schematic bills, and the company has postpaid credits.</p>
+         * <p>What the company owes on postpaid usage, which the contract's overdraft_limit caps. Set only when reading the company's default contract that Schematic or Zuora bills, and the company has postpaid credits or Zuora-billed overage.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -753,7 +753,7 @@ public final class CompanyBillingProfileContractResponseData {
         }
 
         /**
-         * <p>What the company owes on postpaid usage, which the contract's overdraft_limit caps. Set only when reading the company's default contract that Schematic bills, and the company has postpaid credits.</p>
+         * <p>What the company owes on postpaid usage, which the contract's overdraft_limit caps. Set only when reading the company's default contract that Schematic or Zuora bills, and the company has postpaid credits or Zuora-billed overage.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "postpaid", nulls = Nulls.SKIP)

@@ -259,7 +259,7 @@ public final class BillingCreditGrantResponseData {
     }
 
     /**
-     * @return What the postpaid charges costs, in the currency's minor unit.
+     * @return What the postpaid charge costs, in the currency's minor unit.
      */
     @JsonProperty("postpaid_charge_amount")
     public Optional<Long> getPostpaidChargeAmount() {
@@ -569,7 +569,7 @@ public final class BillingCreditGrantResponseData {
         _FinalStage planName(String planName);
 
         /**
-         * <p>What the postpaid charges costs, in the currency's minor unit.</p>
+         * <p>What the postpaid charge costs, in the currency's minor unit.</p>
          */
         _FinalStage postpaidChargeAmount(Optional<Long> postpaidChargeAmount);
 
@@ -1006,7 +1006,7 @@ public final class BillingCreditGrantResponseData {
         }
 
         /**
-         * <p>What the postpaid charges costs, in the currency's minor unit.</p>
+         * <p>What the postpaid charge costs, in the currency's minor unit.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1016,7 +1016,7 @@ public final class BillingCreditGrantResponseData {
         }
 
         /**
-         * <p>What the postpaid charges costs, in the currency's minor unit.</p>
+         * <p>What the postpaid charge costs, in the currency's minor unit.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "postpaid_charge_amount", nulls = Nulls.SKIP)

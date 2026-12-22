@@ -35,7 +35,9 @@ import com.schematic.api.resources.billing.requests.StartCompanyTrialRequestBody
 import com.schematic.api.resources.billing.requests.UpdateBillingSettingsRequestBody;
 import com.schematic.api.resources.billing.requests.UpdateCompanyBillingProfileRequestBody;
 import com.schematic.api.resources.billing.requests.UpdateCompanyTrialRequestBody;
+import com.schematic.api.resources.billing.requests.UpdateInvoicePaymentOptionsRequestBody;
 import com.schematic.api.resources.billing.requests.UploadContractDocumentRequest;
+import com.schematic.api.resources.billing.requests.VoidAndReissueInvoiceRequestBody;
 import com.schematic.api.resources.billing.types.ApplyCompanyDiscountResponse;
 import com.schematic.api.resources.billing.types.ArchiveDiscountResponse;
 import com.schematic.api.resources.billing.types.ChargeNativeInvoiceResponse;
@@ -83,6 +85,7 @@ import com.schematic.api.resources.billing.types.UpdateBillingSettingsResponse;
 import com.schematic.api.resources.billing.types.UpdateCompanyBillingProfileResponse;
 import com.schematic.api.resources.billing.types.UpdateCompanyTrialResponse;
 import com.schematic.api.resources.billing.types.UpdateDiscountResponse;
+import com.schematic.api.resources.billing.types.UpdateInvoicePaymentOptionsResponse;
 import com.schematic.api.resources.billing.types.UploadContractDocumentResponse;
 import com.schematic.api.resources.billing.types.UpsertBillingCouponResponse;
 import com.schematic.api.resources.billing.types.UpsertBillingCustomerResponse;
@@ -92,6 +95,7 @@ import com.schematic.api.resources.billing.types.UpsertBillingProductResponse;
 import com.schematic.api.resources.billing.types.UpsertBillingSubscriptionResponse;
 import com.schematic.api.resources.billing.types.UpsertInvoiceResponse;
 import com.schematic.api.resources.billing.types.UpsertPaymentMethodResponse;
+import com.schematic.api.resources.billing.types.VoidAndReissueInvoiceResponse;
 import com.schematic.api.resources.billing.types.VoidNativeInvoiceResponse;
 import com.schematic.api.types.UpsertDiscountRequestBody;
 import java.io.File;
@@ -1976,6 +1980,34 @@ public class AsyncBillingClient {
         return future;
     }
 
+    public CompletableFuture<UpdateInvoicePaymentOptionsResponse> updateInvoicePaymentOptions(
+            String invoiceId, UpdateInvoicePaymentOptionsRequestBody request) {
+        CompletableFuture<BaseSchematicHttpResponse<UpdateInvoicePaymentOptionsResponse>> rawFuture =
+                this.rawClient.updateInvoicePaymentOptions(invoiceId, request);
+        CompletableFuture<UpdateInvoicePaymentOptionsResponse> future =
+                rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<UpdateInvoicePaymentOptionsResponse> updateInvoicePaymentOptions(
+            String invoiceId, UpdateInvoicePaymentOptionsRequestBody request, RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<UpdateInvoicePaymentOptionsResponse>> rawFuture =
+                this.rawClient.updateInvoicePaymentOptions(invoiceId, request, requestOptions);
+        CompletableFuture<UpdateInvoicePaymentOptionsResponse> future =
+                rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
     public CompletableFuture<InputStream> downloadNativeInvoicePdf(String invoiceId) {
         CompletableFuture<BaseSchematicHttpResponse<InputStream>> rawFuture =
                 this.rawClient.downloadNativeInvoicePdf(invoiceId);
@@ -2017,6 +2049,57 @@ public class AsyncBillingClient {
         CompletableFuture<BaseSchematicHttpResponse<VoidNativeInvoiceResponse>> rawFuture =
                 this.rawClient.voidNativeInvoice(invoiceId, requestOptions);
         CompletableFuture<VoidNativeInvoiceResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<VoidAndReissueInvoiceResponse> voidAndReissueInvoice(String invoiceId) {
+        CompletableFuture<BaseSchematicHttpResponse<VoidAndReissueInvoiceResponse>> rawFuture =
+                this.rawClient.voidAndReissueInvoice(invoiceId);
+        CompletableFuture<VoidAndReissueInvoiceResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<VoidAndReissueInvoiceResponse> voidAndReissueInvoice(
+            String invoiceId, RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<VoidAndReissueInvoiceResponse>> rawFuture =
+                this.rawClient.voidAndReissueInvoice(invoiceId, requestOptions);
+        CompletableFuture<VoidAndReissueInvoiceResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<VoidAndReissueInvoiceResponse> voidAndReissueInvoice(
+            String invoiceId, VoidAndReissueInvoiceRequestBody request) {
+        CompletableFuture<BaseSchematicHttpResponse<VoidAndReissueInvoiceResponse>> rawFuture =
+                this.rawClient.voidAndReissueInvoice(invoiceId, request);
+        CompletableFuture<VoidAndReissueInvoiceResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<VoidAndReissueInvoiceResponse> voidAndReissueInvoice(
+            String invoiceId, VoidAndReissueInvoiceRequestBody request, RequestOptions requestOptions) {
+        CompletableFuture<BaseSchematicHttpResponse<VoidAndReissueInvoiceResponse>> rawFuture =
+                this.rawClient.voidAndReissueInvoice(invoiceId, request, requestOptions);
+        CompletableFuture<VoidAndReissueInvoiceResponse> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);

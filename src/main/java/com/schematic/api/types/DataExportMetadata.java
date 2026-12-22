@@ -34,6 +34,10 @@ public final class DataExportMetadata {
         return new DataExportMetadata(new CompanyFeatureUsageValue(value));
     }
 
+    public static DataExportMetadata configuration(ConfigurationExportMetadata value) {
+        return new DataExportMetadata(new ConfigurationValue(value));
+    }
+
     public static DataExportMetadata creditBalance(CreditBalanceExportMetadata value) {
         return new DataExportMetadata(new CreditBalanceValue(value));
     }
@@ -56,6 +60,10 @@ public final class DataExportMetadata {
 
     public boolean isCompanyFeatureUsage() {
         return value instanceof CompanyFeatureUsageValue;
+    }
+
+    public boolean isConfiguration() {
+        return value instanceof ConfigurationValue;
     }
 
     public boolean isCreditBalance() {
@@ -88,6 +96,13 @@ public final class DataExportMetadata {
     public Optional<CompanyFeatureUsageExportMetadata> getCompanyFeatureUsage() {
         if (isCompanyFeatureUsage()) {
             return Optional.of(((CompanyFeatureUsageValue) value).value);
+        }
+        return Optional.empty();
+    }
+
+    public Optional<ConfigurationExportMetadata> getConfiguration() {
+        if (isConfiguration()) {
+            return Optional.of(((ConfigurationValue) value).value);
         }
         return Optional.empty();
     }
@@ -153,6 +168,8 @@ public final class DataExportMetadata {
 
         T visitCompanyFeatureUsage(CompanyFeatureUsageExportMetadata companyFeatureUsage);
 
+        T visitConfiguration(ConfigurationExportMetadata configuration);
+
         T visitCreditBalance(CreditBalanceExportMetadata creditBalance);
 
         T visitCreditLedger(CreditLedgerExportMetadata creditLedger);
@@ -172,6 +189,7 @@ public final class DataExportMetadata {
     @JsonSubTypes({
         @JsonSubTypes.Type(AuditLogValue.class),
         @JsonSubTypes.Type(CompanyFeatureUsageValue.class),
+        @JsonSubTypes.Type(ConfigurationValue.class),
         @JsonSubTypes.Type(CreditBalanceValue.class),
         @JsonSubTypes.Type(CreditLedgerValue.class),
         @JsonSubTypes.Type(EventValue.class),
@@ -248,6 +266,46 @@ public final class DataExportMetadata {
         }
 
         private boolean equalTo(CompanyFeatureUsageValue other) {
+            return value.equals(other.value);
+        }
+
+        @java.lang.Override
+        public int hashCode() {
+            return Objects.hash(this.value);
+        }
+
+        @java.lang.Override
+        public String toString() {
+            return "DataExportMetadata{" + "value: " + value + "}";
+        }
+    }
+
+    @JsonTypeName("configuration")
+    @JsonIgnoreProperties("export_type")
+    private static final class ConfigurationValue implements Value {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "export_type", allowSetters = true)
+        private ConfigurationExportMetadata value;
+
+        @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
+        private ConfigurationValue() {}
+
+        private ConfigurationValue(ConfigurationExportMetadata value) {
+            this.value = value;
+        }
+
+        @java.lang.Override
+        public <T> T visit(Visitor<T> visitor) {
+            return visitor.visitConfiguration(value);
+        }
+
+        @java.lang.Override
+        public boolean equals(Object other) {
+            if (this == other) return true;
+            return other instanceof ConfigurationValue && equalTo((ConfigurationValue) other);
+        }
+
+        private boolean equalTo(ConfigurationValue other) {
             return value.equals(other.value);
         }
 

@@ -114,7 +114,7 @@ public final class ZuoraCreditBundleMapping {
     }
 
     /**
-     * @return ID of the Zuora product rate plan the credit pack is sold as
+     * @return ID of the Zuora product rate plan the credit bundle is sold as
      */
     @JsonProperty("rate_plan_id")
     public String getRatePlanId() {
@@ -216,7 +216,7 @@ public final class ZuoraCreditBundleMapping {
 
     public interface RatePlanIdStage {
         /**
-         * <p>ID of the Zuora product rate plan the credit pack is sold as</p>
+         * <p>ID of the Zuora product rate plan the credit bundle is sold as</p>
          */
         UpdatedAtStage ratePlanId(@NotNull String ratePlanId);
     }
@@ -348,7 +348,7 @@ public final class ZuoraCreditBundleMapping {
         }
 
         /**
-         * <p>ID of the Zuora product rate plan the credit pack is sold as</p>
+         * <p>ID of the Zuora product rate plan the credit bundle is sold as</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

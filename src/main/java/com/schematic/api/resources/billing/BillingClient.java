@@ -34,7 +34,9 @@ import com.schematic.api.resources.billing.requests.StartCompanyTrialRequestBody
 import com.schematic.api.resources.billing.requests.UpdateBillingSettingsRequestBody;
 import com.schematic.api.resources.billing.requests.UpdateCompanyBillingProfileRequestBody;
 import com.schematic.api.resources.billing.requests.UpdateCompanyTrialRequestBody;
+import com.schematic.api.resources.billing.requests.UpdateInvoicePaymentOptionsRequestBody;
 import com.schematic.api.resources.billing.requests.UploadContractDocumentRequest;
+import com.schematic.api.resources.billing.requests.VoidAndReissueInvoiceRequestBody;
 import com.schematic.api.resources.billing.types.ApplyCompanyDiscountResponse;
 import com.schematic.api.resources.billing.types.ArchiveDiscountResponse;
 import com.schematic.api.resources.billing.types.ChargeNativeInvoiceResponse;
@@ -82,6 +84,7 @@ import com.schematic.api.resources.billing.types.UpdateBillingSettingsResponse;
 import com.schematic.api.resources.billing.types.UpdateCompanyBillingProfileResponse;
 import com.schematic.api.resources.billing.types.UpdateCompanyTrialResponse;
 import com.schematic.api.resources.billing.types.UpdateDiscountResponse;
+import com.schematic.api.resources.billing.types.UpdateInvoicePaymentOptionsResponse;
 import com.schematic.api.resources.billing.types.UploadContractDocumentResponse;
 import com.schematic.api.resources.billing.types.UpsertBillingCouponResponse;
 import com.schematic.api.resources.billing.types.UpsertBillingCustomerResponse;
@@ -91,6 +94,7 @@ import com.schematic.api.resources.billing.types.UpsertBillingProductResponse;
 import com.schematic.api.resources.billing.types.UpsertBillingSubscriptionResponse;
 import com.schematic.api.resources.billing.types.UpsertInvoiceResponse;
 import com.schematic.api.resources.billing.types.UpsertPaymentMethodResponse;
+import com.schematic.api.resources.billing.types.VoidAndReissueInvoiceResponse;
 import com.schematic.api.resources.billing.types.VoidNativeInvoiceResponse;
 import com.schematic.api.types.UpsertDiscountRequestBody;
 import java.io.File;
@@ -790,6 +794,18 @@ public class BillingClient {
                 .body();
     }
 
+    public UpdateInvoicePaymentOptionsResponse updateInvoicePaymentOptions(
+            String invoiceId, UpdateInvoicePaymentOptionsRequestBody request) {
+        return this.rawClient.updateInvoicePaymentOptions(invoiceId, request).body();
+    }
+
+    public UpdateInvoicePaymentOptionsResponse updateInvoicePaymentOptions(
+            String invoiceId, UpdateInvoicePaymentOptionsRequestBody request, RequestOptions requestOptions) {
+        return this.rawClient
+                .updateInvoicePaymentOptions(invoiceId, request, requestOptions)
+                .body();
+    }
+
     public InputStream downloadNativeInvoicePdf(String invoiceId) {
         return this.rawClient.downloadNativeInvoicePdf(invoiceId).body();
     }
@@ -806,6 +822,26 @@ public class BillingClient {
 
     public VoidNativeInvoiceResponse voidNativeInvoice(String invoiceId, RequestOptions requestOptions) {
         return this.rawClient.voidNativeInvoice(invoiceId, requestOptions).body();
+    }
+
+    public VoidAndReissueInvoiceResponse voidAndReissueInvoice(String invoiceId) {
+        return this.rawClient.voidAndReissueInvoice(invoiceId).body();
+    }
+
+    public VoidAndReissueInvoiceResponse voidAndReissueInvoice(String invoiceId, RequestOptions requestOptions) {
+        return this.rawClient.voidAndReissueInvoice(invoiceId, requestOptions).body();
+    }
+
+    public VoidAndReissueInvoiceResponse voidAndReissueInvoice(
+            String invoiceId, VoidAndReissueInvoiceRequestBody request) {
+        return this.rawClient.voidAndReissueInvoice(invoiceId, request).body();
+    }
+
+    public VoidAndReissueInvoiceResponse voidAndReissueInvoice(
+            String invoiceId, VoidAndReissueInvoiceRequestBody request, RequestOptions requestOptions) {
+        return this.rawClient
+                .voidAndReissueInvoice(invoiceId, request, requestOptions)
+                .body();
     }
 
     public CountBillingInvoicesResponse countBillingInvoices() {
