@@ -133,7 +133,7 @@ public final class ZuoraIntegrationConfig {
     }
 
     /**
-     * @return Whether each Zuora child account imports as a child company of its top-level account
+     * @return Whether imports create child companies: one for each Zuora child account at any level, under its top-level account, and one for each subscription_company_key_field value
      */
     @JsonProperty("import_account_hierarchy")
     public Optional<Boolean> getImportAccountHierarchy() {
@@ -141,7 +141,7 @@ public final class ZuoraIntegrationConfig {
     }
 
     /**
-     * @return The Zuora subscription field whose value keys the child company a subscription imports as; absent when subscriptions import onto their account's company
+     * @return The Zuora subscription field whose value keys the child company a subscription imports onto. Applies only when import_account_hierarchy is true; otherwise subscriptions import onto their account's company.
      */
     @JsonProperty("subscription_company_key_field")
     public Optional<String> getSubscriptionCompanyKeyField() {
@@ -262,14 +262,14 @@ public final class ZuoraIntegrationConfig {
         _FinalStage clientId(String clientId);
 
         /**
-         * <p>Whether each Zuora child account imports as a child company of its top-level account</p>
+         * <p>Whether imports create child companies: one for each Zuora child account at any level, under its top-level account, and one for each subscription_company_key_field value</p>
          */
         _FinalStage importAccountHierarchy(Optional<Boolean> importAccountHierarchy);
 
         _FinalStage importAccountHierarchy(Boolean importAccountHierarchy);
 
         /**
-         * <p>The Zuora subscription field whose value keys the child company a subscription imports as; absent when subscriptions import onto their account's company</p>
+         * <p>The Zuora subscription field whose value keys the child company a subscription imports onto. Applies only when import_account_hierarchy is true; otherwise subscriptions import onto their account's company.</p>
          */
         _FinalStage subscriptionCompanyKeyField(Optional<String> subscriptionCompanyKeyField);
 
@@ -329,7 +329,7 @@ public final class ZuoraIntegrationConfig {
         }
 
         /**
-         * <p>The Zuora subscription field whose value keys the child company a subscription imports as; absent when subscriptions import onto their account's company</p>
+         * <p>The Zuora subscription field whose value keys the child company a subscription imports onto. Applies only when import_account_hierarchy is true; otherwise subscriptions import onto their account's company.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -339,7 +339,7 @@ public final class ZuoraIntegrationConfig {
         }
 
         /**
-         * <p>The Zuora subscription field whose value keys the child company a subscription imports as; absent when subscriptions import onto their account's company</p>
+         * <p>The Zuora subscription field whose value keys the child company a subscription imports onto. Applies only when import_account_hierarchy is true; otherwise subscriptions import onto their account's company.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "subscription_company_key_field", nulls = Nulls.SKIP)
@@ -349,7 +349,7 @@ public final class ZuoraIntegrationConfig {
         }
 
         /**
-         * <p>Whether each Zuora child account imports as a child company of its top-level account</p>
+         * <p>Whether imports create child companies: one for each Zuora child account at any level, under its top-level account, and one for each subscription_company_key_field value</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -359,7 +359,7 @@ public final class ZuoraIntegrationConfig {
         }
 
         /**
-         * <p>Whether each Zuora child account imports as a child company of its top-level account</p>
+         * <p>Whether imports create child companies: one for each Zuora child account at any level, under its top-level account, and one for each subscription_company_key_field value</p>
          */
         @java.lang.Override
         @JsonSetter(value = "import_account_hierarchy", nulls = Nulls.SKIP)

@@ -18,14 +18,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
-import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = CreditsCreditPurchaseSuccess.Builder.class)
 public final class CreditsCreditPurchaseSuccess {
-    private final String bundleId;
+    private final Optional<String> bundleId;
 
-    private final String bundleName;
+    private final Optional<String> bundleName;
 
     private final Optional<CreditsWebhookCompanySummary> company;
 
@@ -38,8 +37,8 @@ public final class CreditsCreditPurchaseSuccess {
     private final Map<String, Object> additionalProperties;
 
     private CreditsCreditPurchaseSuccess(
-            String bundleId,
-            String bundleName,
+            Optional<String> bundleId,
+            Optional<String> bundleName,
             Optional<CreditsWebhookCompanySummary> company,
             Optional<CreditsWebhookCreditSummary> credit,
             List<String> grantIds,
@@ -55,12 +54,12 @@ public final class CreditsCreditPurchaseSuccess {
     }
 
     @JsonProperty("bundle_id")
-    public String getBundleId() {
+    public Optional<String> getBundleId() {
         return bundleId;
     }
 
     @JsonProperty("bundle_name")
-    public String getBundleName() {
+    public Optional<String> getBundleName() {
         return bundleName;
     }
 
@@ -114,22 +113,14 @@ public final class CreditsCreditPurchaseSuccess {
         return ObjectMappers.stringify(this);
     }
 
-    public static BundleIdStage builder() {
+    public static QuantityStage builder() {
         return new Builder();
-    }
-
-    public interface BundleIdStage {
-        BundleNameStage bundleId(@NotNull String bundleId);
-
-        Builder from(CreditsCreditPurchaseSuccess other);
-    }
-
-    public interface BundleNameStage {
-        QuantityStage bundleName(@NotNull String bundleName);
     }
 
     public interface QuantityStage {
         _FinalStage quantity(long quantity);
+
+        Builder from(CreditsCreditPurchaseSuccess other);
     }
 
     public interface _FinalStage {
@@ -138,6 +129,14 @@ public final class CreditsCreditPurchaseSuccess {
         _FinalStage additionalProperty(String key, Object value);
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+        _FinalStage bundleId(Optional<String> bundleId);
+
+        _FinalStage bundleId(String bundleId);
+
+        _FinalStage bundleName(Optional<String> bundleName);
+
+        _FinalStage bundleName(String bundleName);
 
         _FinalStage company(Optional<CreditsWebhookCompanySummary> company);
 
@@ -155,11 +154,7 @@ public final class CreditsCreditPurchaseSuccess {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements BundleIdStage, BundleNameStage, QuantityStage, _FinalStage {
-        private String bundleId;
-
-        private String bundleName;
-
+    public static final class Builder implements QuantityStage, _FinalStage {
         private long quantity;
 
         private List<String> grantIds = new ArrayList<>();
@@ -167,6 +162,10 @@ public final class CreditsCreditPurchaseSuccess {
         private Optional<CreditsWebhookCreditSummary> credit = Optional.empty();
 
         private Optional<CreditsWebhookCompanySummary> company = Optional.empty();
+
+        private Optional<String> bundleName = Optional.empty();
+
+        private Optional<String> bundleId = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -180,20 +179,6 @@ public final class CreditsCreditPurchaseSuccess {
             credit(other.getCredit());
             grantIds(other.getGrantIds());
             quantity(other.getQuantity());
-            return this;
-        }
-
-        @java.lang.Override
-        @JsonSetter("bundle_id")
-        public BundleNameStage bundleId(@NotNull String bundleId) {
-            this.bundleId = Objects.requireNonNull(bundleId, "bundleId must not be null");
-            return this;
-        }
-
-        @java.lang.Override
-        @JsonSetter("bundle_name")
-        public QuantityStage bundleName(@NotNull String bundleName) {
-            this.bundleName = Objects.requireNonNull(bundleName, "bundleName must not be null");
             return this;
         }
 
@@ -251,6 +236,32 @@ public final class CreditsCreditPurchaseSuccess {
         @JsonSetter(value = "company", nulls = Nulls.SKIP)
         public _FinalStage company(Optional<CreditsWebhookCompanySummary> company) {
             this.company = company;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage bundleName(String bundleName) {
+            this.bundleName = Optional.ofNullable(bundleName);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "bundle_name", nulls = Nulls.SKIP)
+        public _FinalStage bundleName(Optional<String> bundleName) {
+            this.bundleName = bundleName;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage bundleId(String bundleId) {
+            this.bundleId = Optional.ofNullable(bundleId);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "bundle_id", nulls = Nulls.SKIP)
+        public _FinalStage bundleId(Optional<String> bundleId) {
+            this.bundleId = bundleId;
             return this;
         }
 

@@ -3,9 +3,7 @@
  */
 package com.schematic.api;
 
-import com.schematic.api.core.BaseSchematicHttpResponse;
 import com.schematic.api.core.ClientOptions;
-import com.schematic.api.core.RequestOptions;
 import com.schematic.api.core.Suppliers;
 import com.schematic.api.resources.accesstokens.AsyncAccesstokensClient;
 import com.schematic.api.resources.accounts.AsyncAccountsClient;
@@ -30,13 +28,10 @@ import com.schematic.api.resources.planmigrations.AsyncPlanmigrationsClient;
 import com.schematic.api.resources.plans.AsyncPlansClient;
 import com.schematic.api.resources.scheduledcheckout.AsyncScheduledcheckoutClient;
 import com.schematic.api.resources.webhooks.AsyncWebhooksClient;
-import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
 
 public class AsyncBaseSchematic implements AutoCloseable {
     protected final ClientOptions clientOptions;
-
-    private final AsyncRawBaseSchematic rawClient;
 
     protected final Supplier<AsyncAccountsClient> accountsClient;
 
@@ -86,7 +81,6 @@ public class AsyncBaseSchematic implements AutoCloseable {
 
     public AsyncBaseSchematic(ClientOptions clientOptions) {
         this.clientOptions = clientOptions;
-        this.rawClient = new AsyncRawBaseSchematic(clientOptions);
         this.accountsClient = Suppliers.memoize(() -> new AsyncAccountsClient(clientOptions));
         this.billingClient = Suppliers.memoize(() -> new AsyncBillingClient(clientOptions));
         this.creditsClient = Suppliers.memoize(() -> new AsyncCreditsClient(clientOptions));
@@ -111,35 +105,6 @@ public class AsyncBaseSchematic implements AutoCloseable {
         this.scheduledcheckoutClient = Suppliers.memoize(() -> new AsyncScheduledcheckoutClient(clientOptions));
         this.accesstokensClient = Suppliers.memoize(() -> new AsyncAccesstokensClient(clientOptions));
         this.webhooksClient = Suppliers.memoize(() -> new AsyncWebhooksClient(clientOptions));
-    }
-
-    /**
-     * Get responses with HTTP metadata like headers
-     */
-    public AsyncRawBaseSchematic withRawResponse() {
-        return this.rawClient;
-    }
-
-    public CompletableFuture<Void> getCreditLedger() {
-        CompletableFuture<BaseSchematicHttpResponse<Void>> rawFuture = this.rawClient.getCreditLedger();
-        CompletableFuture<Void> future = rawFuture.thenApply(response -> response.body());
-        future.whenComplete((result_, throwable_) -> {
-            if (future.isCancelled()) {
-                rawFuture.cancel(true);
-            }
-        });
-        return future;
-    }
-
-    public CompletableFuture<Void> getCreditLedger(RequestOptions requestOptions) {
-        CompletableFuture<BaseSchematicHttpResponse<Void>> rawFuture = this.rawClient.getCreditLedger(requestOptions);
-        CompletableFuture<Void> future = rawFuture.thenApply(response -> response.body());
-        future.whenComplete((result_, throwable_) -> {
-            if (future.isCancelled()) {
-                rawFuture.cancel(true);
-            }
-        });
-        return future;
     }
 
     public AsyncAccountsClient accounts() {

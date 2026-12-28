@@ -38,6 +38,8 @@ public final class PublishPlanVersionRequestBody {
 
     private final Optional<BillingCollectionMethod> collectionMethod;
 
+    private final Optional<Collector> collector;
+
     private final Optional<String> couponExternalId;
 
     private final Optional<List<CheckoutFieldValue>> customFieldValues;
@@ -54,6 +56,8 @@ public final class PublishPlanVersionRequestBody {
 
     private final Optional<Long> gatingDays;
 
+    private final Optional<String> legalName;
+
     private final PlanVersionMigrationStrategy migrationStrategy;
 
     private final Optional<PaymentGating> paymentGating;
@@ -64,6 +68,8 @@ public final class PublishPlanVersionRequestBody {
 
     private final Optional<MigrationProrationBehavior> prorationBehavior;
 
+    private final Optional<String> purchaseOrder;
+
     private final Optional<Boolean> requireNoMigration;
 
     private final Optional<OffsetDateTime> scheduledAt;
@@ -71,6 +77,8 @@ public final class PublishPlanVersionRequestBody {
     private final Optional<Boolean> sendInvoice;
 
     private final Optional<TaxIdInput> taxId;
+
+    private final Optional<List<TaxIdInput>> taxIds;
 
     private final Optional<PlanVersionTerm> term;
 
@@ -88,6 +96,7 @@ public final class PublishPlanVersionRequestBody {
             Optional<String> billingEntityId,
             Optional<OffsetDateTime> billingStartDate,
             Optional<BillingCollectionMethod> collectionMethod,
+            Optional<Collector> collector,
             Optional<String> couponExternalId,
             Optional<List<CheckoutFieldValue>> customFieldValues,
             Optional<String> customerEmail,
@@ -96,15 +105,18 @@ public final class PublishPlanVersionRequestBody {
             Optional<OffsetDateTime> endDate,
             List<String> excludedCompanyIds,
             Optional<Long> gatingDays,
+            Optional<String> legalName,
             PlanVersionMigrationStrategy migrationStrategy,
             Optional<PaymentGating> paymentGating,
             Optional<String> phone,
             Optional<Boolean> prorateFirstPeriod,
             Optional<MigrationProrationBehavior> prorationBehavior,
+            Optional<String> purchaseOrder,
             Optional<Boolean> requireNoMigration,
             Optional<OffsetDateTime> scheduledAt,
             Optional<Boolean> sendInvoice,
             Optional<TaxIdInput> taxId,
+            Optional<List<TaxIdInput>> taxIds,
             Optional<PlanVersionTerm> term,
             Optional<OffsetDateTime> trialEnd,
             Optional<BillingSubscriptionTrialEndSetting> trialEndBehavior,
@@ -116,6 +128,7 @@ public final class PublishPlanVersionRequestBody {
         this.billingEntityId = billingEntityId;
         this.billingStartDate = billingStartDate;
         this.collectionMethod = collectionMethod;
+        this.collector = collector;
         this.couponExternalId = couponExternalId;
         this.customFieldValues = customFieldValues;
         this.customerEmail = customerEmail;
@@ -124,15 +137,18 @@ public final class PublishPlanVersionRequestBody {
         this.endDate = endDate;
         this.excludedCompanyIds = excludedCompanyIds;
         this.gatingDays = gatingDays;
+        this.legalName = legalName;
         this.migrationStrategy = migrationStrategy;
         this.paymentGating = paymentGating;
         this.phone = phone;
         this.prorateFirstPeriod = prorateFirstPeriod;
         this.prorationBehavior = prorationBehavior;
+        this.purchaseOrder = purchaseOrder;
         this.requireNoMigration = requireNoMigration;
         this.scheduledAt = scheduledAt;
         this.sendInvoice = sendInvoice;
         this.taxId = taxId;
+        this.taxIds = taxIds;
         this.term = term;
         this.trialEnd = trialEnd;
         this.trialEndBehavior = trialEndBehavior;
@@ -193,6 +209,14 @@ public final class PublishPlanVersionRequestBody {
     }
 
     /**
+     * @return Who collects payment on the company's invoices: external or stripe_payments. Only when Schematic bills the company. Applies to the company's billing profile. Omitted keeps the billing profile's collector, which a new profile takes from the account's billing settings.
+     */
+    @JsonProperty("collector")
+    public Optional<Collector> getCollector() {
+        return collector;
+    }
+
+    /**
      * @return A Stripe coupon to apply. On a custom-plan republish it discounts the amendment invoice and is only used when that invoice is raised today; it must exist in Stripe. It is attached to the subscription, so a repeating or forever coupon also discounts the renewals that follow.
      */
     @JsonProperty("coupon_external_id")
@@ -247,6 +271,14 @@ public final class PublishPlanVersionRequestBody {
         return gatingDays;
     }
 
+    /**
+     * @return The name invoices are addressed to in place of the company's name. Stored on the company's billing profile and printed on invoices Schematic issues. Only honored on a first publish that starts a subscription. Omitted or blank keeps the billing profile's legal name.
+     */
+    @JsonProperty("legal_name")
+    public Optional<String> getLegalName() {
+        return legalName;
+    }
+
     @JsonProperty("migration_strategy")
     public PlanVersionMigrationStrategy getMigrationStrategy() {
         return migrationStrategy;
@@ -282,6 +314,14 @@ public final class PublishPlanVersionRequestBody {
     }
 
     /**
+     * @return A purchase order number printed on every invoice. Stored on the company's billing profile; when Stripe bills the company it is also added to the Stripe customer's invoice custom fields, at most 140 characters. Only honored on a first publish that starts a subscription. Omitted or blank keeps the billing profile's purchase order.
+     */
+    @JsonProperty("purchase_order")
+    public Optional<String> getPurchaseOrder() {
+        return purchaseOrder;
+    }
+
+    /**
      * @return Refuse the publish if any company would be migrated onto the new version
      */
     @JsonProperty("require_no_migration")
@@ -308,6 +348,14 @@ public final class PublishPlanVersionRequestBody {
     @JsonProperty("tax_id")
     public Optional<TaxIdInput> getTaxId() {
         return taxId;
+    }
+
+    /**
+     * @return Every tax ID printed on the company's invoices, replacing the ones it holds. Only honored on a first publish that starts a subscription. Not accepted with tax_id.
+     */
+    @JsonProperty("tax_ids")
+    public Optional<List<TaxIdInput>> getTaxIds() {
+        return taxIds;
     }
 
     /**
@@ -353,6 +401,7 @@ public final class PublishPlanVersionRequestBody {
                 && billingEntityId.equals(other.billingEntityId)
                 && billingStartDate.equals(other.billingStartDate)
                 && collectionMethod.equals(other.collectionMethod)
+                && collector.equals(other.collector)
                 && couponExternalId.equals(other.couponExternalId)
                 && customFieldValues.equals(other.customFieldValues)
                 && customerEmail.equals(other.customerEmail)
@@ -361,15 +410,18 @@ public final class PublishPlanVersionRequestBody {
                 && endDate.equals(other.endDate)
                 && excludedCompanyIds.equals(other.excludedCompanyIds)
                 && gatingDays.equals(other.gatingDays)
+                && legalName.equals(other.legalName)
                 && migrationStrategy.equals(other.migrationStrategy)
                 && paymentGating.equals(other.paymentGating)
                 && phone.equals(other.phone)
                 && prorateFirstPeriod.equals(other.prorateFirstPeriod)
                 && prorationBehavior.equals(other.prorationBehavior)
+                && purchaseOrder.equals(other.purchaseOrder)
                 && requireNoMigration.equals(other.requireNoMigration)
                 && scheduledAt.equals(other.scheduledAt)
                 && sendInvoice.equals(other.sendInvoice)
                 && taxId.equals(other.taxId)
+                && taxIds.equals(other.taxIds)
                 && term.equals(other.term)
                 && trialEnd.equals(other.trialEnd)
                 && trialEndBehavior.equals(other.trialEndBehavior);
@@ -385,6 +437,7 @@ public final class PublishPlanVersionRequestBody {
                 this.billingEntityId,
                 this.billingStartDate,
                 this.collectionMethod,
+                this.collector,
                 this.couponExternalId,
                 this.customFieldValues,
                 this.customerEmail,
@@ -393,15 +446,18 @@ public final class PublishPlanVersionRequestBody {
                 this.endDate,
                 this.excludedCompanyIds,
                 this.gatingDays,
+                this.legalName,
                 this.migrationStrategy,
                 this.paymentGating,
                 this.phone,
                 this.prorateFirstPeriod,
                 this.prorationBehavior,
+                this.purchaseOrder,
                 this.requireNoMigration,
                 this.scheduledAt,
                 this.sendInvoice,
                 this.taxId,
+                this.taxIds,
                 this.term,
                 this.trialEnd,
                 this.trialEndBehavior);
@@ -476,6 +532,13 @@ public final class PublishPlanVersionRequestBody {
         _FinalStage collectionMethod(BillingCollectionMethod collectionMethod);
 
         /**
+         * <p>Who collects payment on the company's invoices: external or stripe_payments. Only when Schematic bills the company. Applies to the company's billing profile. Omitted keeps the billing profile's collector, which a new profile takes from the account's billing settings.</p>
+         */
+        _FinalStage collector(Optional<Collector> collector);
+
+        _FinalStage collector(Collector collector);
+
+        /**
          * <p>A Stripe coupon to apply. On a custom-plan republish it discounts the amendment invoice and is only used when that invoice is raised today; it must exist in Stripe. It is attached to the subscription, so a repeating or forever coupon also discounts the renewals that follow.</p>
          */
         _FinalStage couponExternalId(Optional<String> couponExternalId);
@@ -525,6 +588,13 @@ public final class PublishPlanVersionRequestBody {
         _FinalStage gatingDays(Long gatingDays);
 
         /**
+         * <p>The name invoices are addressed to in place of the company's name. Stored on the company's billing profile and printed on invoices Schematic issues. Only honored on a first publish that starts a subscription. Omitted or blank keeps the billing profile's legal name.</p>
+         */
+        _FinalStage legalName(Optional<String> legalName);
+
+        _FinalStage legalName(String legalName);
+
+        /**
          * <p>What happens to the company's access when an invoice passes its due date. keep_serving keeps the plan and marks the subscription past due. revoke_after takes the plan away after gating_days, only when Schematic bills the company. When Stripe bills it, follow_stripe leaves access to the subscription's status, as on a standard plan, and default follows the plan, which keeps serving on a custom plan. Applies to every invoice on the company's contract and never creates a plan version. Omitted keeps the contract's setting.</p>
          */
         _FinalStage paymentGating(Optional<PaymentGating> paymentGating);
@@ -550,6 +620,13 @@ public final class PublishPlanVersionRequestBody {
         _FinalStage prorationBehavior(MigrationProrationBehavior prorationBehavior);
 
         /**
+         * <p>A purchase order number printed on every invoice. Stored on the company's billing profile; when Stripe bills the company it is also added to the Stripe customer's invoice custom fields, at most 140 characters. Only honored on a first publish that starts a subscription. Omitted or blank keeps the billing profile's purchase order.</p>
+         */
+        _FinalStage purchaseOrder(Optional<String> purchaseOrder);
+
+        _FinalStage purchaseOrder(String purchaseOrder);
+
+        /**
          * <p>Refuse the publish if any company would be migrated onto the new version</p>
          */
         _FinalStage requireNoMigration(Optional<Boolean> requireNoMigration);
@@ -573,6 +650,13 @@ public final class PublishPlanVersionRequestBody {
         _FinalStage taxId(Optional<TaxIdInput> taxId);
 
         _FinalStage taxId(TaxIdInput taxId);
+
+        /**
+         * <p>Every tax ID printed on the company's invoices, replacing the ones it holds. Only honored on a first publish that starts a subscription. Not accepted with tax_id.</p>
+         */
+        _FinalStage taxIds(Optional<List<TaxIdInput>> taxIds);
+
+        _FinalStage taxIds(List<TaxIdInput> taxIds);
 
         /**
          * <p>Which term a custom-plan republish covers. current_term, the default, changes the term the company is in. next_term starts a new term without prorating anything: with migration_strategy end_of_billing_period when the current term ends, or with scheduled on the last renewal on or before scheduled_at. A next term takes its own end_date (required when the version doesn't renew), collection_method, days_until_due, send_invoice and coupon_external_id, which apply to every invoice of the new term. Only for a custom plan billed through Stripe.</p>
@@ -606,6 +690,8 @@ public final class PublishPlanVersionRequestBody {
 
         private Optional<PlanVersionTerm> term = Optional.empty();
 
+        private Optional<List<TaxIdInput>> taxIds = Optional.empty();
+
         private Optional<TaxIdInput> taxId = Optional.empty();
 
         private Optional<Boolean> sendInvoice = Optional.empty();
@@ -614,6 +700,8 @@ public final class PublishPlanVersionRequestBody {
 
         private Optional<Boolean> requireNoMigration = Optional.empty();
 
+        private Optional<String> purchaseOrder = Optional.empty();
+
         private Optional<MigrationProrationBehavior> prorationBehavior = Optional.empty();
 
         private Optional<Boolean> prorateFirstPeriod = Optional.empty();
@@ -621,6 +709,8 @@ public final class PublishPlanVersionRequestBody {
         private Optional<String> phone = Optional.empty();
 
         private Optional<PaymentGating> paymentGating = Optional.empty();
+
+        private Optional<String> legalName = Optional.empty();
 
         private Optional<Long> gatingDays = Optional.empty();
 
@@ -637,6 +727,8 @@ public final class PublishPlanVersionRequestBody {
         private Optional<List<CheckoutFieldValue>> customFieldValues = Optional.empty();
 
         private Optional<String> couponExternalId = Optional.empty();
+
+        private Optional<Collector> collector = Optional.empty();
 
         private Optional<BillingCollectionMethod> collectionMethod = Optional.empty();
 
@@ -665,6 +757,7 @@ public final class PublishPlanVersionRequestBody {
             billingEntityId(other.getBillingEntityId());
             billingStartDate(other.getBillingStartDate());
             collectionMethod(other.getCollectionMethod());
+            collector(other.getCollector());
             couponExternalId(other.getCouponExternalId());
             customFieldValues(other.getCustomFieldValues());
             customerEmail(other.getCustomerEmail());
@@ -673,15 +766,18 @@ public final class PublishPlanVersionRequestBody {
             endDate(other.getEndDate());
             excludedCompanyIds(other.getExcludedCompanyIds());
             gatingDays(other.getGatingDays());
+            legalName(other.getLegalName());
             migrationStrategy(other.getMigrationStrategy());
             paymentGating(other.getPaymentGating());
             phone(other.getPhone());
             prorateFirstPeriod(other.getProrateFirstPeriod());
             prorationBehavior(other.getProrationBehavior());
+            purchaseOrder(other.getPurchaseOrder());
             requireNoMigration(other.getRequireNoMigration());
             scheduledAt(other.getScheduledAt());
             sendInvoice(other.getSendInvoice());
             taxId(other.getTaxId());
+            taxIds(other.getTaxIds());
             term(other.getTerm());
             trialEnd(other.getTrialEnd());
             trialEndBehavior(other.getTrialEndBehavior());
@@ -752,6 +848,26 @@ public final class PublishPlanVersionRequestBody {
         @JsonSetter(value = "term", nulls = Nulls.SKIP)
         public _FinalStage term(Optional<PlanVersionTerm> term) {
             this.term = term;
+            return this;
+        }
+
+        /**
+         * <p>Every tax ID printed on the company's invoices, replacing the ones it holds. Only honored on a first publish that starts a subscription. Not accepted with tax_id.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage taxIds(List<TaxIdInput> taxIds) {
+            this.taxIds = Optional.ofNullable(taxIds);
+            return this;
+        }
+
+        /**
+         * <p>Every tax ID printed on the company's invoices, replacing the ones it holds. Only honored on a first publish that starts a subscription. Not accepted with tax_id.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "tax_ids", nulls = Nulls.SKIP)
+        public _FinalStage taxIds(Optional<List<TaxIdInput>> taxIds) {
+            this.taxIds = taxIds;
             return this;
         }
 
@@ -829,6 +945,26 @@ public final class PublishPlanVersionRequestBody {
         }
 
         /**
+         * <p>A purchase order number printed on every invoice. Stored on the company's billing profile; when Stripe bills the company it is also added to the Stripe customer's invoice custom fields, at most 140 characters. Only honored on a first publish that starts a subscription. Omitted or blank keeps the billing profile's purchase order.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage purchaseOrder(String purchaseOrder) {
+            this.purchaseOrder = Optional.ofNullable(purchaseOrder);
+            return this;
+        }
+
+        /**
+         * <p>A purchase order number printed on every invoice. Stored on the company's billing profile; when Stripe bills the company it is also added to the Stripe customer's invoice custom fields, at most 140 characters. Only honored on a first publish that starts a subscription. Omitted or blank keeps the billing profile's purchase order.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "purchase_order", nulls = Nulls.SKIP)
+        public _FinalStage purchaseOrder(Optional<String> purchaseOrder) {
+            this.purchaseOrder = purchaseOrder;
+            return this;
+        }
+
+        /**
          * <p>How Stripe handles the price difference when companies are migrated. With migration_strategy immediate, omitted means create_prorations. With end_of_billing_period only none is accepted and means the same as omitting it: the change lands on the renewal boundary, so there is nothing to prorate. With scheduled any value is accepted and omitted means none. Not accepted with leave.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -898,6 +1034,26 @@ public final class PublishPlanVersionRequestBody {
         @JsonSetter(value = "payment_gating", nulls = Nulls.SKIP)
         public _FinalStage paymentGating(Optional<PaymentGating> paymentGating) {
             this.paymentGating = paymentGating;
+            return this;
+        }
+
+        /**
+         * <p>The name invoices are addressed to in place of the company's name. Stored on the company's billing profile and printed on invoices Schematic issues. Only honored on a first publish that starts a subscription. Omitted or blank keeps the billing profile's legal name.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage legalName(String legalName) {
+            this.legalName = Optional.ofNullable(legalName);
+            return this;
+        }
+
+        /**
+         * <p>The name invoices are addressed to in place of the company's name. Stored on the company's billing profile and printed on invoices Schematic issues. Only honored on a first publish that starts a subscription. Omitted or blank keeps the billing profile's legal name.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "legal_name", nulls = Nulls.SKIP)
+        public _FinalStage legalName(Optional<String> legalName) {
+            this.legalName = legalName;
             return this;
         }
 
@@ -1052,6 +1208,26 @@ public final class PublishPlanVersionRequestBody {
         }
 
         /**
+         * <p>Who collects payment on the company's invoices: external or stripe_payments. Only when Schematic bills the company. Applies to the company's billing profile. Omitted keeps the billing profile's collector, which a new profile takes from the account's billing settings.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage collector(Collector collector) {
+            this.collector = Optional.ofNullable(collector);
+            return this;
+        }
+
+        /**
+         * <p>Who collects payment on the company's invoices: external or stripe_payments. Only when Schematic bills the company. Applies to the company's billing profile. Omitted keeps the billing profile's collector, which a new profile takes from the account's billing settings.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "collector", nulls = Nulls.SKIP)
+        public _FinalStage collector(Optional<Collector> collector) {
+            this.collector = collector;
+            return this;
+        }
+
+        /**
          * <p>How a custom plan's invoice is collected. send_invoice issues it for the company to pay; charge_automatically charges the default payment method straight away. On a first publish, omitted charges the default payment method when the company has one and the first period is billed, and sends the invoice otherwise. On a republish, omitted means send_invoice, and it is only accepted with migration_strategy immediate and proration_behavior always_invoice.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -1194,6 +1370,7 @@ public final class PublishPlanVersionRequestBody {
                     billingEntityId,
                     billingStartDate,
                     collectionMethod,
+                    collector,
                     couponExternalId,
                     customFieldValues,
                     customerEmail,
@@ -1202,15 +1379,18 @@ public final class PublishPlanVersionRequestBody {
                     endDate,
                     excludedCompanyIds,
                     gatingDays,
+                    legalName,
                     migrationStrategy,
                     paymentGating,
                     phone,
                     prorateFirstPeriod,
                     prorationBehavior,
+                    purchaseOrder,
                     requireNoMigration,
                     scheduledAt,
                     sendInvoice,
                     taxId,
+                    taxIds,
                     term,
                     trialEnd,
                     trialEndBehavior,
@@ -1226,6 +1406,7 @@ public final class PublishPlanVersionRequestBody {
                     || key.equalsIgnoreCase("billing_entity_id")
                     || key.equalsIgnoreCase("billing_start_date")
                     || key.equalsIgnoreCase("collection_method")
+                    || key.equalsIgnoreCase("collector")
                     || key.equalsIgnoreCase("coupon_external_id")
                     || key.equalsIgnoreCase("custom_field_values")
                     || key.equalsIgnoreCase("customer_email")
@@ -1234,15 +1415,18 @@ public final class PublishPlanVersionRequestBody {
                     || key.equalsIgnoreCase("end_date")
                     || key.equalsIgnoreCase("excluded_company_ids")
                     || key.equalsIgnoreCase("gating_days")
+                    || key.equalsIgnoreCase("legal_name")
                     || key.equalsIgnoreCase("migration_strategy")
                     || key.equalsIgnoreCase("payment_gating")
                     || key.equalsIgnoreCase("phone")
                     || key.equalsIgnoreCase("prorate_first_period")
                     || key.equalsIgnoreCase("proration_behavior")
+                    || key.equalsIgnoreCase("purchase_order")
                     || key.equalsIgnoreCase("require_no_migration")
                     || key.equalsIgnoreCase("scheduled_at")
                     || key.equalsIgnoreCase("send_invoice")
                     || key.equalsIgnoreCase("tax_id")
+                    || key.equalsIgnoreCase("tax_ids")
                     || key.equalsIgnoreCase("term")
                     || key.equalsIgnoreCase("trial_end")
                     || key.equalsIgnoreCase("trial_end_behavior")) {
