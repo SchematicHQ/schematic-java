@@ -27,6 +27,8 @@ public final class BillingSettingsResponseData {
 
     private final Optional<BillingProviderType> defaultProviderType;
 
+    private final InvoiceEmailMode invoiceEmailMode;
+
     private final Optional<String> invoiceReplyToEmail;
 
     private final Optional<String> paymentInstructions;
@@ -39,6 +41,7 @@ public final class BillingSettingsResponseData {
             Optional<BusinessDetailsResponseData> businessDetails,
             Collector defaultCollector,
             Optional<BillingProviderType> defaultProviderType,
+            InvoiceEmailMode invoiceEmailMode,
             Optional<String> invoiceReplyToEmail,
             Optional<String> paymentInstructions,
             boolean schematicBillingEnabled,
@@ -46,6 +49,7 @@ public final class BillingSettingsResponseData {
         this.businessDetails = businessDetails;
         this.defaultCollector = defaultCollector;
         this.defaultProviderType = defaultProviderType;
+        this.invoiceEmailMode = invoiceEmailMode;
         this.invoiceReplyToEmail = invoiceReplyToEmail;
         this.paymentInstructions = paymentInstructions;
         this.schematicBillingEnabled = schematicBillingEnabled;
@@ -71,7 +75,15 @@ public final class BillingSettingsResponseData {
     }
 
     /**
-     * @return Where a payer's reply to an invoice email goes. Null until set, and Schematic sends no invoice email while it is null.
+     * @return Who Schematic emails each invoice it finalizes to: the billing email on the invoice, or no one.
+     */
+    @JsonProperty("invoice_email_mode")
+    public InvoiceEmailMode getInvoiceEmailMode() {
+        return invoiceEmailMode;
+    }
+
+    /**
+     * @return Where a payer's reply to an invoice email goes. Null until set.
      */
     @JsonProperty("invoice_reply_to_email")
     public Optional<String> getInvoiceReplyToEmail() {
@@ -109,6 +121,7 @@ public final class BillingSettingsResponseData {
         return businessDetails.equals(other.businessDetails)
                 && defaultCollector.equals(other.defaultCollector)
                 && defaultProviderType.equals(other.defaultProviderType)
+                && invoiceEmailMode.equals(other.invoiceEmailMode)
                 && invoiceReplyToEmail.equals(other.invoiceReplyToEmail)
                 && paymentInstructions.equals(other.paymentInstructions)
                 && schematicBillingEnabled == other.schematicBillingEnabled;
@@ -120,6 +133,7 @@ public final class BillingSettingsResponseData {
                 this.businessDetails,
                 this.defaultCollector,
                 this.defaultProviderType,
+                this.invoiceEmailMode,
                 this.invoiceReplyToEmail,
                 this.paymentInstructions,
                 this.schematicBillingEnabled);
@@ -135,9 +149,16 @@ public final class BillingSettingsResponseData {
     }
 
     public interface DefaultCollectorStage {
-        SchematicBillingEnabledStage defaultCollector(@NotNull Collector defaultCollector);
+        InvoiceEmailModeStage defaultCollector(@NotNull Collector defaultCollector);
 
         Builder from(BillingSettingsResponseData other);
+    }
+
+    public interface InvoiceEmailModeStage {
+        /**
+         * <p>Who Schematic emails each invoice it finalizes to: the billing email on the invoice, or no one.</p>
+         */
+        SchematicBillingEnabledStage invoiceEmailMode(@NotNull InvoiceEmailMode invoiceEmailMode);
     }
 
     public interface SchematicBillingEnabledStage {
@@ -166,7 +187,7 @@ public final class BillingSettingsResponseData {
         _FinalStage defaultProviderType(BillingProviderType defaultProviderType);
 
         /**
-         * <p>Where a payer's reply to an invoice email goes. Null until set, and Schematic sends no invoice email while it is null.</p>
+         * <p>Where a payer's reply to an invoice email goes. Null until set.</p>
          */
         _FinalStage invoiceReplyToEmail(Optional<String> invoiceReplyToEmail);
 
@@ -181,8 +202,11 @@ public final class BillingSettingsResponseData {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements DefaultCollectorStage, SchematicBillingEnabledStage, _FinalStage {
+    public static final class Builder
+            implements DefaultCollectorStage, InvoiceEmailModeStage, SchematicBillingEnabledStage, _FinalStage {
         private Collector defaultCollector;
+
+        private InvoiceEmailMode invoiceEmailMode;
 
         private boolean schematicBillingEnabled;
 
@@ -203,6 +227,7 @@ public final class BillingSettingsResponseData {
             businessDetails(other.getBusinessDetails());
             defaultCollector(other.getDefaultCollector());
             defaultProviderType(other.getDefaultProviderType());
+            invoiceEmailMode(other.getInvoiceEmailMode());
             invoiceReplyToEmail(other.getInvoiceReplyToEmail());
             paymentInstructions(other.getPaymentInstructions());
             schematicBillingEnabled(other.getSchematicBillingEnabled());
@@ -211,8 +236,19 @@ public final class BillingSettingsResponseData {
 
         @java.lang.Override
         @JsonSetter("default_collector")
-        public SchematicBillingEnabledStage defaultCollector(@NotNull Collector defaultCollector) {
+        public InvoiceEmailModeStage defaultCollector(@NotNull Collector defaultCollector) {
             this.defaultCollector = Objects.requireNonNull(defaultCollector, "defaultCollector must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Who Schematic emails each invoice it finalizes to: the billing email on the invoice, or no one.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("invoice_email_mode")
+        public SchematicBillingEnabledStage invoiceEmailMode(@NotNull InvoiceEmailMode invoiceEmailMode) {
+            this.invoiceEmailMode = Objects.requireNonNull(invoiceEmailMode, "invoiceEmailMode must not be null");
             return this;
         }
 
@@ -248,7 +284,7 @@ public final class BillingSettingsResponseData {
         }
 
         /**
-         * <p>Where a payer's reply to an invoice email goes. Null until set, and Schematic sends no invoice email while it is null.</p>
+         * <p>Where a payer's reply to an invoice email goes. Null until set.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -258,7 +294,7 @@ public final class BillingSettingsResponseData {
         }
 
         /**
-         * <p>Where a payer's reply to an invoice email goes. Null until set, and Schematic sends no invoice email while it is null.</p>
+         * <p>Where a payer's reply to an invoice email goes. Null until set.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "invoice_reply_to_email", nulls = Nulls.SKIP)
@@ -306,6 +342,7 @@ public final class BillingSettingsResponseData {
                     businessDetails,
                     defaultCollector,
                     defaultProviderType,
+                    invoiceEmailMode,
                     invoiceReplyToEmail,
                     paymentInstructions,
                     schematicBillingEnabled,
@@ -317,6 +354,7 @@ public final class BillingSettingsResponseData {
             if (key.equalsIgnoreCase("business_details")
                     || key.equalsIgnoreCase("default_collector")
                     || key.equalsIgnoreCase("default_provider_type")
+                    || key.equalsIgnoreCase("invoice_email_mode")
                     || key.equalsIgnoreCase("invoice_reply_to_email")
                     || key.equalsIgnoreCase("payment_instructions")
                     || key.equalsIgnoreCase("schematic_billing_enabled")) {

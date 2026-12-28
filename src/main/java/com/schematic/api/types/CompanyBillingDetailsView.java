@@ -31,9 +31,13 @@ public final class CompanyBillingDetailsView {
 
     private final Optional<String> email;
 
+    private final boolean invoiced;
+
     private final Optional<String> legalName;
 
     private final Optional<String> phone;
+
+    private final Optional<String> purchaseOrder;
 
     private final List<CompanyTaxIdView> taxIds;
 
@@ -44,16 +48,20 @@ public final class CompanyBillingDetailsView {
             CompanyBillingCheckoutSettings checkoutSettings,
             List<CheckoutFieldWithValue> customFields,
             Optional<String> email,
+            boolean invoiced,
             Optional<String> legalName,
             Optional<String> phone,
+            Optional<String> purchaseOrder,
             List<CompanyTaxIdView> taxIds,
             Map<String, Object> additionalProperties) {
         this.address = address;
         this.checkoutSettings = checkoutSettings;
         this.customFields = customFields;
         this.email = email;
+        this.invoiced = invoiced;
         this.legalName = legalName;
         this.phone = phone;
+        this.purchaseOrder = purchaseOrder;
         this.taxIds = taxIds;
         this.additionalProperties = additionalProperties;
     }
@@ -78,6 +86,14 @@ public final class CompanyBillingDetailsView {
         return email;
     }
 
+    /**
+     * @return Whether the company has been sent an invoice, by Schematic or by Stripe. Drafts and upcoming previews don't count.
+     */
+    @JsonProperty("invoiced")
+    public boolean getInvoiced() {
+        return invoiced;
+    }
+
     @JsonProperty("legal_name")
     public Optional<String> getLegalName() {
         return legalName;
@@ -86,6 +102,14 @@ public final class CompanyBillingDetailsView {
     @JsonProperty("phone")
     public Optional<String> getPhone() {
         return phone;
+    }
+
+    /**
+     * @return The purchase order on the company's default billing profile, printed on every invoice.
+     */
+    @JsonProperty("purchase_order")
+    public Optional<String> getPurchaseOrder() {
+        return purchaseOrder;
     }
 
     @JsonProperty("tax_ids")
@@ -109,8 +133,10 @@ public final class CompanyBillingDetailsView {
                 && checkoutSettings.equals(other.checkoutSettings)
                 && customFields.equals(other.customFields)
                 && email.equals(other.email)
+                && invoiced == other.invoiced
                 && legalName.equals(other.legalName)
                 && phone.equals(other.phone)
+                && purchaseOrder.equals(other.purchaseOrder)
                 && taxIds.equals(other.taxIds);
     }
 
@@ -121,8 +147,10 @@ public final class CompanyBillingDetailsView {
                 this.checkoutSettings,
                 this.customFields,
                 this.email,
+                this.invoiced,
                 this.legalName,
                 this.phone,
+                this.purchaseOrder,
                 this.taxIds);
     }
 
@@ -136,9 +164,16 @@ public final class CompanyBillingDetailsView {
     }
 
     public interface CheckoutSettingsStage {
-        _FinalStage checkoutSettings(@NotNull CompanyBillingCheckoutSettings checkoutSettings);
+        InvoicedStage checkoutSettings(@NotNull CompanyBillingCheckoutSettings checkoutSettings);
 
         Builder from(CompanyBillingDetailsView other);
+    }
+
+    public interface InvoicedStage {
+        /**
+         * <p>Whether the company has been sent an invoice, by Schematic or by Stripe. Drafts and upcoming previews don't count.</p>
+         */
+        _FinalStage invoiced(boolean invoiced);
     }
 
     public interface _FinalStage {
@@ -170,6 +205,13 @@ public final class CompanyBillingDetailsView {
 
         _FinalStage phone(String phone);
 
+        /**
+         * <p>The purchase order on the company's default billing profile, printed on every invoice.</p>
+         */
+        _FinalStage purchaseOrder(Optional<String> purchaseOrder);
+
+        _FinalStage purchaseOrder(String purchaseOrder);
+
         _FinalStage taxIds(List<CompanyTaxIdView> taxIds);
 
         _FinalStage addTaxIds(CompanyTaxIdView taxIds);
@@ -178,10 +220,14 @@ public final class CompanyBillingDetailsView {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements CheckoutSettingsStage, _FinalStage {
+    public static final class Builder implements CheckoutSettingsStage, InvoicedStage, _FinalStage {
         private CompanyBillingCheckoutSettings checkoutSettings;
 
+        private boolean invoiced;
+
         private List<CompanyTaxIdView> taxIds = new ArrayList<>();
+
+        private Optional<String> purchaseOrder = Optional.empty();
 
         private Optional<String> phone = Optional.empty();
 
@@ -203,16 +249,29 @@ public final class CompanyBillingDetailsView {
             checkoutSettings(other.getCheckoutSettings());
             customFields(other.getCustomFields());
             email(other.getEmail());
+            invoiced(other.getInvoiced());
             legalName(other.getLegalName());
             phone(other.getPhone());
+            purchaseOrder(other.getPurchaseOrder());
             taxIds(other.getTaxIds());
             return this;
         }
 
         @java.lang.Override
         @JsonSetter("checkout_settings")
-        public _FinalStage checkoutSettings(@NotNull CompanyBillingCheckoutSettings checkoutSettings) {
+        public InvoicedStage checkoutSettings(@NotNull CompanyBillingCheckoutSettings checkoutSettings) {
             this.checkoutSettings = Objects.requireNonNull(checkoutSettings, "checkoutSettings must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Whether the company has been sent an invoice, by Schematic or by Stripe. Drafts and upcoming previews don't count.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("invoiced")
+        public _FinalStage invoiced(boolean invoiced) {
+            this.invoiced = invoiced;
             return this;
         }
 
@@ -237,6 +296,26 @@ public final class CompanyBillingDetailsView {
             if (taxIds != null) {
                 this.taxIds.addAll(taxIds);
             }
+            return this;
+        }
+
+        /**
+         * <p>The purchase order on the company's default billing profile, printed on every invoice.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage purchaseOrder(String purchaseOrder) {
+            this.purchaseOrder = Optional.ofNullable(purchaseOrder);
+            return this;
+        }
+
+        /**
+         * <p>The purchase order on the company's default billing profile, printed on every invoice.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "purchase_order", nulls = Nulls.SKIP)
+        public _FinalStage purchaseOrder(Optional<String> purchaseOrder) {
+            this.purchaseOrder = purchaseOrder;
             return this;
         }
 
@@ -319,7 +398,16 @@ public final class CompanyBillingDetailsView {
         @java.lang.Override
         public CompanyBillingDetailsView build() {
             return new CompanyBillingDetailsView(
-                    address, checkoutSettings, customFields, email, legalName, phone, taxIds, additionalProperties);
+                    address,
+                    checkoutSettings,
+                    customFields,
+                    email,
+                    invoiced,
+                    legalName,
+                    phone,
+                    purchaseOrder,
+                    taxIds,
+                    additionalProperties);
         }
 
         @JsonAnySetter
@@ -328,8 +416,10 @@ public final class CompanyBillingDetailsView {
                     || key.equalsIgnoreCase("checkout_settings")
                     || key.equalsIgnoreCase("custom_fields")
                     || key.equalsIgnoreCase("email")
+                    || key.equalsIgnoreCase("invoiced")
                     || key.equalsIgnoreCase("legal_name")
                     || key.equalsIgnoreCase("phone")
+                    || key.equalsIgnoreCase("purchase_order")
                     || key.equalsIgnoreCase("tax_ids")) {
                 return;
             }

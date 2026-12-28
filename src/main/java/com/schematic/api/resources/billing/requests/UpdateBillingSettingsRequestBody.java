@@ -15,6 +15,7 @@ import com.schematic.api.core.ObjectMappers;
 import com.schematic.api.types.BillingProviderType;
 import com.schematic.api.types.BusinessDetailsRequestBody;
 import com.schematic.api.types.Collector;
+import com.schematic.api.types.InvoiceEmailMode;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -29,6 +30,8 @@ public final class UpdateBillingSettingsRequestBody {
 
     private final Optional<BillingProviderType> defaultProviderType;
 
+    private final Optional<InvoiceEmailMode> invoiceEmailMode;
+
     private final Optional<String> invoiceReplyToEmail;
 
     private final Optional<String> paymentInstructions;
@@ -41,6 +44,7 @@ public final class UpdateBillingSettingsRequestBody {
             Optional<BusinessDetailsRequestBody> businessDetails,
             Optional<Collector> defaultCollector,
             Optional<BillingProviderType> defaultProviderType,
+            Optional<InvoiceEmailMode> invoiceEmailMode,
             Optional<String> invoiceReplyToEmail,
             Optional<String> paymentInstructions,
             Optional<Boolean> schematicBillingEnabled,
@@ -48,6 +52,7 @@ public final class UpdateBillingSettingsRequestBody {
         this.businessDetails = businessDetails;
         this.defaultCollector = defaultCollector;
         this.defaultProviderType = defaultProviderType;
+        this.invoiceEmailMode = invoiceEmailMode;
         this.invoiceReplyToEmail = invoiceReplyToEmail;
         this.paymentInstructions = paymentInstructions;
         this.schematicBillingEnabled = schematicBillingEnabled;
@@ -76,7 +81,15 @@ public final class UpdateBillingSettingsRequestBody {
     }
 
     /**
-     * @return Where a payer's reply to an invoice email goes. Schematic sends no invoice email until it is set. Send null to clear it.
+     * @return Who Schematic emails each invoice it finalizes to. customer sends it to the billing email on the invoice and needs invoice_reply_to_email. none sends no invoice email. Left out, it stays as it is.
+     */
+    @JsonProperty("invoice_email_mode")
+    public Optional<InvoiceEmailMode> getInvoiceEmailMode() {
+        return invoiceEmailMode;
+    }
+
+    /**
+     * @return Where a payer's reply to an invoice email goes. Send null to clear it, which needs invoice_email_mode to be none.
      */
     @JsonProperty("invoice_reply_to_email")
     public Optional<String> getInvoiceReplyToEmail() {
@@ -114,6 +127,7 @@ public final class UpdateBillingSettingsRequestBody {
         return businessDetails.equals(other.businessDetails)
                 && defaultCollector.equals(other.defaultCollector)
                 && defaultProviderType.equals(other.defaultProviderType)
+                && invoiceEmailMode.equals(other.invoiceEmailMode)
                 && invoiceReplyToEmail.equals(other.invoiceReplyToEmail)
                 && paymentInstructions.equals(other.paymentInstructions)
                 && schematicBillingEnabled.equals(other.schematicBillingEnabled);
@@ -125,6 +139,7 @@ public final class UpdateBillingSettingsRequestBody {
                 this.businessDetails,
                 this.defaultCollector,
                 this.defaultProviderType,
+                this.invoiceEmailMode,
                 this.invoiceReplyToEmail,
                 this.paymentInstructions,
                 this.schematicBillingEnabled);
@@ -147,6 +162,8 @@ public final class UpdateBillingSettingsRequestBody {
 
         private Optional<BillingProviderType> defaultProviderType = Optional.empty();
 
+        private Optional<InvoiceEmailMode> invoiceEmailMode = Optional.empty();
+
         private Optional<String> invoiceReplyToEmail = Optional.empty();
 
         private Optional<String> paymentInstructions = Optional.empty();
@@ -161,6 +178,7 @@ public final class UpdateBillingSettingsRequestBody {
             businessDetails(other.getBusinessDetails());
             defaultCollector(other.getDefaultCollector());
             defaultProviderType(other.getDefaultProviderType());
+            invoiceEmailMode(other.getInvoiceEmailMode());
             invoiceReplyToEmail(other.getInvoiceReplyToEmail());
             paymentInstructions(other.getPaymentInstructions());
             schematicBillingEnabled(other.getSchematicBillingEnabled());
@@ -207,7 +225,21 @@ public final class UpdateBillingSettingsRequestBody {
         }
 
         /**
-         * <p>Where a payer's reply to an invoice email goes. Schematic sends no invoice email until it is set. Send null to clear it.</p>
+         * <p>Who Schematic emails each invoice it finalizes to. customer sends it to the billing email on the invoice and needs invoice_reply_to_email. none sends no invoice email. Left out, it stays as it is.</p>
+         */
+        @JsonSetter(value = "invoice_email_mode", nulls = Nulls.SKIP)
+        public Builder invoiceEmailMode(Optional<InvoiceEmailMode> invoiceEmailMode) {
+            this.invoiceEmailMode = invoiceEmailMode;
+            return this;
+        }
+
+        public Builder invoiceEmailMode(InvoiceEmailMode invoiceEmailMode) {
+            this.invoiceEmailMode = Optional.ofNullable(invoiceEmailMode);
+            return this;
+        }
+
+        /**
+         * <p>Where a payer's reply to an invoice email goes. Send null to clear it, which needs invoice_email_mode to be none.</p>
          */
         @JsonSetter(value = "invoice_reply_to_email", nulls = Nulls.SKIP)
         public Builder invoiceReplyToEmail(Optional<String> invoiceReplyToEmail) {
@@ -253,6 +285,7 @@ public final class UpdateBillingSettingsRequestBody {
                     businessDetails,
                     defaultCollector,
                     defaultProviderType,
+                    invoiceEmailMode,
                     invoiceReplyToEmail,
                     paymentInstructions,
                     schematicBillingEnabled,
@@ -264,6 +297,7 @@ public final class UpdateBillingSettingsRequestBody {
             if (key.equalsIgnoreCase("business_details")
                     || key.equalsIgnoreCase("default_collector")
                     || key.equalsIgnoreCase("default_provider_type")
+                    || key.equalsIgnoreCase("invoice_email_mode")
                     || key.equalsIgnoreCase("invoice_reply_to_email")
                     || key.equalsIgnoreCase("payment_instructions")
                     || key.equalsIgnoreCase("schematic_billing_enabled")) {

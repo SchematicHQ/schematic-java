@@ -1,29 +1,4 @@
 # Reference
-<details><summary><code>client.getCreditLedger()</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.getCreditLedger();
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
 ## accounts
 <details><summary><code>client.accounts.listAccountMembers() -> ListAccountMembersResponse</code></summary>
 <dl>
@@ -4104,7 +4079,15 @@ client.billing().updateBillingSettings(
 <dl>
 <dd>
 
-**invoiceReplyToEmail:** `Optional<String>` — Where a payer's reply to an invoice email goes. Schematic sends no invoice email until it is set. Send null to clear it.
+**invoiceEmailMode:** `Optional<InvoiceEmailMode>` — Who Schematic emails each invoice it finalizes to. customer sends it to the billing email on the invoice and needs invoice_reply_to_email. none sends no invoice email. Left out, it stays as it is.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**invoiceReplyToEmail:** `Optional<String>` — Where a payer's reply to an invoice email goes. Send null to clear it, which needs invoice_email_mode to be none.
     
 </dd>
 </dl>
